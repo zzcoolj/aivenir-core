@@ -147,6 +147,6 @@ test.describe('Demo: API Helper Functions', () => {
 
     expect(cleanedCount).toBeGreaterThanOrEqual(2);
 
-    console.log('✅ Removed test projects:', cleanedCount');
+    console.log('✅ Removed test projects:', cleanedCount);
   });
 });

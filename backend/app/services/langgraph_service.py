@@ -55,7 +55,6 @@ class GraphState(TypedDict):
     num_paths_per_end_state: int
     max_path_depth: int
     enable_node_merge: bool  # Is node merging enabled?
-    style_prefix: Optional[str]  # Image text style prefix (used only in Demo mode)
 
     # Intermediate result
     end_states: List[Dict[str, Any]]
@@ -164,10 +163,6 @@ async def generate_end_states_node(state: GraphState) -> GraphState:
         max_end_states=state["max_end_states"],
         output_language=infer_output_language(state["context"]),
     )
-
-    # Application style prefix (Demo mode only)
-    if state.get("style_prefix"):
-        prompt = state["style_prefix"] + prompt
 
     # Call LLM (using unified configuration - app/config_llm.py)
     llm_service = get_llm_service()
@@ -300,10 +295,6 @@ async def generate_paths_node(state: GraphState) -> GraphState:
             max_depth=state["max_path_depth"],
             output_language=infer_output_language(state["context"]),
         )
-
-        # Application style prefix (Demo mode only)
-        if state.get("style_prefix"):
-            prompt = state["style_prefix"] + prompt
 
         # Call LLM (using unified configuration - app/config_llm.py)
         config = get_llm_config_for_task("paths")
@@ -658,7 +649,6 @@ class SimulationService:
         max_path_depth: Optional[int] = None,
         mode: str = "end_state_first",
         node_merger_service: Optional[NodeMergerService] = None,
-        style_prefix: Optional[str] = None,  # Image text style prefix (used only in Demo mode)
     ) -> SimulationResult:
         """
         Runs a complete simulation workflow
@@ -671,9 +661,7 @@ class SimulationService:
             num_paths_per_end_state: Number of paths to each end (default from configuration)
             max_path_depth: Maximum path depth (default from configuration)
             mode: Simulation mode (end_state_first, linear)
-            node_merger_service: Can be injected into a combiner; Demo uses its own limited LLM,
-                The main product uses the default merger.
-            style_prefix: Text style prefix for images, used to control the style of generated text (available only in Demo mode)
+            node_merger_service: Optional merger instance. Defaults to the shared merger.
 
         Returns:
             SimulationResult Object
@@ -687,7 +675,6 @@ class SimulationService:
             "num_paths_per_end_state": num_paths_per_end_state or GenerationConfig.MAX_PATHS_PER_END_STATE,
             "max_path_depth": max_path_depth or GenerationConfig.MAX_PATH_DEPTH,
             "enable_node_merge": False,  # The real-time update workflow will retain this internal status.
-            "style_prefix": style_prefix,  # Image text style prefix
             "end_states": [],
             "paths": [],
             "nodes": [],

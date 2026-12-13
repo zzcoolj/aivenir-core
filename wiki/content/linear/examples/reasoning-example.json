@@ -1,9 +1,9 @@
 {
   "workflow": "linear-kg-reasoning",
   "status": "completed",
-  "recorded_at": "2026-12-13T11:53:19.458466+00:00",
-  "prompt_version": "v2.18.3",
-  "code_revision": "source-sha256:fd8fd417bdc7d2bc89642c6acb8dbac0bf99c504ce75fc3117d68fa6eeac186e",
+  "recorded_at": "2026-12-13T12:54:14.337537+00:00",
+  "prompt_version": "v2.18.4",
+  "code_revision": "source-sha256:f376c73abe8779cdc06c196414fa376708478c72b684f570f18234c680385795",
   "database": "isolated-memory",
   "initialization": {
     "brief": {
@@ -90,7 +90,7 @@
           "content": "The Atlas maintainers control release publication. Atlas version 0.4 needs a passing review before publication. The maintainers submitted Atlas version 0.4 for review.",
           "url": "https://example.test/atlas/release-plan",
           "published_date": "2026-10-08",
-          "retrieved_at": "2026-12-13T11:53:18.493025Z",
+          "retrieved_at": "2026-12-13T12:54:13.340402Z",
           "review": {
             "status": "reviewed",
             "chunk_ranges": [
@@ -266,10 +266,10 @@
   },
   "baseline": {
     "path": "linear/examples/initialization-example.json",
-    "file_sha256": "16dd8162791ae152c8a4ae1e2ce1c3ab4cf7ef3a26cc26c0f4692d139639613e",
-    "recorded_at": "2026-12-13T11:53:18.431987+00:00",
-    "prompt_version": "v2.18.3",
-    "initialization_sha256": "3e699c96115dff87aa20b873ab0fe62021bbc2027cf6ed0ccde18e8bc003eb6d",
+    "file_sha256": "219e41addd142d2d7e5fde53d3eaccdc23c01a3c0414a3b83227d715d926f10b",
+    "recorded_at": "2026-12-13T12:54:13.233108+00:00",
+    "prompt_version": "v2.18.4",
+    "initialization_sha256": "6ea3cfc8912e4a907001ab15d5e3f5dc6cfc4e049ce14e92a6093757e485dfc4",
     "reused": true
   },
   "recording_note": "Fictional model responses ran through the actual reasoning API and version save. The initialization is unchanged.",
@@ -280,7 +280,7 @@
       "title": "Prepare the saved reasoning basis",
       "phase": "saved-response-replay",
       "parent_id": null,
-      "started_at": "2026-12-13T11:53:19.519449+00:00",
+      "started_at": "2026-12-13T12:54:14.402990+00:00",
       "input": {
         "args": [
           {
@@ -368,7 +368,7 @@
                   "content": "The Atlas maintainers control release publication. Atlas version 0.4 needs a passing review before publication. The maintainers submitted Atlas version 0.4 for review.",
                   "url": "https://example.test/atlas/release-plan",
                   "published_date": "2026-10-08",
-                  "retrieved_at": "2026-12-13T11:53:18.493025Z",
+                  "retrieved_at": "2026-12-13T12:54:13.340402Z",
                   "review": {
                     "status": "reviewed",
                     "chunk_ranges": [
@@ -624,7 +624,7 @@
         ]
       },
       "status": "succeeded",
-      "finished_at": "2026-12-13T11:53:19.520387+00:00"
+      "finished_at": "2026-12-13T12:54:14.403950+00:00"
     },
     {
       "id": "event-002",
@@ -632,7 +632,7 @@
       "title": "Generate the starting node",
       "phase": "saved-response-replay",
       "parent_id": null,
-      "started_at": "2026-12-13T11:53:19.521081+00:00",
+      "started_at": "2026-12-13T12:54:14.404655+00:00",
       "input": {
         "payload": {
           "brief": {
@@ -734,7 +734,7 @@
         ]
       },
       "status": "succeeded",
-      "finished_at": "2026-12-13T11:53:19.523632+00:00"
+      "finished_at": "2026-12-13T12:54:14.407230+00:00"
     },
     {
       "id": "event-003",
@@ -742,7 +742,7 @@
       "title": "Validate and create the starting node",
       "phase": "saved-response-replay",
       "parent_id": null,
-      "started_at": "2026-12-13T11:53:19.524407+00:00",
+      "started_at": "2026-12-13T12:54:14.407986+00:00",
       "input": {
         "args": [
           {
@@ -861,12 +861,12 @@
         ]
       },
       "status": "succeeded",
-      "finished_at": "2026-12-13T11:53:19.526117+00:00",
+      "finished_at": "2026-12-13T12:54:14.409717+00:00",
       "graph_state": {
         "current_step": 0,
         "nodes": [
           {
-            "id": "bc90ec64-2de9-4484-8dee-67f6e06ae81b",
+            "id": "00ce279f-30e5-4fbe-8615-23ec54ed517c",
             "label": "Starting point",
             "description": "The maintainers submitted Atlas version 0.4 for review.",
             "node_type": "initial",
@@ -982,7 +982,7 @@
         ],
         "edges": [],
         "frontier_node_ids": [
-          "bc90ec64-2de9-4484-8dee-67f6e06ae81b"
+          "00ce279f-30e5-4fbe-8615-23ec54ed517c"
         ]
       },
       "graph_state_saved": false
@@ -993,12 +993,12 @@
       "title": "Assemble the current round input",
       "phase": "saved-response-replay",
       "parent_id": null,
-      "started_at": "2026-12-13T11:53:19.528127+00:00",
+      "started_at": "2026-12-13T12:54:14.412072+00:00",
       "input": {
         "args": [
           [
             {
-              "id": "bc90ec64-2de9-4484-8dee-67f6e06ae81b",
+              "id": "00ce279f-30e5-4fbe-8615-23ec54ed517c",
               "label": "Starting point",
               "description": "The maintainers submitted Atlas version 0.4 for review.",
               "node_type": "initial",
@@ -1219,7 +1219,7 @@
         "resolved_events": []
       },
       "status": "succeeded",
-      "finished_at": "2026-12-13T11:53:19.529196+00:00"
+      "finished_at": "2026-12-13T12:54:14.413183+00:00"
     },
     {
       "id": "event-005",
@@ -1227,7 +1227,7 @@
       "title": "Generate candidates for this round",
       "phase": "saved-response-replay",
       "parent_id": null,
-      "started_at": "2026-12-13T11:53:19.530226+00:00",
+      "started_at": "2026-12-13T12:54:14.414290+00:00",
       "input": {
         "payload": {
           "brief": {
@@ -1430,7 +1430,7 @@
         "limitation": "The review outcome is unknown."
       },
       "status": "succeeded",
-      "finished_at": "2026-12-13T11:53:19.533708+00:00"
+      "finished_at": "2026-12-13T12:54:14.417755+00:00"
     },
     {
       "id": "event-006",
@@ -1438,7 +1438,7 @@
       "title": "Check candidate structure, references, and timing",
       "phase": "saved-response-replay",
       "parent_id": null,
-      "started_at": "2026-12-13T11:53:19.534871+00:00",
+      "started_at": "2026-12-13T12:54:14.418922+00:00",
       "input": {
         "args": [
           {
@@ -1740,7 +1740,7 @@
         "limitation": "The review outcome is unknown."
       },
       "status": "succeeded",
-      "finished_at": "2026-12-13T11:53:19.536221+00:00"
+      "finished_at": "2026-12-13T12:54:14.420385+00:00"
     },
     {
       "id": "event-007",
@@ -1748,7 +1748,7 @@
       "title": "Review a candidate event",
       "phase": "saved-response-replay",
       "parent_id": null,
-      "started_at": "2026-12-13T11:53:19.537517+00:00",
+      "started_at": "2026-12-13T12:54:14.421683+00:00",
       "input": {
         "task": "kg_event_support",
         "state": {
@@ -1911,7 +1911,7 @@
         "shadow": null,
         "input_id": "45a6a34720643c12f01213d14a5d6711feebdffec099f20aa164666c0469c78d"
       },
-      "finished_at": "2026-12-13T11:53:19.540295+00:00"
+      "finished_at": "2026-12-13T12:54:14.424589+00:00"
     },
     {
       "id": "event-008",
@@ -1919,7 +1919,7 @@
       "title": "Review a candidate event",
       "phase": "saved-response-replay",
       "parent_id": null,
-      "started_at": "2026-12-13T11:53:19.541622+00:00",
+      "started_at": "2026-12-13T12:54:14.425975+00:00",
       "input": {
         "task": "kg_event_support",
         "state": {
@@ -2082,7 +2082,7 @@
         "shadow": null,
         "input_id": "27dcde4207acc50211e96f4d720c096cc85033dfea42569377953f1159efd86e"
       },
-      "finished_at": "2026-12-13T11:53:19.544572+00:00"
+      "finished_at": "2026-12-13T12:54:14.428957+00:00"
     },
     {
       "id": "event-009",
@@ -2090,7 +2090,7 @@
       "title": "Review a candidate event",
       "phase": "saved-response-replay",
       "parent_id": null,
-      "started_at": "2026-12-13T11:53:19.545987+00:00",
+      "started_at": "2026-12-13T12:54:14.430491+00:00",
       "input": {
         "task": "kg_event_support",
         "state": {
@@ -2253,7 +2253,7 @@
         "shadow": null,
         "input_id": "df233ee1ba2d99b762d1c541153e4047c9c96b9d91b77e3ba641a1a3fcdf0619"
       },
-      "finished_at": "2026-12-13T11:53:19.549022+00:00"
+      "finished_at": "2026-12-13T12:54:14.433786+00:00"
     },
     {
       "id": "event-010",
@@ -2261,17 +2261,17 @@
       "title": "Reload the saved first-round graph",
       "phase": "saved-response-replay",
       "parent_id": null,
-      "started_at": "2026-12-13T11:53:19.560302+00:00",
+      "started_at": "2026-12-13T12:54:14.445944+00:00",
       "input": {
-        "project_id": "52e8c4a9-e53f-45f8-84ff-34719f5d31a5"
+        "project_id": "9e8b42fc-2279-45cb-98d4-cda3fd5f0a91"
       },
       "output": {
-        "project_id": "52e8c4a9-e53f-45f8-84ff-34719f5d31a5",
+        "project_id": "9e8b42fc-2279-45cb-98d4-cda3fd5f0a91",
         "reasoning_mode": "linear",
         "current_step": 1,
         "nodes": [
           {
-            "id": "bc90ec64-2de9-4484-8dee-67f6e06ae81b",
+            "id": "00ce279f-30e5-4fbe-8615-23ec54ed517c",
             "label": "Starting point",
             "description": "The maintainers submitted Atlas version 0.4 for review.",
             "node_type": "initial",
@@ -2388,7 +2388,7 @@
             "sources": null
           },
           {
-            "id": "6981ae38-90e1-4b6c-bffd-64c7ab7b42f9",
+            "id": "d2be1bb3-6aa7-46cb-8904-1f552f6c4ea2",
             "label": "Atlas publishes version 0.4",
             "description": "Version 0.4 becomes available",
             "node_type": "step",
@@ -2423,12 +2423,12 @@
                 "Release notes"
               ],
               "event_semantics": "kg-coexisting-events-v1",
-              "group_id": "91050dbe-b9b2-40ba-855e-91a1ec7bc328",
+              "group_id": "ba815261-7e62-44ff-89b1-859a2209c551",
               "next_check_date": "2026-10-09",
               "search_since": "2026-10-09",
               "last_checked_date": null,
               "basis_ids": [
-                "bc90ec64-2de9-4484-8dee-67f6e06ae81b"
+                "00ce279f-30e5-4fbe-8615-23ec54ed517c"
               ],
               "coexistence": [],
               "uncertainties": [
@@ -2456,14 +2456,14 @@
         ],
         "edges": [
           {
-            "id": "d2d6b58b-adc7-4f96-9407-850244626f54",
-            "source_id": "bc90ec64-2de9-4484-8dee-67f6e06ae81b",
-            "target_id": "6981ae38-90e1-4b6c-bffd-64c7ab7b42f9",
+            "id": "57eca1f0-63f2-425f-bc61-486c8702aa5f",
+            "source_id": "00ce279f-30e5-4fbe-8615-23ec54ed517c",
+            "target_id": "d2be1bb3-6aa7-46cb-8904-1f552f6c4ea2",
             "probability": null
           }
         ],
         "frontier_node_ids": [
-          "6981ae38-90e1-4b6c-bffd-64c7ab7b42f9"
+          "d2be1bb3-6aa7-46cb-8904-1f552f6c4ea2"
         ],
         "config": {
           "max_total_steps": 2,
@@ -2472,11 +2472,11 @@
           "search_budget": 5,
           "is_public_info_mode": false,
           "topic": null,
-          "id": "922f143e-236f-40b1-8249-07997e39cfa6",
-          "project_id": "52e8c4a9-e53f-45f8-84ff-34719f5d31a5",
+          "id": "8d9bd7a2-4231-42c9-89bb-8c099cb7811b",
+          "project_id": "9e8b42fc-2279-45cb-98d4-cda3fd5f0a91",
           "current_step": 1,
-          "created_at": "2026-12-13T11:53:19.527520",
-          "updated_at": "2026-12-13T11:53:19.552606"
+          "created_at": "2026-12-13T12:54:14.411354",
+          "updated_at": "2026-12-13T12:54:14.438085"
         },
         "knowledge_graph": {
           "nodes": [
@@ -2552,7 +2552,7 @@
               "content": "The Atlas maintainers control release publication. Atlas version 0.4 needs a passing review before publication. The maintainers submitted Atlas version 0.4 for review.",
               "url": "https://example.test/atlas/release-plan",
               "published_date": "2026-10-08",
-              "retrieved_at": "2026-12-13T11:53:18.493025Z",
+              "retrieved_at": "2026-12-13T12:54:13.340402Z",
               "review": {
                 "status": "reviewed",
                 "chunk_ranges": [
@@ -2726,7 +2726,7 @@
         ]
       },
       "status": "succeeded",
-      "finished_at": "2026-12-13T11:53:19.562610+00:00"
+      "finished_at": "2026-12-13T12:54:14.448288+00:00"
     }
   ],
   "model_calls": [
@@ -3000,7 +3000,7 @@
                 "content": "The Atlas maintainers control release publication. Atlas version 0.4 needs a passing review before publication. The maintainers submitted Atlas version 0.4 for review.",
                 "url": "https://example.test/atlas/release-plan",
                 "published_date": "2026-10-08",
-                "retrieved_at": "2026-12-13T11:53:18.493025Z",
+                "retrieved_at": "2026-12-13T12:54:13.340402Z",
                 "review": {
                   "status": "reviewed",
                   "chunk_ranges": [
@@ -3179,7 +3179,7 @@
       "output": {
         "name": "Linear reasoning replay",
         "context": "Question: Will the Atlas project publish version 0.4 this month?\nIncluded scope: The Atlas release process\nExcluded scope: Other versions\nStarting date: 2026-10-09\nHorizon: 2026-11-03\nCheck interval: weekly\nSource-supported knowledge:\n- [Actor; E1] Atlas maintainers\n- [Capability; E1] Publish the release\n- [Constraint; E1] Pass release review first\n- [Fact; E1] The maintainers submitted Atlas version 0.4 for review.\nOpen questions:\n- [g1; open] Has the release review passed?",
-        "id": "52e8c4a9-e53f-45f8-84ff-34719f5d31a5",
+        "id": "9e8b42fc-2279-45cb-98d4-cda3fd5f0a91",
         "linear_input": {
           "brief": {
             "question": "Will the Atlas project publish version 0.4 this month?",
@@ -3265,7 +3265,7 @@
                 "content": "The Atlas maintainers control release publication. Atlas version 0.4 needs a passing review before publication. The maintainers submitted Atlas version 0.4 for review.",
                 "url": "https://example.test/atlas/release-plan",
                 "published_date": "2026-10-08",
-                "retrieved_at": "2026-12-13T11:53:18.493025Z",
+                "retrieved_at": "2026-12-13T12:54:13.340402Z",
                 "review": {
                   "status": "reviewed",
                   "chunk_ranges": [
@@ -3440,13 +3440,13 @@
           ]
         },
         "reasoning_mode": "linear",
-        "created_at": "2026-12-13T11:53:19.514865",
-        "updated_at": "2026-12-13T11:53:19.514865"
+        "created_at": "2026-12-13T12:54:14.398235",
+        "updated_at": "2026-12-13T12:54:14.398235"
       }
     },
     {
       "method": "POST",
-      "path": "/api/projects/52e8c4a9-e53f-45f8-84ff-34719f5d31a5/linear/start",
+      "path": "/api/projects/9e8b42fc-2279-45cb-98d4-cda3fd5f0a91/linear/start",
       "input": {
         "config": {
           "max_total_steps": 2,
@@ -3456,12 +3456,12 @@
       },
       "status": 200,
       "output": {
-        "project_id": "52e8c4a9-e53f-45f8-84ff-34719f5d31a5",
+        "project_id": "9e8b42fc-2279-45cb-98d4-cda3fd5f0a91",
         "reasoning_mode": "linear",
         "current_step": 1,
         "nodes": [
           {
-            "id": "bc90ec64-2de9-4484-8dee-67f6e06ae81b",
+            "id": "00ce279f-30e5-4fbe-8615-23ec54ed517c",
             "label": "Starting point",
             "description": "The maintainers submitted Atlas version 0.4 for review.",
             "node_type": "initial",
@@ -3578,7 +3578,7 @@
             "sources": null
           },
           {
-            "id": "6981ae38-90e1-4b6c-bffd-64c7ab7b42f9",
+            "id": "d2be1bb3-6aa7-46cb-8904-1f552f6c4ea2",
             "label": "Atlas publishes version 0.4",
             "description": "Version 0.4 becomes available",
             "node_type": "step",
@@ -3613,12 +3613,12 @@
                 "Release notes"
               ],
               "event_semantics": "kg-coexisting-events-v1",
-              "group_id": "91050dbe-b9b2-40ba-855e-91a1ec7bc328",
+              "group_id": "ba815261-7e62-44ff-89b1-859a2209c551",
               "next_check_date": "2026-10-09",
               "search_since": "2026-10-09",
               "last_checked_date": null,
               "basis_ids": [
-                "bc90ec64-2de9-4484-8dee-67f6e06ae81b"
+                "00ce279f-30e5-4fbe-8615-23ec54ed517c"
               ],
               "coexistence": [],
               "uncertainties": [
@@ -3646,14 +3646,14 @@
         ],
         "edges": [
           {
-            "id": "d2d6b58b-adc7-4f96-9407-850244626f54",
-            "source_id": "bc90ec64-2de9-4484-8dee-67f6e06ae81b",
-            "target_id": "6981ae38-90e1-4b6c-bffd-64c7ab7b42f9",
+            "id": "57eca1f0-63f2-425f-bc61-486c8702aa5f",
+            "source_id": "00ce279f-30e5-4fbe-8615-23ec54ed517c",
+            "target_id": "d2be1bb3-6aa7-46cb-8904-1f552f6c4ea2",
             "probability": null
           }
         ],
         "frontier_node_ids": [
-          "6981ae38-90e1-4b6c-bffd-64c7ab7b42f9"
+          "d2be1bb3-6aa7-46cb-8904-1f552f6c4ea2"
         ],
         "config": {
           "max_total_steps": 2,
@@ -3662,11 +3662,11 @@
           "search_budget": 5,
           "is_public_info_mode": false,
           "topic": null,
-          "id": "922f143e-236f-40b1-8249-07997e39cfa6",
-          "project_id": "52e8c4a9-e53f-45f8-84ff-34719f5d31a5",
+          "id": "8d9bd7a2-4231-42c9-89bb-8c099cb7811b",
+          "project_id": "9e8b42fc-2279-45cb-98d4-cda3fd5f0a91",
           "current_step": 1,
-          "created_at": "2026-12-13T11:53:19.527520",
-          "updated_at": "2026-12-13T11:53:19.552606"
+          "created_at": "2026-12-13T12:54:14.411354",
+          "updated_at": "2026-12-13T12:54:14.438085"
         },
         "knowledge_graph": {
           "nodes": [
@@ -3742,7 +3742,7 @@
               "content": "The Atlas maintainers control release publication. Atlas version 0.4 needs a passing review before publication. The maintainers submitted Atlas version 0.4 for review.",
               "url": "https://example.test/atlas/release-plan",
               "published_date": "2026-10-08",
-              "retrieved_at": "2026-12-13T11:53:18.493025Z",
+              "retrieved_at": "2026-12-13T12:54:13.340402Z",
               "review": {
                 "status": "reviewed",
                 "chunk_ranges": [
@@ -3918,16 +3918,16 @@
     },
     {
       "method": "GET",
-      "path": "/api/projects/52e8c4a9-e53f-45f8-84ff-34719f5d31a5/linear/graph",
+      "path": "/api/projects/9e8b42fc-2279-45cb-98d4-cda3fd5f0a91/linear/graph",
       "input": null,
       "status": 200,
       "output": {
-        "project_id": "52e8c4a9-e53f-45f8-84ff-34719f5d31a5",
+        "project_id": "9e8b42fc-2279-45cb-98d4-cda3fd5f0a91",
         "reasoning_mode": "linear",
         "current_step": 1,
         "nodes": [
           {
-            "id": "bc90ec64-2de9-4484-8dee-67f6e06ae81b",
+            "id": "00ce279f-30e5-4fbe-8615-23ec54ed517c",
             "label": "Starting point",
             "description": "The maintainers submitted Atlas version 0.4 for review.",
             "node_type": "initial",
@@ -4044,7 +4044,7 @@
             "sources": null
           },
           {
-            "id": "6981ae38-90e1-4b6c-bffd-64c7ab7b42f9",
+            "id": "d2be1bb3-6aa7-46cb-8904-1f552f6c4ea2",
             "label": "Atlas publishes version 0.4",
             "description": "Version 0.4 becomes available",
             "node_type": "step",
@@ -4079,12 +4079,12 @@
                 "Release notes"
               ],
               "event_semantics": "kg-coexisting-events-v1",
-              "group_id": "91050dbe-b9b2-40ba-855e-91a1ec7bc328",
+              "group_id": "ba815261-7e62-44ff-89b1-859a2209c551",
               "next_check_date": "2026-10-09",
               "search_since": "2026-10-09",
               "last_checked_date": null,
               "basis_ids": [
-                "bc90ec64-2de9-4484-8dee-67f6e06ae81b"
+                "00ce279f-30e5-4fbe-8615-23ec54ed517c"
               ],
               "coexistence": [],
               "uncertainties": [
@@ -4112,14 +4112,14 @@
         ],
         "edges": [
           {
-            "id": "d2d6b58b-adc7-4f96-9407-850244626f54",
-            "source_id": "bc90ec64-2de9-4484-8dee-67f6e06ae81b",
-            "target_id": "6981ae38-90e1-4b6c-bffd-64c7ab7b42f9",
+            "id": "57eca1f0-63f2-425f-bc61-486c8702aa5f",
+            "source_id": "00ce279f-30e5-4fbe-8615-23ec54ed517c",
+            "target_id": "d2be1bb3-6aa7-46cb-8904-1f552f6c4ea2",
             "probability": null
           }
         ],
         "frontier_node_ids": [
-          "6981ae38-90e1-4b6c-bffd-64c7ab7b42f9"
+          "d2be1bb3-6aa7-46cb-8904-1f552f6c4ea2"
         ],
         "config": {
           "max_total_steps": 2,
@@ -4128,11 +4128,11 @@
           "search_budget": 5,
           "is_public_info_mode": false,
           "topic": null,
-          "id": "922f143e-236f-40b1-8249-07997e39cfa6",
-          "project_id": "52e8c4a9-e53f-45f8-84ff-34719f5d31a5",
+          "id": "8d9bd7a2-4231-42c9-89bb-8c099cb7811b",
+          "project_id": "9e8b42fc-2279-45cb-98d4-cda3fd5f0a91",
           "current_step": 1,
-          "created_at": "2026-12-13T11:53:19.527520",
-          "updated_at": "2026-12-13T11:53:19.552606"
+          "created_at": "2026-12-13T12:54:14.411354",
+          "updated_at": "2026-12-13T12:54:14.438085"
         },
         "knowledge_graph": {
           "nodes": [
@@ -4208,7 +4208,7 @@
               "content": "The Atlas maintainers control release publication. Atlas version 0.4 needs a passing review before publication. The maintainers submitted Atlas version 0.4 for review.",
               "url": "https://example.test/atlas/release-plan",
               "published_date": "2026-10-08",
-              "retrieved_at": "2026-12-13T11:53:18.493025Z",
+              "retrieved_at": "2026-12-13T12:54:13.340402Z",
               "review": {
                 "status": "reviewed",
                 "chunk_ranges": [
@@ -4384,13 +4384,13 @@
     },
     {
       "method": "GET",
-      "path": "/api/projects/52e8c4a9-e53f-45f8-84ff-34719f5d31a5",
+      "path": "/api/projects/9e8b42fc-2279-45cb-98d4-cda3fd5f0a91",
       "input": null,
       "status": 200,
       "output": {
         "name": "Linear reasoning replay",
         "context": "Question: Will the Atlas project publish version 0.4 this month?\nIncluded scope: The Atlas release process\nExcluded scope: Other versions\nStarting date: 2026-10-09\nHorizon: 2026-11-03\nCheck interval: weekly\nSource-supported knowledge:\n- [Actor; E1] Atlas maintainers\n- [Capability; E1] Publish the release\n- [Constraint; E1] Pass release review first\n- [Fact; E1] The maintainers submitted Atlas version 0.4 for review.\nOpen questions:\n- [g1; open] Has the release review passed?",
-        "id": "52e8c4a9-e53f-45f8-84ff-34719f5d31a5",
+        "id": "9e8b42fc-2279-45cb-98d4-cda3fd5f0a91",
         "linear_input": {
           "brief": {
             "question": "Will the Atlas project publish version 0.4 this month?",
@@ -4476,7 +4476,7 @@
                 "content": "The Atlas maintainers control release publication. Atlas version 0.4 needs a passing review before publication. The maintainers submitted Atlas version 0.4 for review.",
                 "url": "https://example.test/atlas/release-plan",
                 "published_date": "2026-10-08",
-                "retrieved_at": "2026-12-13T11:53:18.493025Z",
+                "retrieved_at": "2026-12-13T12:54:13.340402Z",
                 "review": {
                   "status": "reviewed",
                   "chunk_ranges": [
@@ -4651,8 +4651,8 @@
           ]
         },
         "reasoning_mode": "linear",
-        "created_at": "2026-12-13T11:53:19.514865",
-        "updated_at": "2026-12-13T11:53:19.551569",
+        "created_at": "2026-12-13T12:54:14.398235",
+        "updated_at": "2026-12-13T12:54:14.436984",
         "stakeholders": [],
         "end_states": [],
         "node_count": 0,
@@ -4662,12 +4662,12 @@
   ],
   "snapshots": [
     {
-      "project_id": "52e8c4a9-e53f-45f8-84ff-34719f5d31a5",
+      "project_id": "9e8b42fc-2279-45cb-98d4-cda3fd5f0a91",
       "reasoning_mode": "linear",
       "current_step": 1,
       "nodes": [
         {
-          "id": "bc90ec64-2de9-4484-8dee-67f6e06ae81b",
+          "id": "00ce279f-30e5-4fbe-8615-23ec54ed517c",
           "label": "Starting point",
           "description": "The maintainers submitted Atlas version 0.4 for review.",
           "node_type": "initial",
@@ -4784,7 +4784,7 @@
           "sources": null
         },
         {
-          "id": "6981ae38-90e1-4b6c-bffd-64c7ab7b42f9",
+          "id": "d2be1bb3-6aa7-46cb-8904-1f552f6c4ea2",
           "label": "Atlas publishes version 0.4",
           "description": "Version 0.4 becomes available",
           "node_type": "step",
@@ -4819,12 +4819,12 @@
               "Release notes"
             ],
             "event_semantics": "kg-coexisting-events-v1",
-            "group_id": "91050dbe-b9b2-40ba-855e-91a1ec7bc328",
+            "group_id": "ba815261-7e62-44ff-89b1-859a2209c551",
             "next_check_date": "2026-10-09",
             "search_since": "2026-10-09",
             "last_checked_date": null,
             "basis_ids": [
-              "bc90ec64-2de9-4484-8dee-67f6e06ae81b"
+              "00ce279f-30e5-4fbe-8615-23ec54ed517c"
             ],
             "coexistence": [],
             "uncertainties": [
@@ -4852,14 +4852,14 @@
       ],
       "edges": [
         {
-          "id": "d2d6b58b-adc7-4f96-9407-850244626f54",
-          "source_id": "bc90ec64-2de9-4484-8dee-67f6e06ae81b",
-          "target_id": "6981ae38-90e1-4b6c-bffd-64c7ab7b42f9",
+          "id": "57eca1f0-63f2-425f-bc61-486c8702aa5f",
+          "source_id": "00ce279f-30e5-4fbe-8615-23ec54ed517c",
+          "target_id": "d2be1bb3-6aa7-46cb-8904-1f552f6c4ea2",
           "probability": null
         }
       ],
       "frontier_node_ids": [
-        "6981ae38-90e1-4b6c-bffd-64c7ab7b42f9"
+        "d2be1bb3-6aa7-46cb-8904-1f552f6c4ea2"
       ],
       "config": {
         "max_total_steps": 2,
@@ -4868,11 +4868,11 @@
         "search_budget": 5,
         "is_public_info_mode": false,
         "topic": null,
-        "id": "922f143e-236f-40b1-8249-07997e39cfa6",
-        "project_id": "52e8c4a9-e53f-45f8-84ff-34719f5d31a5",
+        "id": "8d9bd7a2-4231-42c9-89bb-8c099cb7811b",
+        "project_id": "9e8b42fc-2279-45cb-98d4-cda3fd5f0a91",
         "current_step": 1,
-        "created_at": "2026-12-13T11:53:19.527520",
-        "updated_at": "2026-12-13T11:53:19.552606"
+        "created_at": "2026-12-13T12:54:14.411354",
+        "updated_at": "2026-12-13T12:54:14.438085"
       },
       "knowledge_graph": {
         "nodes": [
@@ -4948,7 +4948,7 @@
             "content": "The Atlas maintainers control release publication. Atlas version 0.4 needs a passing review before publication. The maintainers submitted Atlas version 0.4 for review.",
             "url": "https://example.test/atlas/release-plan",
             "published_date": "2026-10-08",
-            "retrieved_at": "2026-12-13T11:53:18.493025Z",
+            "retrieved_at": "2026-12-13T12:54:13.340402Z",
             "review": {
               "status": "reviewed",
               "chunk_ranges": [
@@ -5126,16 +5126,16 @@
   "mode": "mock",
   "response_source_sha256": "dddac0c79df8bfe7404b318ee152c16e4c647deb79fc699c855ce7e32e39dcf7",
   "response_source_revision": "fictional-provider-fixture",
-  "project_id": "52e8c4a9-e53f-45f8-84ff-34719f5d31a5",
+  "project_id": "9e8b42fc-2279-45cb-98d4-cda3fd5f0a91",
   "initialization_unchanged": true,
   "versions": [
     {
-      "id": "e37667cd-ac33-4f68-aa6e-ecdab7ce8a82",
+      "id": "95e0424a-24ee-4ed6-aaad-f7cb33384d82",
       "source": "simulation",
       "snapshot": {
         "nodes": [
           {
-            "id": "bc90ec64-2de9-4484-8dee-67f6e06ae81b",
+            "id": "00ce279f-30e5-4fbe-8615-23ec54ed517c",
             "label": "Starting point",
             "description": "The maintainers submitted Atlas version 0.4 for review.",
             "node_type": "initial",
@@ -5249,7 +5249,7 @@
             }
           },
           {
-            "id": "6981ae38-90e1-4b6c-bffd-64c7ab7b42f9",
+            "id": "d2be1bb3-6aa7-46cb-8904-1f552f6c4ea2",
             "label": "Atlas publishes version 0.4",
             "description": "Version 0.4 becomes available",
             "node_type": "step",
@@ -5293,12 +5293,12 @@
                 "Release notes"
               ],
               "event_semantics": "kg-coexisting-events-v1",
-              "group_id": "91050dbe-b9b2-40ba-855e-91a1ec7bc328",
+              "group_id": "ba815261-7e62-44ff-89b1-859a2209c551",
               "next_check_date": "2026-10-09",
               "search_since": "2026-10-09",
               "last_checked_date": null,
               "basis_ids": [
-                "bc90ec64-2de9-4484-8dee-67f6e06ae81b"
+                "00ce279f-30e5-4fbe-8615-23ec54ed517c"
               ],
               "coexistence": [],
               "uncertainties": [
@@ -5313,9 +5313,9 @@
         ],
         "edges": [
           {
-            "id": "d2d6b58b-adc7-4f96-9407-850244626f54",
-            "source_id": "bc90ec64-2de9-4484-8dee-67f6e06ae81b",
-            "target_id": "6981ae38-90e1-4b6c-bffd-64c7ab7b42f9",
+            "id": "57eca1f0-63f2-425f-bc61-486c8702aa5f",
+            "source_id": "00ce279f-30e5-4fbe-8615-23ec54ed517c",
+            "target_id": "d2be1bb3-6aa7-46cb-8904-1f552f6c4ea2",
             "probability": null
           }
         ],
@@ -5323,7 +5323,7 @@
         "context": "Question: Will the Atlas project publish version 0.4 this month?\nIncluded scope: The Atlas release process\nExcluded scope: Other versions\nStarting date: 2026-10-09\nHorizon: 2026-11-03\nCheck interval: weekly\nSource-supported knowledge:\n- [Actor; E1] Atlas maintainers\n- [Capability; E1] Publish the release\n- [Constraint; E1] Pass release review first\n- [Fact; E1] The maintainers submitted Atlas version 0.4 for review.\nOpen questions:\n- [g1; open] Has the release review passed?",
         "reasoning_mode": "linear",
         "frontier_node_ids": [
-          "6981ae38-90e1-4b6c-bffd-64c7ab7b42f9"
+          "d2be1bb3-6aa7-46cb-8904-1f552f6c4ea2"
         ],
         "knowledge_graph": {
           "nodes": [
@@ -5399,7 +5399,7 @@
               "content": "The Atlas maintainers control release publication. Atlas version 0.4 needs a passing review before publication. The maintainers submitted Atlas version 0.4 for review.",
               "url": "https://example.test/atlas/release-plan",
               "published_date": "2026-10-08",
-              "retrieved_at": "2026-12-13T11:53:18.493025Z",
+              "retrieved_at": "2026-12-13T12:54:13.340402Z",
               "review": {
                 "status": "reviewed",
                 "chunk_ranges": [

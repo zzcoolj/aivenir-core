@@ -6,15 +6,13 @@ import json
 import httpx
 import pytest
 
-from app.config import get_llm_api_key, get_llm_model, settings, validate_settings
+from app.config import Settings, get_llm_api_key, get_llm_model, settings, validate_settings
 from app.config_llm import OpenRouterLimits
 from app.services.llm_service import (
     LLMService,
-    get_demo_llm_service,
     get_judgment_llm_service,
     get_llm_service,
     reset_llm_service,
-    use_llm_service,
 )
 from app.services.openrouter_transport import OpenRouterTransport, RequestGuard
 from app.services import runtime_settings
@@ -279,27 +277,6 @@ def test_explicit_provider_does_not_borrow_other_key(monkeypatch, tmp_path):
     assert service.api_key == "router-test" and service.model == "mock/model"
 
 
-def test_demo_key_is_distinct_and_request_scoped(monkeypatch, tmp_path):
-    monkeypatch.setattr(
-        runtime_settings, "_RUNTIME_SETTINGS_PATH", tmp_path / ".runtime-settings.json"
-    )
-    monkeypatch.setattr(settings, "LLM_PROVIDER", "openrouter")
-    monkeypatch.setattr(settings, "OPENROUTER_API_KEY", "main-key")
-    monkeypatch.setattr(settings, "DEMO_OPENROUTER_API_KEY", "demo-key")
-    monkeypatch.setattr(settings, "OPENROUTER_MODEL", "mock/model")
-    reset_llm_service()
-
-    main_service = get_llm_service()
-    demo_service = get_demo_llm_service()
-    assert main_service.api_key == "main-key"
-    assert demo_service.api_key == "demo-key"
-
-    with use_llm_service(demo_service):
-        assert get_llm_service() is demo_service
-    assert get_llm_service() is main_service
-    reset_llm_service()
-
-
 def test_judgment_service_uses_its_own_runtime_model(monkeypatch):
     monkeypatch.setattr(settings, "OPENROUTER_API_KEY", "main-key")
     monkeypatch.setattr(
@@ -320,16 +297,12 @@ def test_judgment_service_uses_its_own_runtime_model(monkeypatch):
     reset_llm_service()
 
 
-def test_demo_key_must_be_configured(monkeypatch, tmp_path):
-    monkeypatch.setattr(
-        runtime_settings, "_RUNTIME_SETTINGS_PATH", tmp_path / ".runtime-settings.json"
-    )
-    monkeypatch.setattr(settings, "DEMO_OPENROUTER_API_KEY", "")
-    monkeypatch.setattr(settings, "OPENROUTER_MODEL", "mock/model")
-    reset_llm_service()
-    with pytest.raises(ValueError, match="DEMO_OPENROUTER_API_KEY"):
-        get_demo_llm_service()
-    reset_llm_service()
+def test_local_env_ignores_removed_settings(monkeypatch, tmp_path):
+    monkeypatch.delenv("OPENROUTER_MODEL", raising=False)
+    env_file = tmp_path / ".env"
+    env_file.write_text("OPENROUTER_MODEL=mock/model\nREMOVED_SETTING=old-value\n")
+    local_settings = Settings(_env_file=env_file)
+    assert local_settings.OPENROUTER_MODEL == "mock/model"
 
 
 def test_search_does_not_borrow_openrouter_key(monkeypatch):

@@ -225,7 +225,7 @@ export default function MetaSidebar({
     }
   };
 
-  // Request to delete the demo tree
+  // Request deletion of a version tree
   const requestDeleteTree = (tree: VersionTree, e: React.MouseEvent) => {
     e.stopPropagation();
     setDeleteTarget({

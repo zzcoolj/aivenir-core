@@ -11,16 +11,13 @@ import logging
 from datetime import datetime
 from typing import Optional, List, Dict, Any, Literal
 
-from fastapi import APIRouter, Header, HTTPException, Request
-from fastapi.responses import JSONResponse
-from fastapi.exceptions import RequestValidationError
-from pydantic import BaseModel, Field, ValidationError, model_validator
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, Field, model_validator
 
-from app.services.llm_service import get_demo_llm_service, get_llm_service
+from app.services.llm_service import get_llm_service
 from app.services.search_service import get_search_service
 from app.prompts.templates import (
     PROMPT_PROJECT_GUIDE_CONVERSATION,
-    PROMPT_DEMO_GUIDE_CONVERSATION,
     PROMPT_PROJECT_EXTRACTION_FROM_MESSAGES,
     PROMPT_PUBLIC_INFO_GUIDE_CONVERSATION,
     PROMPT_PUBLIC_INFO_EXTRACTION,
@@ -51,12 +48,6 @@ class ChatRequest(BaseModel):
     )
 
 
-class DemoChatRequest(ChatRequest):
-    """Only the Demo version retains the old summary and system prefix protocol."""
-    collected_info: Optional[Dict[str, Any]] = None
-    system_prefix: Optional[str] = None
-
-
 class ChatResponse(BaseModel):
     """Dialogue response"""
     ai_message: str = Field(..., description="AI Reply")
@@ -74,10 +65,6 @@ class ChatResponse(BaseModel):
         default=False,
         description="Can extraction be performed?"
     )
-
-
-class DemoChatResponse(ChatResponse):
-    collected_info: Dict[str, Any] = Field(default_factory=dict)
 
 
 class ExtractionMessage(BaseModel):
@@ -130,11 +117,7 @@ class ExtractResponse(BaseModel):
 # ============================================================================
 
 @router.post("/chat", response_model=ChatResponse)
-async def chat_with_guide(
-    request: ChatRequest,
-    http_request: Request,
-    x_aivenir_demo: Optional[str] = Header(default=None, alias="X-Aivenir-Demo"),
-):
+async def chat_with_guide(request: ChatRequest):
     """
     AI Guided dialogue
 
@@ -143,38 +126,15 @@ async def chat_with_guide(
     """
     # Format the conversation history
     history_text = _format_conversation_history(request.conversation_history)
-    is_demo = x_aivenir_demo == "1"
-    # The demo gateway follows the original protocol; the main program schema, Prompt, and responses do not include summaries.
-    demo_request = None
-    if is_demo:
-        demo_body = await http_request.json()
-        try:
-            demo_request = DemoChatRequest.model_validate(demo_body)
-        except ValidationError as exc:
-            raise RequestValidationError(exc.errors(), body=demo_body) from exc
-    response_type = DemoChatResponse if is_demo else ChatResponse
-    summary = {}
-    if demo_request is not None:
-        summary = {"collected_info": demo_request.collected_info or {}}
-
-    def chat_response(**fields):
-        result = response_type(**fields)
-        return JSONResponse(content=result.model_dump()) if is_demo else result
-
     # Render Prompt
     current_date = datetime.now().strftime("%Y-%m-%d")
     try:
         prompt = render_prompt(
-            PROMPT_DEMO_GUIDE_CONVERSATION if is_demo else PROMPT_PROJECT_GUIDE_CONVERSATION,
+            PROMPT_PROJECT_GUIDE_CONVERSATION,
             current_date=current_date,
             conversation_history=history_text,
             user_message=request.message,
-            **({"collected_info": json.dumps(demo_request.collected_info or {}, ensure_ascii=False, indent=2)} if demo_request else {}),
         )
-
-        # If there is a system prefix, insert it at the beginning of the prompt.
-        if demo_request and demo_request.system_prefix:
-            prompt = demo_request.system_prefix + prompt
 
         logger.info(f"AI Guide Chat - Prompt length: {len(prompt)} chars")
     except Exception as e:
@@ -182,19 +142,14 @@ async def chat_with_guide(
         raise HTTPException(status_code=500, detail="The prompt could not be rendered.")
 
     # Call LLM
-    llm_service = (
-        get_demo_llm_service() if x_aivenir_demo == "1" else get_llm_service()
-    )
+    llm_service = get_llm_service()
     try:
         response = await llm_service.generate(
             prompt,
             expect_json=True,
             temperature=0.7,
-            # The public Demo is a short, interactive intake flow. Keep its
-            # response bounded so it can complete within the gateway timeout.
-            max_tokens=1024 if x_aivenir_demo == "1" else 4096,
-            timeout=50.0 if x_aivenir_demo == "1" else 90.0,
-            reasoning={"enabled": False} if x_aivenir_demo == "1" else None,
+            max_tokens=4096,
+            timeout=90.0,
         )
     except Exception as e:
         logger.error(f"LLM call failed: {e}")
@@ -208,9 +163,8 @@ async def chat_with_guide(
     if not response.success:
         logger.error(f"LLM response failed: {response.error}")
         logger.error(f"LLM response content: {response.content[:500] if response.content else 'EMPTY'}")
-        return chat_response(
+        return ChatResponse(
             ai_message="The model could not analyze the input. Try again or describe the situation another way.",
-            **summary,
             completeness_score=0,
             missing_info=["System error, please try again."],
             ready_for_extraction=False,
@@ -219,9 +173,8 @@ async def chat_with_guide(
     if not response.parsed_json:
         logger.error(f"Failed to parse JSON from LLM response (length: {len(response.content)})")
         logger.error(f"Response content: {response.content[:500]}")
-        return chat_response(
+        return ChatResponse(
             ai_message="Who are the key people or groups involved, and what outcome do you want?",
-            **summary,
             completeness_score=0.3,
             missing_info=["More details are needed"],
             ready_for_extraction=False,
@@ -229,14 +182,8 @@ async def chat_with_guide(
 
     data = response.parsed_json
 
-    if demo_request is not None:
-        summary["collected_info"] = _merge_collected_info(
-            demo_request.collected_info or {}, data.get("collected_info_update", {})
-        )
-
-    return chat_response(
+    return ChatResponse(
         ai_message=data.get("ai_message", "Please continue describing the situation."),
-        **summary,
         completeness_score=data.get("completeness_score", 0),
         missing_info=data.get("missing_info", []),
         ready_for_extraction=data.get("ready_for_extraction", False),
@@ -352,37 +299,6 @@ def _format_conversation_history(history: List[ConversationMessage]) -> str:
         lines.append(f"**{role_label}**: {msg.content}")
 
     return "\n".join(lines)
-
-
-def _merge_collected_info(
-    existing: Dict[str, Any],
-    update: Dict[str, Any]
-) -> Dict[str, Any]:
-    """Demo only: Merge old protocol summary (cumulative update)."""
-    result = dict(existing)
-
-    for key, value in update.items():
-        if value is None:
-            continue
-
-        if key == "stakeholders_mentioned":
-            # Merge list, deduplicate
-            existing_list = result.get(key, [])
-            result[key] = list(set(existing_list + (value or [])))
-        elif key == "objectives":
-            # Merger target list
-            existing_list = result.get(key, [])
-            result[key] = list(set(existing_list + (value or [])))
-        elif key == "stakeholder_details":
-            # Merge dictionary
-            existing_dict = result.get(key, {})
-            existing_dict.update(value or {})
-            result[key] = existing_dict
-        elif value:
-            # Cover update non-empty values
-            result[key] = value
-
-    return result
 
 
 def _format_background(bg: Dict[str, Any]) -> str:

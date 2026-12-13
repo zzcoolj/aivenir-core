@@ -17,7 +17,7 @@ from typing import Any, Dict
 
 from app.config import settings, validate_settings
 from app.routers import end_state_inputs, linear_inputs
-from app.routers import health, projects, simulation, versions, restructure, ai_guide, linear, demo, reality_watcher, forecast, time_machine, settings as runtime_settings
+from app.routers import health, projects, simulation, versions, restructure, ai_guide, linear, reality_watcher, forecast, time_machine, settings as runtime_settings
 from app.db.base import init_db
 from app.exceptions import AivenirException, ErrorCode
 
@@ -264,7 +264,6 @@ app.include_router(end_state_inputs.router, prefix="/api")
 app.include_router(linear_inputs.router, prefix="/api")
 app.include_router(ai_guide.router, prefix="/api", tags=["AI Guide"])
 app.include_router(linear.router, prefix="/api", tags=["Linear Reasoning"])
-app.include_router(demo.router, prefix="/api", tags=["Demo"])
 app.include_router(reality_watcher.router, prefix="/api", tags=["Reality Watcher"])
 # Website publication is a separate, strictly read-only API surface.
 from app.routers.public_linear import router as public_linear_router

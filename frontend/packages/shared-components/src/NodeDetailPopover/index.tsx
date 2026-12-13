@@ -20,9 +20,7 @@ export interface NodeDetailPopoverProps {
   metadata?: Record<string, any>;
   onMarkReality?: () => void;
   canMarkReality?: boolean;
-  // Demo mode props
   readOnly?: boolean;  // When true, hide all interactive elements
-  onInteractionBlocked?: () => void;  // Called when user tries to interact in read-only mode
 }
 
 export default function NodeDetailPopover({
@@ -38,7 +36,6 @@ export default function NodeDetailPopover({
   onMarkReality,
   canMarkReality = true,
   readOnly = false,
-  onInteractionBlocked,
 }: NodeDetailPopoverProps) {
   const popoverRef = useRef<HTMLDivElement>(null);
   const [adjustedPosition, setAdjustedPosition] = useState(position);
@@ -145,12 +142,6 @@ export default function NodeDetailPopover({
   const handleMarkRealityClick = (e: React.MouseEvent) => {
     e.stopPropagation();
 
-    if (readOnly) {
-      // In demo mode, trigger the interaction blocked callback
-      onInteractionBlocked?.();
-      return;
-    }
-
     onClose();
     onMarkReality?.();
   };
@@ -234,17 +225,9 @@ export default function NodeDetailPopover({
       </div>
 
       {/* Bottom action */}
-      {realityStatus === "pending" && nodeType !== "initial" && (
+      {!readOnly && realityStatus === "pending" && nodeType !== "initial" && (
         <div className="px-4 pb-4">
-          {readOnly ? (
-            // Demo mode: show "Request a Demo" button
-            <button
-              onClick={handleMarkRealityClick}
-              className="w-full py-2 px-3 text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 rounded-lg transition-colors"
-            >
-              Request a Demo to Mark Reality
-            </button>
-          ) : canMarkReality ? (
+          {canMarkReality ? (
             <button
               onClick={handleMarkRealityClick}
               className="w-full py-2 px-3 text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-100 dark:hover:bg-blue-900/30 rounded-lg transition-colors"

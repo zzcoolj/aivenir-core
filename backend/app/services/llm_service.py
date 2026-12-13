@@ -14,8 +14,6 @@ import re
 import time
 import asyncio
 import logging
-from contextlib import contextmanager
-from contextvars import ContextVar
 from typing import Optional, Any
 from dataclasses import dataclass
 from enum import Enum
@@ -55,7 +53,7 @@ class LLMResponse:
     finish_reason: Optional[str] = None  # Reason for completion (STOP, MAX_TOKENS, etc.)
     reported_cost_usd: Optional[float] = None  # None means unknown, not free
     request_id: Optional[str] = None
-    raw_response: Optional[dict] = None  # In memory only; do not log/store Demo content
+    raw_response: Optional[dict] = None  # Raw provider response kept in memory
 
 
 @dataclass
@@ -462,19 +460,11 @@ class LLMService:
 # ============================================================================
 
 _default_service: Optional[LLMService] = None
-_demo_service: Optional[LLMService] = None
 _judgment_service: Optional[LLMService] = None
-_request_service: ContextVar[Optional[LLMService]] = ContextVar(
-    "request_llm_service", default=None
-)
 
 
 def get_llm_service() -> LLMService:
     """Get the default LLM service instance (singleton)"""
-    request_service = _request_service.get()
-    if request_service is not None:
-        return request_service
-
     global _default_service
     if _default_service is None:
         _default_service = LLMService()
@@ -482,12 +472,7 @@ def get_llm_service() -> LLMService:
 
 
 def get_judgment_llm_service() -> LLMService:
-    """Get a OpenRouter service instance for evidence matching and structured judgment.
-
-    Generating and judging are two separate responsibilities: the current request's generating service or Demo service cannot be allowed to do so.
-    Unexpectedly replaced the judgment model here. When the judgment model was not configured separately, the generated model was returned, and it was kept.
-    Old configuration is available.
-    """
+    """Use the configured judgment model, with the generation model as a fallback."""
     global _judgment_service
     if _judgment_service is None:
         runtime_settings = get_runtime_model_settings()
@@ -501,38 +486,10 @@ def get_judgment_llm_service() -> LLMService:
     return _judgment_service
 
 
-def get_demo_llm_service() -> LLMService:
-    """Get a service instance using the website Demo dedicated OpenRouter Key."""
-    global _demo_service
-    if _demo_service is None:
-        if not settings.DEMO_OPENROUTER_API_KEY.strip():
-            raise ValueError(
-                "DEMO_OPENROUTER_API_KEY is required for website Demo requests"
-            )
-        runtime_settings = get_runtime_model_settings()
-        _demo_service = LLMService(
-            provider=LLMProvider.OPENROUTER,
-            model=runtime_settings.generation_model,
-            api_key=settings.DEMO_OPENROUTER_API_KEY,
-        )
-    return _demo_service
-
-
-@contextmanager
-def use_llm_service(service: LLMService):
-    """Uniformly use the specified LLM service within nested workflows in current asynchronous requests."""
-    token = _request_service.set(service)
-    try:
-        yield
-    finally:
-        _request_service.reset(token)
-
-
 def reset_llm_service() -> None:
     """Use updated non-secret runtime preferences for subsequent requests."""
-    global _default_service, _demo_service, _judgment_service
+    global _default_service, _judgment_service
     _default_service = None
-    _demo_service = None
     _judgment_service = None
 
 

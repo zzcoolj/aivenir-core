@@ -31,9 +31,7 @@ export interface DecisionTreeProps {
   onNextNodesChange?: (nextNodeIds: string[]) => void;
   layoutDirection?: "TB" | "LR";
   frontierNodeIds?: string[];
-  // Demo mode props
   readOnly?: boolean;
-  onInteractionBlocked?: () => void;
 }
 
 // Node type mapping
@@ -55,7 +53,6 @@ export default function DecisionTree({
   layoutDirection = "TB",
   frontierNodeIds,
   readOnly = false,
-  onInteractionBlocked,
 }: DecisionTreeProps) {
   const stableFrontierNodeIds = frontierNodeIds ?? EMPTY_FRONTIER;
   const [isClient, setIsClient] = useState(false);
@@ -241,14 +238,7 @@ export default function DecisionTree({
 
   // Handle mark reality button click
   const handleMarkReality = useCallback(() => {
-    if (!selectedNodeData) return;
-
-    if (readOnly) {
-      // In demo mode, block the interaction
-      onInteractionBlocked?.();
-      setPopoverOpen(false);
-      return;
-    }
+    if (readOnly || !selectedNodeData) return;
 
     // Linear mode: verify it's a frontier node
     const isLinearMode = stableFrontierNodeIds.length > 0;
@@ -260,7 +250,7 @@ export default function DecisionTree({
     if (onNodeClick) {
       onNodeClick(selectedNodeData.id);
     }
-  }, [selectedNodeData, onNodeClick, stableFrontierNodeIds, readOnly, onInteractionBlocked]);
+  }, [selectedNodeData, onNodeClick, stableFrontierNodeIds, readOnly]);
 
   // Handle node drag - debounced position save
   const handleNodeDragStop: OnNodeDrag = useCallback(
@@ -385,7 +375,6 @@ export default function DecisionTree({
             return nextNodeIds.includes(selectedNodeData.id);
           })()}
           readOnly={readOnly}
-          onInteractionBlocked={onInteractionBlocked}
         />
       )}
     </div>

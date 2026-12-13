@@ -17,7 +17,6 @@ def _state():
         "num_paths_per_end_state": 1,
         "max_path_depth": 3,
         "enable_node_merge": False,
-        "style_prefix": None,
         "end_states": [],
         "paths": [],
         "nodes": [],

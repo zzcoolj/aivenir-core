@@ -102,7 +102,7 @@ def main():
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "DATABASE_URL": "sqlite:///:memory:", "OPENROUTER_MODEL": "test/offline",
-           "OPENROUTER_API_KEY": "offline-fixture", "DEMO_OPENROUTER_API_KEY": "", "TAVILY_API_KEY": "",
+           "OPENROUTER_API_KEY": "offline-fixture", "TAVILY_API_KEY": "",
            "EXA_API_KEY": "", "PYTHONPATH": str(ROOT / "backend")}
     with tempfile.TemporaryDirectory() as name:
         work = Path(name)

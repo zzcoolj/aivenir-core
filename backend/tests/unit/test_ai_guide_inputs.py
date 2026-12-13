@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from app.routers import ai_guide, demo
+from app.routers import ai_guide
 from app.services.llm_service import LLMResponse
 
 
@@ -121,20 +121,6 @@ def test_normalized_extraction_can_be_saved_without_renaming_fields(
     assert actor["hidden_agenda"] == "希望获得反馈"
 
 
-def test_demo_keeps_its_separate_extraction_contract(client, monkeypatch, raw_extraction, test_db):
-    generate = mock_extraction(monkeypatch, raw_extraction)
-    monkeypatch.setattr(demo, "get_demo_llm_service", lambda: SimpleNamespace(generate=generate))
-    response = client.post("/api/demo/extract", json={"user_context": "准备发布开源项目，希望收集反馈", "force_extract": True})
-    assert response.status_code == 200
-    result = response.json()
-    assert result["project_name"] == "发布准备"
-    assert result["project_name_english"] == "Launch Readiness"
-    assert "**Objectives**: 完成发布, 收集反馈" in result["project_background"]
-    assert "name" not in result and "context" not in result
-    from app.db.models import Project
-    assert test_db.query(Project).count() == 0
-
-
 def test_openapi_documents_new_fields_for_both_main_extraction_endpoints(client):
     schemas = client.get("/openapi.json").json()["components"]["schemas"]
     for schema in ("ExtractResponse", "PublicInfoExtractResponse"):
@@ -226,31 +212,25 @@ def test_main_chat_history_and_progress_without_summary(client, monkeypatch, pub
     assert "后者" in prompt and "旧摘要标记" not in prompt and "collected_info" not in prompt
 
 
-@pytest.mark.parametrize("is_demo", [False, True])
 @pytest.mark.parametrize("failure", [False, True])
-def test_demo_chat_keeps_legacy_contract(client, monkeypatch, is_demo, failure):
-    generate = AsyncMock(return_value=LLMResponse(content="mock", success=not failure, parsed_json={
-        "ai_message": "请补充", "collected_info_update": {"objectives": ["反馈"]},
-        "completeness_score": 0.6, "missing_info": ["角色"],
-    } if not failure else None))
-    monkeypatch.setattr(ai_guide, "get_demo_llm_service", lambda: SimpleNamespace(generate=generate))
+def test_main_chat_keeps_generation_limits_and_response(client, monkeypatch, failure):
+    generate = AsyncMock(return_value=LLMResponse(
+        content="mock", success=not failure,
+        parsed_json=None if failure else {
+            "ai_message": "Who owns the release?",
+            "completeness_score": 0.6,
+            "missing_info": ["Release owner"],
+        },
+    ))
     monkeypatch.setattr(ai_guide, "get_llm_service", lambda: SimpleNamespace(generate=generate))
-    result = client.post("/api/ai-guide/chat", headers={"X-Aivenir-Demo": "1"} if is_demo else {}, json={
-        "message": "发布", "collected_info": {"current_status": "Demo摘要标记"},
-        "system_prefix": "Demo前缀标记\n",
-    })
+    result = client.post("/api/ai-guide/chat", json={"message": "I want to plan a release."})
     assert result.status_code == 200
     data = result.json()
-    prompt = generate.await_args.args[0]
-    assert ("Demo摘要标记" in prompt) is is_demo
-    assert prompt.startswith("Demo前缀标记") is is_demo
-    if is_demo:
-        assert data["collected_info"]["current_status"] == "Demo摘要标记"
-        if not failure:
-            assert data["collected_info"]["objectives"] == ["反馈"]
-    else:
-        assert "collected_info" not in data
-    assert generate.await_args.kwargs["max_tokens"] == (1024 if is_demo else 4096)
+    assert data["completeness_score"] == (0 if failure else 0.6)
+    assert data["ready_for_extraction"] is False
+    assert "collected_info" not in data
+    assert generate.await_args.kwargs["max_tokens"] == 4096
+    assert generate.await_args.kwargs["timeout"] == 90.0
 
 
 def test_main_chat_schemas_have_no_summary(client):
@@ -262,12 +242,3 @@ def test_main_chat_schemas_have_no_summary(client):
                 operation["responses"]["200"]["content"]["application/json"]["schema"]["$ref"]]
         for ref in refs:
             assert "collected_info" not in schemas[ref.split("/")[-1]]["properties"]
-
-
-def test_invalid_demo_summary_is_a_validation_error(client, monkeypatch):
-    generate = mock_extraction(monkeypatch, {})
-    response = client.post("/api/ai-guide/chat", headers={"X-Aivenir-Demo": "1"}, json={
-        "message": "发布", "collected_info": "not an object",
-    })
-    assert response.status_code == 422
-    generate.assert_not_awaited()

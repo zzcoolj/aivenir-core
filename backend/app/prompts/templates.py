@@ -7,9 +7,10 @@ from app.prompts.inputs.linear import SOURCE_EXTRACT as PROMPT_LINEAR_SOURCE_EXT
 # ============================================================================
 # ============================================================================
 
-PROMPT_VERSION = "v2.18.3"
+PROMPT_VERSION = "v2.18.4"
 
 PROMPT_CHANGELOG = """
+v2.18.4: Keep prompts used by the public workbench.
 v2.18.3: English diagnostics and prompt context labels.
 v2.18.2: English prompt text for the public workbench and Wiki replays.
 """
@@ -187,8 +188,6 @@ def get_prompt_info() -> dict:
             "PROMPT_LINEAR_SOURCE_JUDGE",
             "PROMPT_LINEAR_MERGE",
             "PROMPT_PROJECT_GUIDE_CONVERSATION",
-            "PROMPT_DEMO_GUIDE_CONVERSATION",
-            "PROMPT_PROJECT_EXTRACTION",
             "PROMPT_PROJECT_EXTRACTION_FROM_MESSAGES",
             "PROMPT_PUBLIC_INFO_GUIDE_CONVERSATION",
             "PROMPT_PUBLIC_INFO_EXTRACTION",
@@ -203,29 +202,6 @@ def get_prompt_info() -> dict:
 
 # ============================================================================
 # ============================================================================
-
-PROMPT_DEMO_GUIDE_CONVERSATION = Template("""Help the user describe the situation for end-state forecasting.
-Collect the current state, conflict, goal, region, two to four stakeholders
-including the user, their relationships, positions, and decision authority.
-Date: $current_date
-Conversation: $conversation_history
-Latest message: $user_message
-Information collected: $collected_info
-
-Ask one focused question if important information remains missing and
-completeness_score is below 0.7. Confirm without a question when the score is
-at least 0.7 and the description is ready, or when the user explicitly asks to
-start. Note important gaps when proceeding early. Give two to four sentences
-in the user's language and omit action advice.
-Use 0.0-0.3 for a vague description, 0.4-0.6 for important gaps, 0.7-0.8 for
-an adequate description, and 0.9-1.0 for a detailed account.
-Return only JSON:
-{"ai_message":"question or confirmation","collected_info_update":{
-"current_status":"known state","core_conflict":"known conflict","objectives":["goal"],
-"stakeholders_mentioned":["actor"],"stakeholder_details":{"actor":"known position"},
-"region_context":null},"completeness_score":0.7,"missing_info":["missing item"],
-"ready_for_extraction":true}. Use false if more information is required.
-""")
 
 PROMPT_PROJECT_GUIDE_CONVERSATION = Template("""Help the user describe the current situation, central conflict,
 goal, two to four stakeholders including themselves, and the relationships and
@@ -247,10 +223,14 @@ Set ready_for_extraction to true only for readiness or an explicit request to st
 """)
 
 
-PROMPT_PROJECT_EXTRACTION = Template("""Build a structured end-state project draft from the user's situation.
+PROMPT_PROJECT_EXTRACTION_FROM_MESSAGES = Template("""Read ordered messages with role and content. Use assistant questions to
+interpret contextual answers. Prefer explicit user statements and corrections.
+Keep assistant assumptions separate. Record unresolved conflicts in warnings.
+
+Build a structured end-state project draft from the user's situation.
 Date: $current_date
-# User description
-$user_context
+# Ordered conversation
+$messages
 
 Describe the current state, central conflict, and resource, process, or
 authority constraints. Include the narrator first and analyze the same
@@ -275,18 +255,6 @@ Return only JSON:
 "hidden_agenda":"possible private incentives and risks"}],
 "extraction_confidence":0.85,"warnings":["uncertainty"]}.
 """)
-
-
-PROMPT_PROJECT_EXTRACTION_FROM_MESSAGES = Template(
-    """Read ordered messages with role and content. Use assistant questions to
-interpret contextual answers. Prefer explicit user statements and corrections.
-Keep assistant assumptions separate. Record unresolved conflicts in warnings.
-
-""" + PROMPT_PROJECT_EXTRACTION.template.replace(
-        "# User description\n$user_context",
-        "# Ordered conversation\n$messages",
-    )
-)
 
 
 # ============================================================================

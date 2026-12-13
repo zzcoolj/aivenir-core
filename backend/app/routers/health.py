@@ -10,8 +10,6 @@ from typing import Dict, Any
 from app.config import settings
 from app.config_llm import GenerationConfig
 from app.services.runtime_settings import get_runtime_model_settings, is_openrouter_key_configured
-import re
-from pathlib import Path
 
 from app.prompts import (
     PROMPT_VERSION,
@@ -27,7 +25,7 @@ from app.prompts import (
     PROMPT_LINEAR_DETECT_END_STATE,
     # AI Guided Creation
     PROMPT_PROJECT_GUIDE_CONVERSATION,
-    PROMPT_PROJECT_EXTRACTION,
+    PROMPT_PROJECT_EXTRACTION_FROM_MESSAGES,
     # Public information mode
     PROMPT_PUBLIC_INFO_GUIDE_CONVERSATION,
     PROMPT_PUBLIC_INFO_EXTRACTION,
@@ -37,37 +35,6 @@ from app.prompts import (
 )
 
 router = APIRouter()
-
-
-def _read_demo_gateway_prefixes() -> Dict[str, str]:
-    """
-    Dynamically read all style prefixes of demo-gateway
-    Return to dictionary: {prefix_name: content}
-    """
-    try:
-        # Relative to the path of the backend directory
-        config_path = Path(__file__).parent.parent.parent.parent / "demo-gateway" / "app" / "config.py"
-        if not config_path.exists():
-            return {"error": "(demo-gateway/app/config.py file does not exist)"}
-
-        content = config_path.read_text(encoding="utf-8")
-
-        prefixes = {}
-        # Match all DEMO_*_PREFIX variables (multi-line string)
-        pattern = r'(DEMO_\w+_PREFIX):\s*str\s*=\s*"""(.+?)"""'
-        for match in re.finditer(pattern, content, re.DOTALL):
-            prefixes[match.group(1)] = match.group(2)
-
-        # Also matches the prefix in the form of an empty string.
-        empty_pattern = r'(DEMO_\w+_PREFIX):\s*str\s*=\s*""'
-        for match in re.finditer(empty_pattern, content):
-            name = match.group(1)
-            if name not in prefixes:  # Avoid covering multiple lines of text
-                prefixes[name] = "(Empty string)"
-
-        return prefixes
-    except Exception as e:
-        return {"error": f"(Reading failed: {e})"}
 
 
 @router.get("/health")
@@ -184,12 +151,12 @@ async def all_prompts() -> Dict[str, Any]:
             "description": "Multiple round dialogue guidance to collect information",
             "template": PROMPT_PROJECT_GUIDE_CONVERSATION,
         },
-        "PROMPT_PROJECT_EXTRACTION": {
+        "PROMPT_PROJECT_EXTRACTION_FROM_MESSAGES": {
             "category": "AI Guided Creation",
             "category_en": "Project Creation",
-            "used_in": "ai_guide.py, demo.py",
+            "used_in": "ai_guide.py",
             "description": "Extract structured project data",
-            "template": PROMPT_PROJECT_EXTRACTION,
+            "template": PROMPT_PROJECT_EXTRACTION_FROM_MESSAGES,
         },
         # Public information mode
         "PROMPT_PUBLIC_INFO_GUIDE_CONVERSATION": {
@@ -223,45 +190,6 @@ async def all_prompts() -> Dict[str, Any]:
         },
     }
 
-    # External Prompt (not in templates.py, managed independently)
-    # Dynamic reading of demo-gateway configuration
-    demo_prefixes = _read_demo_gateway_prefixes()
-
-    external_prompts = {
-        "DEMO_FRIENDLY_PREFIX": {
-            "category": "Demo dialogue style",
-            "category_en": "Demo Conversation Style",
-            "used_in": "demo-gateway → /api/demo/chat",
-            "description": "A warm and friendly dialogue style",
-            "content": demo_prefixes.get("DEMO_FRIENDLY_PREFIX", "(Not found)"),
-            "is_external": True,
-        },
-        "DEMO_PROFESSIONAL_PREFIX": {
-            "category": "Demo dialogue style",
-            "category_en": "Demo Conversation Style",
-            "used_in": "demo-gateway → /api/demo/chat",
-            "description": "A calm, professional dialogue style",
-            "content": demo_prefixes.get("DEMO_PROFESSIONAL_PREFIX", "(Not found)"),
-            "is_external": True,
-        },
-        "DEMO_GRAPH_FRIENDLY_PREFIX": {
-            "category": "Demo picture and text style",
-            "category_en": "Demo Graph Style",
-            "used_in": "demo-gateway → /api/demo/simulate",
-            "description": "Warm and friendly text style of picture nodes",
-            "content": demo_prefixes.get("DEMO_GRAPH_FRIENDLY_PREFIX", "(Not found)"),
-            "is_external": True,
-        },
-        "DEMO_GRAPH_PROFESSIONAL_PREFIX": {
-            "category": "Demo picture and text style",
-            "category_en": "Demo Graph Style",
-            "used_in": "demo-gateway → /api/demo/simulate",
-            "description": "Calm professional diagram node text style",
-            "content": demo_prefixes.get("DEMO_GRAPH_PROFESSIONAL_PREFIX", "(Empty string)"),
-            "is_external": True,
-        },
-    }
-
     # Build return data
     prompts = {}
     for name, meta in prompts_metadata.items():
@@ -272,18 +200,6 @@ async def all_prompts() -> Dict[str, Any]:
             "used_in": meta["used_in"],
             "description": meta["description"],
             "content": meta["template"].template,
-        }
-
-    # Add external prompt
-    for name, meta in external_prompts.items():
-        prompts[name] = {
-            "name": name,
-            "category": meta["category"],
-            "category_en": meta["category_en"],
-            "used_in": meta["used_in"],
-            "description": meta["description"],
-            "content": meta["content"],
-            "is_external": True,
         }
 
     return {

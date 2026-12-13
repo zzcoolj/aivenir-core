@@ -42,8 +42,6 @@ class Settings(BaseSettings):
 
     # Explicit model IDs: no platform default or automatic model selection.
     OPENROUTER_API_KEY: str = ""
-    # Website Demo traffic uses a separately limited OpenRouter key.
-    DEMO_OPENROUTER_API_KEY: str = ""
     OPENROUTER_MODEL: str = ""
     OPENROUTER_JUDGMENT_MODEL: str = ""  # blank reuses OPENROUTER_MODEL
     OPENROUTER_JEV_MODEL: str = ""
@@ -92,6 +90,7 @@ class Settings(BaseSettings):
     class Config:
         env_file = ".env"
         case_sensitive = True
+        extra = "ignore"
 
 
 # Global configuration examples

@@ -39,7 +39,7 @@ def main():
     result["primary"] = asdict(result["primary"])
     if result["shadow"]:
         result["shadow"] = asdict(result["shadow"])
-    # Explicit evaluation output only: never invoked by Demo or application routes.
+    # Write the output requested by the evaluation command.
     result["input"] = request.model_dump()
     print(json.dumps(result, ensure_ascii=False, indent=2))
     if not result["primary"]["success"] or (
