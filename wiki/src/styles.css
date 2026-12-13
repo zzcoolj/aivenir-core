@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@source "../node_modules/@aivenir/knowledge-graph/src";
+@source "./";
+
+.replay-help { @apply rounded-xl border bg-white p-4 dark:border-slate-700 dark:bg-slate-900; }
+.replay-controls { @apply sticky top-0 z-30 rounded-xl border bg-white/95 p-3 shadow-sm backdrop-blur dark:border-slate-700 dark:bg-slate-900/95; }
+.replay-columns { @apply grid items-start gap-5 xl:grid-cols-[minmax(420px,0.9fr)_minmax(0,1fr)]; }
+.replay-diagram { @apply min-w-0 xl:sticky xl:top-[calc(var(--replay-controls-height)+1rem)]; }
+.replay-detail { @apply min-w-0 rounded-xl border bg-white p-4 dark:border-slate-700 dark:bg-slate-900; }
+.replay-step-description { @apply rounded-lg bg-slate-50 p-3 text-sm leading-6 dark:bg-slate-800; }
+
+body { margin: 0; color: #172033; background: #f8fafc; font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+button, summary { cursor: pointer; }
+.wiki-shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
+.wiki-sidebar { position: sticky; top: 0; height: 100vh; overflow: auto; padding: 28px 20px; border-right: 1px solid #e2e8f0; background: white; }
+.wiki-brand { font-size: 22px; font-weight: 700; }
+.wiki-sidebar > p { margin: 12px 0 30px; font-size: 13px; color: #64748b; }
+.wiki-sidebar nav section { margin-bottom: 25px; }
+.wiki-sidebar h2 { margin-bottom: 8px; font-size: 13px; font-weight: 700; color: #64748b; }
+.wiki-sidebar nav a { display: block; padding: 9px 10px; border-radius: 7px; font-size: 14px; }
+.wiki-sidebar nav a[aria-current] { background: #dbeafe; color: #1e40af; font-weight: 600; }
+.wiki-page-list, .wiki-child-pages { list-style: none; margin: 0; padding: 0; }
+.wiki-child-pages { margin: 0 0 6px 14px; padding-left: 8px; border-left: 1px solid #cbd5e1; }
+.wiki-sidebar .wiki-child-pages a { font-size: 13px; color: #64748b; }
+.wiki-sidebar .wiki-child-pages a[aria-current] { color: #1e40af; }
+.wiki-back-link { display: inline-block; margin-bottom: 18px; font-size: 14px; color: #1d4ed8; }
+.wiki-back-link:hover { text-decoration: underline; }
+.wiki-main { min-width: 0; padding: 32px; }
+.wiki-main > main { padding: 0; }
+.wiki-prose { max-width: 980px; margin: auto; line-height: 1.85; overflow-wrap: anywhere; }
+.wiki-prose h1 { font-size: 28px; font-weight: 700; margin: 0 0 24px; }
+.wiki-prose h2 { font-size: 21px; font-weight: 650; margin: 36px 0 16px; }
+.wiki-prose h3 { font-size: 17px; font-weight: 650; margin: 25px 0 12px; }
+.wiki-prose p, .wiki-prose ul, .wiki-prose ol { margin: 14px 0; }
+.wiki-prose ul { padding-left: 24px; list-style: disc; }
+.wiki-prose ol { padding-left: 24px; list-style: decimal; }
+.wiki-prose li { padding: 4px 0; }
+.wiki-prose a { color: #1d4ed8; text-decoration: underline; }
+.wiki-prose blockquote { padding: 10px 20px; border-left: 4px solid #60a5fa; background: #eff6ff; border-radius: 6px; margin: 22px 0; }
+.wiki-prose pre { max-width: 100%; overflow: auto; padding: 16px; border-radius: 8px; background: #e2e8f0; font-size: 13px; }
+.wiki-prose code { font-family: ui-monospace, monospace; font-size: 0.9em; }
+.wiki-prose table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; margin: 20px 0; }
+.wiki-prose th, .wiki-prose td { text-align: left; padding: 10px 14px; border: 1px solid #cbd5e1; }
+.wiki-prose th { background: #f1f5f9; }
+.wiki-prose details, .example-notes { margin: 24px 0; padding: 14px; border: 1px solid #cbd5e1; border-radius: 8px; }
+.mermaid-diagram { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; background: white; }
+.mermaid-diagram svg { height: auto; max-width: 100%; }
+.mermaid-diagram details { font-size: 13px; }
+@media (prefers-color-scheme: dark) {
+  body { background: #0f172a; color: #e2e8f0; }
+  .wiki-sidebar { background: #0f172a; border-color: #334155; }
+  .wiki-sidebar nav a[aria-current] { background: #1e3a8a; color: #dbeafe; }
+  .wiki-prose a { color: #93c5fd; }
+  .wiki-prose blockquote, .wiki-prose pre, .wiki-prose th { background: #1e293b; }
+  .wiki-prose th, .wiki-prose td { border-color: #475569; }
+}
+@media (max-width: 900px) {
+  .wiki-shell { display: block; }
+  .wiki-sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid #e2e8f0; padding: 18px; }
+  .wiki-sidebar > p { margin-bottom: 12px; }
+  .wiki-sidebar nav { display: flex; flex-wrap: wrap; gap: 20px; }
+  .wiki-sidebar nav section { margin-bottom: 0; }
+  .wiki-main { padding: 20px 14px; }
+}

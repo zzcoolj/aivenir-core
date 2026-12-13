@@ -1,0 +1,995 @@
+{
+  "common": {
+    "appName": "Aivenir",
+    "appDescription": "AI 决策推演系统",
+    "loading": "加载中...",
+    "error": "错误",
+    "success": "成功",
+    "cancel": "取消",
+    "close": "关闭",
+    "confirm": "确认",
+    "save": "保存",
+    "delete": "删除",
+    "retry": "重试",
+    "backToHome": "返回首页",
+    "backToList": "返回项目列表",
+    "required": "必填项",
+    "optional": "可选",
+    "expand": "查看更多",
+    "collapse": "收起",
+    "yes": "是",
+    "no": "否"
+  },
+  "home": {
+    "title": "我的项目",
+    "createNew": "创建新项目",
+    "noProjects": "还没有项目",
+    "noProjectsDesc": "创建第一个项目来开始预测终局",
+    "createProject": "创建项目",
+    "createdAt": "创建于",
+    "timeMachine": "历史回放",
+    "footer": "Aivenir - 动态推演未来"
+  },
+  "newProject": {
+    "title": "创建新项目",
+    "subtitle": "填写项目信息和利益相关者,开始终局预测",
+    "nameLabel": "项目名称",
+    "namePlaceholder": "例如: SaaS 产品增长策略",
+    "contextLabel": "项目背景",
+    "contextPlaceholder": "详细描述项目的背景、目标、当前状态等...",
+    "contextHelp": "详细的背景信息有助于 AI 生成更准确的终局预测",
+    "reasoningModeLabel": "推理模式",
+    "reasoningModeHelp": "选择系统如何模拟未来结果。创建后无法更改。",
+    "modeSelection": {
+      "title": "选择推理模式",
+      "subtitle": "不同的模式适用于不同的场景，请根据您的需求选择",
+      "selected": "已选择",
+      "warning": "重要提示",
+      "continue": "继续"
+    },
+    "stakeholdersLabel": "利益相关者",
+    "stakeholdersHelp": "添加影响项目的关键人物或组织",
+    "addStakeholder": "添加",
+    "stakeholderNumber": "利益相关者 #{number}",
+    "nameOrOrg": "姓名/组织",
+    "nameOrOrgPlaceholder": "例如: CEO / CTO / 投资人",
+    "leverage": "影响力 (0-10)",
+    "resistance": "阻力 (0-10)",
+    "relationship": "关系 (0-10)",
+    "hiddenAgenda": "隐藏议程 (可选)",
+    "hiddenAgendaPlaceholder": "例如: 希望快速盈利退出",
+    "creating": "创建中...",
+    "createProject": "创建项目",
+    "errorNameRequired": "请输入项目名称",
+    "errorContextRequired": "请输入项目背景",
+    "errorStakeholderRequired": "请至少添加一个利益相关者",
+    "errorCreateFailed": "创建项目失败"
+  },
+  "project": {
+    "loadingProject": "加载项目...",
+    "loadFailed": "加载失败",
+    "endStates": "终局",
+    "nodes": "节点",
+    "cost": "成本",
+    "runSimulation": "运行模拟",
+    "rerunSimulation": "重新运行模拟",
+    "running": "运行中...",
+    "regenerating": "重新生成中...",
+    "regenerateFromReality": "基于现实重新生成",
+    "noSimulationData": "还没有模拟数据",
+    "noSimulationDesc": "点击'运行模拟'来生成终局预测和决策路径",
+    "hasRealityTitle": "已有现实标记点",
+    "hasRealityDesc": "您可以基于已标记的现实节点重新生成后续路径,更新终局概率",
+    "clickToRegenerate": "点击重新生成 →",
+    "regenerateSuccess": "重新生成完成!\n- 更新了 {endStatesCount} 个终局概率\n- 生成了 {pathsCount} 条新路径",
+    "regenerateFailed": "重新生成失败",
+    "saveLayoutFailed": "布局位置未保存，请重试",
+    "resetLayoutFailed": "重置布局失败，请重试"
+  },
+  "decisionTree": {
+    "title": "决策树",
+    "nodeCount": "{count} 个节点",
+    "edgeCount": "{count} 条边",
+    "endStatesUnit": "个终局",
+    "stepNodes": "个关键节点",
+    "paths": "条演化路径",
+    "clickToMark": "点击节点标记为现实",
+    "loadingTree": "加载决策树...",
+    "resetLayout": "重置布局",
+    "topologyView": "拓扑视图",
+    "timelineView": "时间轴视图",
+    "collapseBoth": "收起两侧面板",
+    "expandBoth": "展开两侧面板",
+    "step": "步骤",
+    "frontier": "待决"
+  },
+  "timeMachine": {
+    "title": "时光机",
+    "createTitle": "从历史回放到现在",
+    "createDescription": "系统会为这次回放创建独立的线性项目，按时间窗口检索证据、匹配现实并逐步推进。",
+    "topic": "要回放的主题",
+    "topicPlaceholder": "例如：NVIDIA Blackwell 量产进展",
+    "topicHelp": "保持简短；这里的文字会直接作为网页搜索词。",
+    "context": "起点背景（可选）",
+    "contextPlaceholder": "填写起始日期当时已知的事实、关注边界和需要跟踪的问题……",
+    "contextHelp": "供推理模型使用，不会拼进网页搜索词。",
+    "topicRequired": "请输入要回放的主题",
+    "startDate": "起始日期",
+    "endDate": "结束日期",
+    "dateRangeInvalid": "起始日期必须早于结束日期",
+    "intervalDays": "每步天数",
+    "maxBranches": "每步候选数",
+    "confidenceThreshold": "匹配阈值",
+    "language": "搜索语言",
+    "costNotice": "回放会执行网页搜索和模型调用，可能产生费用。",
+    "start": "开始历史回放",
+    "starting": "正在创建回放...",
+    "startFailed": "无法启动历史回放",
+    "runTitle": "历史回放运行中",
+    "runInProgress": "正在逐个时间窗口处理；完成后可打开生成的项目。",
+    "progress": "进度",
+    "progressLoadFailed": "无法更新回放进度",
+    "cancelRun": "取消回放",
+    "cancelling": "正在取消...",
+    "cancelFailed": "无法取消回放",
+    "openProject": "打开生成的项目",
+    "startAnother": "开始另一轮回放",
+    "status": {
+      "completed": "回放已完成",
+      "failed": "回放失败",
+      "cancelled": "回放已取消",
+      "pending": "等待开始",
+      "running": "回放运行中"
+    },
+    "steps": "{count} 个步骤",
+    "step": "第 {number} 步",
+    "matched": "匹配",
+    "realityInjected": "注入现实",
+    "noMatch": "无匹配",
+    "skipped": "跳过",
+    "confidence": "置信度 {value}%",
+    "newNodes": "+{count} 节点",
+    "searchSummary": "搜索摘要",
+    "stats": "{matched} 匹配 / {noMatch} 无匹配",
+    "error": "执行失败",
+    "runFailed": "最近一次回放失败",
+    "loadFailed": "无法读取时光机运行记录，请重试"
+  },
+  "endStateDashboard": {
+    "title": "终局预测",
+    "totalProbability": "总概率",
+    "noEndStates": "还没有生成终局",
+    "runToGenerate": "运行模拟来生成终局预测",
+    "desirability": "期望度",
+    "keyIndicators": "关键指标",
+    "indicatorsCount": "{count} 个关键指标",
+    "moreIndicators": "+{count} 个更多指标...",
+    "expand": "展开终局预测",
+    "collapse": "收起终局预测"
+  },
+  "markReality": {
+    "title": "标记节点为现实",
+    "subtitle": "记录该节点已经发生的实际情况",
+    "nodeLabel": "节点",
+    "outcomeTypeLabel": "结果类型",
+    "outcomeTypeBetter": "比预期好",
+    "outcomeTypeExpected": "符合预期",
+    "outcomeTypeWorse": "比预期差",
+    "outcomeTypeDifferent": "完全不同",
+    "linearOutcomeTypeLabel": "AI 预测是否准确",
+    "linearOutcomeConfirmed": "确认发生",
+    "linearOutcomeConfirmedDesc": "AI 预测的这步确实发生了",
+    "linearOutcomeModified": "有修改",
+    "linearOutcomeModifiedDesc": "大方向对，但细节有出入",
+    "linearOutcomeRejected": "未发生",
+    "linearOutcomeRejectedDesc": "这步没发生或完全不同",
+    "actualOutcomeLabel": "实际结果",
+    "actualOutcomePlaceholder": "描述实际发生的情况...",
+    "actualDateLabel": "实际发生日期",
+    "newFactsLabel": "新发现的事实",
+    "newFactsPlaceholder": "每行一个新发现的事实或信息...",
+    "newFactsHelp": "每行一个事实,这些信息将用于重新生成后续路径",
+    "userNotesLabel": "备注",
+    "userNotesPlaceholder": "其他备注或说明...",
+    "warningTitle": "标记后将自动:",
+    "warningAction1": "将该节点标记为'已发生'",
+    "warningAction2": "剪枝互斥的其他分支 (标记为'已排除')",
+    "warningAction3": "可以稍后基于此标记点重新生成后续路径,更新终局概率",
+    "submitting": "提交中...",
+    "confirmMark": "确认标记",
+    "errorRequired": "请输入实际结果",
+    "errorFailed": "标记失败,请重试",
+    "successMessage": "节点已标记为现实,互斥分支已自动剪枝",
+    "mustBeLatestVersion": "只能在最新版本上标记现实。请先切换到最新版本。",
+    "mustBeNextStep": "只能标记从当前位置可直接到达的节点，不能跳步。"
+  },
+  "endStateMarkedToast": "终局已发生,项目达到终点",
+  "projectCompletedBadge": "项目已完成",
+  "endStateWarning": "您正在标记终局节点。标记后项目将达到终点,无法再生成预测。",
+  "simulationMode": {
+    "title": "选择推演模式",
+    "subtitle": "选择适合您需求的推演模式",
+    "subtitleRerun": "选择推演模式以重新运行模拟",
+    "default": "默认",
+    "comingSoon": "即将推出",
+    "bestFor": "最适合",
+    "confirmRun": "开始推演",
+    "confirmRerun": "重新推演",
+    "modes": {
+      "end_state_first": {
+        "name": "终局优先",
+        "description": "先生成可能的终局,再生成通往每个终局的路径。经典的'结果导向'思维方式。",
+        "features": [
+          "首先生成 3-5 个可能的终局状态",
+          "为每个终局生成多条路径",
+          "适合探索多种可能的未来",
+          "提供全局视角和概率分布"
+        ],
+        "bestFor": "复杂决策、战略规划、需要全局视角的场景"
+      },
+      "end_state_first_with_restructure": {
+        "name": "终局优先 + 节点重构",
+        "description": "在终局优先的基础上,对生成的路径节点进行智能重构和优化,提高路径的连贯性和可行性。",
+        "features": [
+          "包含终局优先的所有功能",
+          "自动分析路径中的节点关系",
+          "智能合并相似节点,减少冗余",
+          "重构节点顺序,优化路径逻辑"
+        ],
+        "bestFor": "需要高质量路径、注重执行细节的场景"
+      },
+      "linear": {
+        "name": "线性推理",
+        "description": "从当前状态出发,逐步推演下一步可能的事件,直到达到终局。类似传统的'步步为营'思维。",
+        "features": [
+          "从当前状态开始推演",
+          "每一步生成多个可能的分支",
+          "逐步构建决策树",
+          "适合短期规划和连续决策"
+        ],
+        "bestFor": "短期规划、连续决策、需要详细步骤的场景"
+      }
+    }
+  },
+  "regenerate": {
+    "title": "更新预测",
+    "subtitle": "已记录现实。是否需要 AI 重新评估预测?",
+    "subtitleWithPruned": "已记录现实并剪枝 {count} 个互斥分支。是否需要 AI 重新评估预测?",
+    "default": "默认",
+    "confirm": "确认",
+    "cost": {
+      "none": "无成本",
+      "low": "成本低",
+      "medium": "成本中",
+      "high": "成本高"
+    },
+    "modes": {
+      "none": {
+        "name": "不需要",
+        "description": "保持现状,仅记录现实标记。图结构和概率都不变。",
+        "features": [
+          "不调用 AI",
+          "保持所有节点和概率不变",
+          "适合只想记录进度的情况"
+        ]
+      },
+      "probability": {
+        "name": "仅更新概率",
+        "description": "让 AI 基于新的现实情况,重新评估剩余终局的概率。",
+        "features": [
+          "图结构完全不变",
+          "只更新终局概率值",
+          "成本最低的 AI 更新"
+        ]
+      },
+      "paths": {
+        "name": "重新规划路径",
+        "description": "保持终局不变,从现实节点重新生成通往各终局的路径。",
+        "features": [
+          "删除所有待定节点",
+          "从最新现实节点生成新路径",
+          "终局保持不变,概率会更新"
+        ]
+      },
+      "full": {
+        "name": "全面重新预测",
+        "description": "基于新的现实情况,重新评估可能的终局和路径。",
+        "features": [
+          "重新生成终局列表",
+          "重新生成所有路径",
+          "成本最高,但最全面"
+        ]
+      }
+    }
+  },
+  "versions": {
+    "title": "版本历史",
+    "simulation": "推演",
+    "current": "当前",
+    "restructured": "已重构",
+    "markedReality": "标记现实",
+    "regenerated": "重新预测",
+    "regenerateProbability": "概率更新",
+    "regeneratePaths": "路径重规划",
+    "regenerateFull": "全面重预测",
+    "linearMode": "线性推理",
+    "endStateFirstMode": "终局优先",
+    "empty": "还没有版本记录",
+    "loadError": "加载版本历史失败",
+    "expand": "展开版本侧边栏",
+    "collapse": "收起版本侧边栏",
+    "expandFull": "展开侧边栏",
+    "collapseFull": "收起侧边栏",
+    "restructure": "节点重构",
+    "restructuring": "重构中...",
+    "restructureSuccess": "节点重构完成!\n- 原节点数: {nodesBefore}\n- 重构后: {nodesAfter}\n- 合并组数: {mergeGroups}",
+    "restructureFailed": "节点重构失败",
+    "delete": "删除版本",
+    "deleteTree": "删除推演树",
+    "confirmDelete": "确认删除",
+    "confirmDeleteTree": "确定要删除「推演 #{treeNumber}」吗？这将永久删除该推演下的 {count} 个版本。",
+    "confirmDeleteBranch": "确定要删除「{label}」及其所有子版本吗？这将永久删除 {count} 个版本。",
+    "confirmDeleteVersion": "确定要删除「{label}」吗？",
+    "deleteWarning": "此操作无法撤销。",
+    "deleteButton": "删除"
+  },
+  "confirmDialog": {
+    "restructure": {
+      "title": "确认节点重构",
+      "description": "节点重构会分析当前决策树，智能合并相似节点，优化路径结构。",
+      "whatItDoes": "这个操作会：",
+      "action1": "分析所有路径节点，识别相似或重复的节点",
+      "action2": "将相似节点合并，减少冗余，使路径更清晰",
+      "action3": "创建新版本，您可以随时切换回当前版本",
+      "note": "注意：重构不会删除任何终局或改变预测结果，只是优化路径的展示方式。",
+      "confirm": "开始重构"
+    },
+    "rerunSimulation": {
+      "title": "确认重新运行模拟",
+      "description": "重新运行模拟将基于当前项目背景生成全新的预测。",
+      "whatItDoes": "这个操作会：",
+      "action1": "生成全新的终局预测和演化路径",
+      "action2": "当前的模拟数据会被保存为历史版本",
+      "action3": "新版本的现实标记将从零开始，需要重新标记所有节点",
+      "note": "提示：如果只是想基于已标记的现实更新预测，可以使用「基于现实重新生成」功能。",
+      "confirm": "重新运行"
+    }
+  },
+  "llmUsage": {
+    "title": "LLM 项目总用量",
+    "totalCalls": "调用",
+    "inputTokens": "输入",
+    "outputTokens": "输出",
+    "byModel": "按模型",
+    "byStage": "按阶段",
+    "calls": "次",
+    "noData": "暂无 LLM 使用数据"
+  },
+  "metaSidebar": {
+    "title": "信息",
+    "expand": "展开信息面板",
+    "collapse": "收起信息面板"
+  },
+  "projectSnapshot": {
+    "title": "项目快照",
+    "context": "背景",
+    "stakeholders": "利益相关者",
+    "showMore": "查看更多",
+    "showLess": "收起",
+    "editHint": "想修改？点击",
+    "rerunLink": "重新运行模拟"
+  },
+  "editProject": {
+    "title": "编辑项目信息",
+    "subtitle": "修改项目背景和利益相关者信息",
+    "subtitleRerun": "在重新运行模拟前，您可以更新项目信息",
+    "backToProject": "返回项目",
+    "loadError": "加载项目信息失败",
+    "saveError": "保存失败",
+    "saving": "保存中...",
+    "save": "保存",
+    "saveAndRun": "保存并运行模拟",
+    "rerunBannerTitle": "重新运行模拟",
+    "rerunBannerDesc": "您可以在运行新模拟前更新项目背景和利益相关者信息。这些更改将反映在新的预测中。",
+    "selectSourceTitle": "选择模拟起点",
+    "selectSourceDesc": "您正在查看旧版本 (推演 #{treeNumber} v{versionNumber})，请选择基于哪个版本的设定进行重新模拟",
+    "currentVersionSource": "推演 #{treeNumber} v{versionNumber} 的设定（当前查看）",
+    "latestVersionSource": "推演 #{treeNumber} v{versionNumber} 的设定（最新版本）"
+  },
+  "fullScreenLoader": {
+    "pleaseWait": "请稍候，这可能需要一些时间...",
+    "savingProject": "正在保存项目信息...",
+    "runningSimulation": "正在生成预测，请耐心等待...",
+    "restructuring": "正在重构节点，优化路径结构...",
+    "regenerating": "正在基于现实重新生成预测...",
+    "markingReality": "正在标记节点并更新路径...",
+    "extracting": "正在分析并提取结构化数据..."
+  },
+  "linear": {
+    "title": "线性推理",
+    "loading": "加载中...",
+    "notStarted": "线性推理尚未启动，点击开始进行逐步推演",
+    "start": "开始推演",
+    "starting": "启动中...",
+    "step": "步骤",
+    "nodes": "节点",
+    "frontier": "前沿",
+    "endStates": "终局",
+    "advance": "推进一步",
+    "advancing": "推进中...",
+    "config": "配置",
+    "maxSteps": "最大步数",
+    "branches": "每步分支",
+    "mergeFreq": "合并频率",
+    "endDetection": "终局检测",
+    "disabled": "禁用",
+    "everyNSteps": "每 {n} 步",
+    "detectedEndStates": "检测到的终局",
+    "waitingForMark": "等待标记现实节点",
+    "advanceRateLimited": "模型服务暂时繁忙，下一层尚未生成",
+    "advancePending": "下一层候选尚未生成",
+    "advanceSaved": "现实标记已保存；可稍后重试生成。",
+    "markingSaved": "现实标记已保存。",
+    "retryAdvance": "重试生成下一层",
+    "maxStepsReached": "已达到推演步数上限",
+    "pendingSuggestions": "{count} 条待处理建议",
+    "runtimeSettings": {
+      "title": "运行设置",
+      "help": "保存后用于下一次生成或 Watcher 检查。检查间隔来自任务参数，目前固定每周一次。",
+      "interval": "检查间隔",
+      "max_total_steps": "最多推进几轮",
+      "max_branches_per_step": "每轮最多生成几个候选",
+      "search_budget": "每次 Watcher 最多搜索几个候选",
+      "save": "保存",
+      "saving": "保存中…",
+      "saved": "已保存，下一次任务生效",
+      "error": "保存失败"
+    }
+  },
+  "multiverse": {
+    "title": "多重宇宙",
+    "subtitle": "预测演化图谱",
+    "backToReality": "返回现实",
+    "timelines": "个版本",
+    "connecting": "正在加载版本数据...",
+    "quote": "每一次决策都开启一个新的可能性分支",
+    "pressEsc": "按 ESC 退出",
+    "current": "当前",
+    "restructured": "重构",
+    "excludedEndStates": "已排除: {count} 个终局",
+    "controls": {
+      "drag": "拖拽旋转",
+      "drag2d": "拖拽平移",
+      "scroll": "滚轮缩放"
+    }
+  },
+  "aiGuide": {
+    "welcome": {
+      "title": "AI 项目顾问",
+      "subtitle": "描述您面临的情境，AI 将帮您梳理关键信息并生成结构化数据",
+      "placeholder": "例如：我在考虑是否接受一个新的工作机会，现在的公司有晋升可能但不确定，新公司薪资高但风险大..."
+    },
+    "chat": {
+      "thinking": "正在分析...",
+      "sendButton": "发送",
+      "inputPlaceholder": "描述您的情况..."
+    },
+    "progress": {
+      "title": "信息完整度",
+      "complete": "信息充足，可以生成",
+      "incomplete": "继续补充以获得更准确的分析"
+    },
+    "extraction": {
+      "generating": "正在提取结构化数据...",
+      "generateNow": "立即生成",
+      "readyToGenerate": "信息已收集完整",
+      "canGenerateAnytime": "您可以随时点击生成",
+      "missingInfo": "可能缺少的信息"
+    },
+    "preview": {
+      "title": "AI 分析结果",
+      "subtitle": "请检查以下信息是否准确，确认后可进行修改",
+      "confidence": "置信度",
+      "warnings": "注意事项",
+      "accept": "使用此分析",
+      "reextract": "重新对话",
+      "editHint": "确认后将跳转到表单，您可以修改任何字段"
+    },
+    "explanations": {
+      "viewAIAnalysis": "查看 AI 分析",
+      "hideAnalysis": "收起分析",
+      "aiExplanation": "AI 评分依据",
+      "scoreReason": "评分依据"
+    },
+    "errors": {
+      "chatError": "对话出错，请重试",
+      "extractionFailed": "提取失败，请补充更多信息后重试",
+      "networkError": "网络错误，请检查连接"
+    },
+    "publicInfo": {
+      "searchResults": "搜索结果",
+      "welcomeTitle": "公开信息追踪",
+      "welcomeSubtitle": "告诉我您想追踪的公开事件，我会搜索最新信息并帮您明确追踪目标",
+      "welcomePlaceholder": "例如：我想追踪英伟达股票、中美关系最新动态、特斯拉 Cybertruck 销量..."
+    },
+    "modelSetup": {
+      "title": "先连接模型",
+      "description": "创建流程需要一个生成模型。请在本机设置中填写 OpenRouter 密钥和模型 ID。",
+      "action": "打开模型设置",
+      "checking": "正在检查模型设置…"
+    }
+  },
+  "navigation": {
+    "label": "主导航",
+    "tagline": "战略推演工作台",
+    "projects": "项目",
+    "settings": "设置"
+  },
+  "settings": {
+    "eyebrow": "运行环境",
+    "title": "模型与运行",
+    "intro": "把模型选择放在一个可替换的边界中。这里仅保存模型 ID；密钥始终留在本机后端环境变量。",
+    "localScope": "仅本机可写",
+    "loading": "正在读取本机设置…",
+    "retry": "重试",
+    "save": "保存本机设置",
+    "saving": "保存中…",
+    "saved": "已保存。后续新请求会使用这些模型。",
+    "remoteReadOnly": "非本机或生产环境只能查看，不能通过网页写入设置。",
+    "errors": {
+      "load": "无法读取运行设置",
+      "save": "无法保存运行设置"
+    },
+    "connection": {
+      "kicker": "连接",
+      "title": "OpenRouter",
+      "ready": "密钥已配置",
+      "missingKey": "尚未配置密钥",
+      "description": "当前产品模型调用走 OpenRouter；选择模型后才会开始真实调用。",
+      "keyNote": "在 backend/.env 中填写 OPENROUTER_API_KEY。密钥不会显示、传入或保存到此页面。"
+    },
+    "models": {
+      "kicker": "生成",
+      "title": "普通 LLM",
+      "description": "用于项目对话、信息提取和推演。判断模型为空时会复用生成模型。",
+      "generation": {
+        "label": "生成模型 ID",
+        "placeholder": "例如：provider/model",
+        "help": "必须是 OpenRouter 的普通文本生成模型。"
+      },
+      "judgment": {
+        "label": "普通 LLM 判断模型 ID（可选）",
+        "placeholder": "留空以复用生成模型",
+        "help": "用于来源审核、Watcher 验证及普通推理判断。"
+      }
+    },
+    "judgment": {
+      "kicker": "判断策略",
+      "title": "Jev 与对比",
+      "jev": {
+        "label": "Jev 模型 ID（可选）",
+        "placeholder": "例如：typesafe/...",
+        "help": "Jev 只可用于离散选择判断，不能用于文本生成。"
+      },
+      "notActive": "该策略用于 KG 线性推理的候选与共存判断；来源审核和 Watcher 证据验证始终使用普通 LLM。",
+      "modes": {
+        "llm": {
+          "title": "普通 LLM",
+          "description": "只使用普通 LLM 的结构化判断。"
+        },
+        "jev": {
+          "title": "Jev",
+          "description": "只使用 Jev 的离散选择判断。"
+        },
+        "compare": {
+          "title": "并行对比",
+          "description": "保留普通 LLM 为主结果，同时记录 Jev 旁路结果。"
+        }
+      }
+    },
+    "safeguards": {
+      "kicker": "调用边界",
+      "title": "本地保护",
+      "requests": "每进程请求",
+      "cost": "已报告费用上限",
+      "concurrency": "并发",
+      "retries": "网络故障重试次数",
+      "no": "关闭",
+      "note": "进程级保护由 config.yaml 配置，重启后生效。仅重试可识别的暂时网络故障；不自动重试模型内容错误。"
+    },
+    "linearParameters": {
+      "title": "线性流程高级设置",
+      "help": "仅影响 KG 线性流程。保存后用于下一次任务；正在运行的任务保留启动时的参数。",
+      "range": "范围 {min}–{max}；默认 {default}",
+      "search_results": "每次搜索返回数量",
+      "selected_sources": "每次搜索最多读取几份正文",
+      "extraction_temperature": "提取、合并与验证温度",
+      "source_judge_temperature": "逐段来源审核温度",
+      "pipeline_max_tokens": "知识处理输出 token 上限",
+      "pipeline_timeout": "知识处理超时（秒）",
+      "generation_temperature": "推理生成温度",
+      "generation_max_tokens": "推理生成输出 token 上限",
+      "generation_timeout": "推理生成超时（秒）",
+      "searchProvider": "搜索供应方",
+      "searchProviderHelp": "全局生效，包括终局和其他搜索。密钥只在 backend/.env 配置。",
+      "maxInput": "单次输入字符上限",
+      "maxOutput": "单次输出 token 保护上限",
+      "retryDelay": "网络重试等待时间",
+      "uncertainCharge": "费用不明请求上限",
+      "source_chunk_chars": "每段正文最多字符数",
+      "source_chunk_overlap": "相邻分段重叠字符数"
+    }
+  },
+  "modes": {
+    "endStateFirst": {
+      "title": "终局优先",
+      "description": "先生成可能的结果，再探索达成路径",
+      "feature1": "目标明确，适合战略规划",
+      "feature2": "一次生成多个可能终局",
+      "feature3": "概率清晰，便于决策"
+    },
+    "linear": {
+      "title": "线性推理",
+      "description": "从当前状态逐步演化，自动检测终局",
+      "feature1": "自然分支，持续演进",
+      "feature2": "信息渐进，适合不确定场景",
+      "feature3": "自动检测并标记终局状态"
+    }
+  },
+  "deleteProject": {
+    "title": "删除项目",
+    "description": "此操作将永久删除该项目及其所有数据，且无法恢复。",
+    "warningTitle": "此操作将：",
+    "warning1": "永久删除项目及所有版本历史",
+    "warning2": "删除所有模拟数据和终局预测",
+    "warning3": "删除所有已标记的现实节点",
+    "confirmLabel": "请输入项目名称 {projectName} 以确认删除：",
+    "confirmButton": "删除项目",
+    "deleting": "删除中..."
+  },
+  "dangerZone": {
+    "title": "危险区域",
+    "deleteProject": "删除项目",
+    "deleteWarning": "永久删除此项目及其所有数据。"
+  },
+  "batchDelete": {
+    "manage": "批量管理",
+    "cancel": "取消",
+    "selected": "已选择 {count} 个项目",
+    "selectAll": "全选",
+    "deselectAll": "取消全选",
+    "deleteSelected": "删除所选",
+    "confirmTitle": "确认批量删除",
+    "confirmDesc": "您确定要删除以下 {count} 个项目吗？此操作无法撤销。",
+    "projectList": "将被删除的项目：",
+    "andMore": "及其他 {count} 个项目...",
+    "deleting": "删除中...",
+    "delete": "删除 ({count})"
+  },
+  "watcher": {
+    "candidateCounts": "本次选中：本轮 {current} 项 · 往轮 {previous} 项",
+    "pendingVerificationHint": "证据不足，按检查日期与预算轮换核实；不会写成 KG 事实。",
+    "pendingVerification": "待继续核实",
+    "actionValidated": "本轮已验证",
+    "actionNoUpdate": "本轮无重要更新",
+    "dueDescription": "按检查间隔运行，按候选检查日期轮换；每个选中候选单独搜索，受每轮搜索预算限制。未排到的保留日期，轮空也继续下一轮。",
+    "enableDue": "启用到期自动验证",
+    "disableDue": "关闭自动验证",
+    "dueTime": "下一次检查：",
+    "title": "现实检查",
+    "loading": "加载监控器...",
+    "settings": "设置",
+    "activeStatus": "Agent 监控中 - 用户操作已禁用",
+    "manualStatus": "仅在你点击“立即运行”时检查现实；不会自动定时运行。",
+    "totalRuns": "总运行",
+    "totalMarks": "已标记",
+    "totalBranches": "新分支",
+    "triggerNow": "立即运行",
+    "running": "运行中...",
+    "configTitle": "配置",
+    "interval": "间隔",
+    "threshold": "阈值",
+    "language": "语言",
+    "budget": "预算",
+    "costThisMonth": "本月成本",
+    "recentRuns": "最近运行",
+    "showMore": "查看更多",
+    "showLess": "收起",
+    "lastRun": "上次运行",
+    "justNow": "刚刚",
+    "minutesAgo": "{n} 分钟前",
+    "hoursAgo": "{n} 小时前",
+    "daysAgo": "{n} 天前",
+    "actionMarked": "已标记并推进",
+    "actionBranch": "添加了分支",
+    "actionNone": "无操作",
+    "actionPending": "等待中",
+    "actionMarkedOnly": "已标记，未生成下一层",
+    "actionMarkedNeedsRetry": "已标记，生成下一层时服务限流",
+    "retryAdvanceHint": "现实已保存；可重试生成下一层。",
+    "disableToRetry": "现实已保存；请先关闭监控，再手动重试生成下一层。",
+    "retryAdvance": "重试生成下一层",
+    "intervalTooltip": "Agent 多久自动检查一次现实。较短间隔能更快发现变化，但会消耗更多预算。",
+    "thresholdTooltip": "AI 必须达到多高把握才会自动标记节点。较高阈值更谨慎，减少误判但可能漏过真实变化。",
+    "languageTooltip": "Agent 搜索新闻和信息时使用的语言。建议选择与项目主题相关的语言。",
+    "budgetTooltip": "每月 API 调用费用上限。达到上限后 Agent 将暂停运行直到下月。",
+    "saving": "保存中...",
+    "saveSuccess": "已保存",
+    "saveFailed": "保存失败",
+    "nextRunHint": "更改将在下次运行时生效",
+    "searchDetails": {
+      "title": "查看搜索详情",
+      "readOnly": "以下内容来自本次执行记录；展开不会发起搜索或调用模型。",
+      "notReady": "执行尚未结束，详细搜索记录将在结束后显示。",
+      "notRecordedHint": "这条记录没有保存搜索详情，不能据此判断是否进行过搜索。",
+      "query": "实际搜索词",
+      "candidate": "核实对象 · 候选 ID",
+      "window": "报道日期范围 · UTC，包含首尾日期",
+      "limit": "请求结果数量上限",
+      "published": "来源发布日期",
+      "results": "搜索返回结果",
+      "selected": "筛选采用的材料",
+      "selectedHint": "这是日期过滤、去重后的搜索选材记录；采用材料不代表其中所有内容都已通过审核或成为 KG 事实。",
+      "noResults": "搜索返回了 0 条结果。",
+      "noSelected": "没有筛选出可用材料。",
+      "notRecorded": "未记录",
+      "close": "关闭",
+      "snippet": "查看返回摘要"
+    }
+  },
+  "forecast": {
+    "title": "终局预测",
+    "description": "基于当前树的完整信息，预测可能的长期终局场景",
+    "generate": "生成终局预测",
+    "generating": "分析中...",
+    "error": "生成预测失败",
+    "analysisSummary": "综合分析",
+    "generatedAt": "生成时间",
+    "keyDrivers": "关键驱动因素",
+    "earlySignals": "早期预警信号",
+    "impactAssessment": "影响评估"
+  },
+  "suggestion": {
+    "title": "AI 建议",
+    "description": "描述",
+    "evidence": "搜索依据",
+    "accept": "接受并添加节点",
+    "ignore": "忽略",
+    "acceptFailed": "接受建议失败",
+    "ignoreFailed": "忽略建议失败",
+    "helpText": "接受将添加新节点（待标记状态），忽略将关闭此建议"
+  },
+  "endStateInput": {
+    "newProject": {
+      "title": "创建新项目",
+      "subtitle": "填写项目信息和利益相关者,开始终局预测",
+      "nameLabel": "项目名称",
+      "namePlaceholder": "例如: SaaS 产品增长策略",
+      "contextLabel": "项目背景",
+      "contextPlaceholder": "详细描述项目的背景、目标、当前状态等...",
+      "contextHelp": "详细的背景信息有助于 AI 生成更准确的终局预测",
+      "stakeholdersLabel": "利益相关者",
+      "stakeholdersHelp": "添加影响项目的关键人物或组织",
+      "addStakeholder": "添加",
+      "stakeholderNumber": "利益相关者 #{number}",
+      "nameOrOrg": "姓名/组织",
+      "nameOrOrgPlaceholder": "例如: CEO / CTO / 投资人",
+      "leverage": "影响力 (0-10)",
+      "resistance": "阻力 (0-10)",
+      "relationship": "关系 (0-10)",
+      "hiddenAgenda": "隐藏议程 (可选)",
+      "hiddenAgendaPlaceholder": "例如: 希望快速盈利退出",
+      "creating": "创建中...",
+      "createProject": "创建项目",
+      "errorNameRequired": "请输入项目名称",
+      "errorContextRequired": "请输入项目背景",
+      "errorStakeholderRequired": "请至少添加一个利益相关者",
+      "errorCreateFailed": "创建项目失败"
+    },
+    "aiGuide": {
+      "welcome": {
+        "title": "AI 项目顾问",
+        "subtitle": "描述您面临的情境，AI 将帮您梳理关键信息并生成结构化数据",
+        "placeholder": "例如：我在考虑是否接受一个新的工作机会，现在的公司有晋升可能但不确定，新公司薪资高但风险大..."
+      },
+      "chat": {
+        "thinking": "正在分析...",
+        "sendButton": "发送",
+        "inputPlaceholder": "描述您的情况..."
+      },
+      "progress": {
+        "title": "信息完整度",
+        "complete": "信息充足，可以生成",
+        "incomplete": "继续补充以获得更准确的分析"
+      },
+      "extraction": {
+        "generating": "正在提取结构化数据...",
+        "generateNow": "立即生成",
+        "readyToGenerate": "信息已收集完整",
+        "canGenerateAnytime": "您可以随时点击生成",
+        "missingInfo": "可能缺少的信息"
+      },
+      "preview": {
+        "title": "AI 分析结果",
+        "subtitle": "请检查以下信息是否准确，确认后可进行修改",
+        "confidence": "置信度",
+        "warnings": "注意事项",
+        "accept": "使用此分析",
+        "reextract": "重新对话",
+        "editHint": "确认后将跳转到表单，您可以修改任何字段"
+      },
+      "explanations": {
+        "viewAIAnalysis": "查看 AI 分析",
+        "hideAnalysis": "收起分析",
+        "aiExplanation": "AI 评分依据",
+        "scoreReason": "评分依据"
+      },
+      "errors": {
+        "chatError": "对话出错，请重试",
+        "extractionFailed": "提取失败，请补充更多信息后重试",
+        "networkError": "网络错误，请检查连接"
+      },
+      "modelSetup": {
+        "title": "先连接模型",
+        "description": "创建流程需要一个生成模型。请在本机设置中填写 OpenRouter 密钥和模型 ID。",
+        "action": "打开模型设置",
+        "checking": "正在检查模型设置…"
+      }
+    }
+  },
+  "linearInput": {
+    "back": "返回项目列表",
+    "title": "线性推理初始化",
+    "description": "填写你想预测的问题、范围与时间，再搜索资料并建立知识图。",
+    "search": "确认并搜索整理",
+    "preview": "检查初始化结果",
+    "reviewHelp": "检查知识及其出处。来源支持不等于独立事实核验；修改问题范围或时间需重新搜索。",
+    "name": "项目名称",
+    "kg": "支持分析的知识图",
+    "emptyKG": "尚无足够依据建立知识关系。",
+    "entityLabel": "名称",
+    "entityDescription": "含义与作用",
+    "uncertainties": "未解决问题（每行一项）",
+    "evidence": "证据",
+    "sourceReview": "来源审核",
+    "acceptedItems": "通过条目",
+    "notAdopted": "暂不采用",
+    "readFailed": "正文未获取，未使用摘要替代",
+    "source": "查看来源",
+    "noDate": "未提供发表日期",
+    "save": "确认并创建项目",
+    "revise": "返回修改问题与时间",
+    "brief": {
+      "question": "你想预测什么？",
+      "scope": "范围",
+      "scopeInclude": "你关注哪些方面？",
+      "scopeExclude": "哪些方面这次先不看？（可选）",
+      "as_of": "从哪一天开始？",
+      "horizon": "你希望一直预测到哪一天？",
+      "step_scale": "多久检查一次现实变化？"
+    },
+    "loading": {
+      "initialize": "正在搜索并整理初始化…",
+      "save": "正在保存…"
+    },
+    "entity": {
+      "Actor": "参与方",
+      "Capability": "能力",
+      "Constraint": "约束",
+      "Fact": "事实",
+      "Evidence": "来源证据"
+    },
+    "relation": {
+      "has_capability": "具有能力",
+      "constrained_by": "受到约束",
+      "about": "描述对象"
+    },
+    "taskForm": "填写任务",
+    "weekly": "每周一次",
+    "intervalHelp": "按所选间隔检查现实变化；事件预测日期可以更远，也可以未知。",
+    "background": "你已经知道哪些情况？（可选）",
+    "backgroundPlaceholder": "可以补充背景或粘贴材料原文；不知道就留空。",
+    "backgroundHelp": "这些文字会作为用户提供的材料处理，不会自动当作已核实事实。",
+    "questionPlaceholder": "例如：众议院选举结果会怎样影响特朗普接下来的施政？",
+    "includePlaceholder": "例如：立法、预算与行政政策",
+    "excludePlaceholder": "没有需要排除的内容就留空。",
+    "dateError": "预测截止日期需要晚于起点日期。",
+    "daily": "每天一次",
+    "sourceChunks": "全文分为 {count} 段，已逐段提取，所有非空候选均已审核。",
+    "emptySourceSegments": "有 {count} 段没有相关候选，因此未调用审核模型。"
+  },
+  "kgViewer": {
+    "title": "知识图 KG",
+    "counts": "{nodes} 个知识节点 · {edges} 条知识关系 · {sources} 份来源",
+    "graph": "知识图",
+    "statements": "事实",
+    "details": "节点与关系详情",
+    "select": "点击节点或关系，查看完整内容、关联断言与来源。",
+    "interaction": "拖动节点或画布 · 滚动缩放 · 点选查看相邻关系",
+    "inspect": "查看",
+    "isolated": "此节点没有图连接。",
+    "validDate": "有效日期",
+    "publishedDate": "来源发表日期",
+    "unknown": "未知",
+    "sources": "依据来源",
+    "openSource": "打开来源",
+    "material": "查看导入材料",
+    "noEvidence": "未提供来源引用。",
+    "separate": "事实保存在知识图中，并引用对应证据。",
+    "noStatements": "没有事实节点。",
+    "empty": "KG 为空。",
+    "invalid": "无法读取 KG：请检查 JSON 格式、节点类型、引用和关系端点。当前图保持不变。",
+    "nodeUnit": "节点",
+    "back": "返回工作台",
+    "example": "知识图示例 · Atlas 版本发布",
+    "exampleHelp": "展示知识与来源节点；使用前需检查依据及适用时间。",
+    "import": "导入 KG JSON",
+    "reset": "恢复示例",
+    "tooLarge": "文件过大，请导入不超过 2 MB 的 JSON。",
+    "localOnly": "文件只在当前浏览器页面读取，不上传、不保存项目。",
+    "entity": {
+      "Actor": "参与方 Actor",
+      "Capability": "能力 Capability",
+      "Constraint": "约束 Constraint",
+      "Fact": "事实",
+      "Evidence": "来源证据"
+    },
+    "relation": {
+      "has_capability": "具有能力",
+      "constrained_by": "受到约束",
+      "about": "描述对象",
+      "supported_by": "依据"
+    },
+    "kind": {
+      "state": "事实"
+    },
+    "importHelp": "展示导入文件中的记录。查看器检查结构与引用，不重新判断内容是否真实。",
+    "expandView": "展开视图",
+    "collapseView": "收起视图",
+    "showEvidence": "显示来源节点",
+    "searchNodes": "搜索知识节点",
+    "searchPlaceholder": "搜索节点；未输入时显示主要参与方",
+    "networkLabel": "可缩放、拖动的知识关系网络",
+    "zoomIn": "放大知识图",
+    "zoomOut": "缩小知识图",
+    "fitGraph": "查看全图",
+    "relayout": "重新布局",
+    "focusRelations": "聚焦关系"
+  },
+  "kgReasoning": {
+    "lastValidation": "最近 Watcher 核实结果",
+    "outcomes": {
+      "confirmed": "已确认",
+      "modified": "有偏差",
+      "rejected": "已否定",
+      "unknown": "待核实"
+    },
+    "unknownTime": "预测时间未知",
+    "nextCheck": "下次检查日期",
+    "lastChecked": "上次成功检查日期",
+    "waiting": "现实标记已保存。请继续确认或否定本轮其余事件；它们可能同时发生。全部处理后继续下一轮。",
+    "conditions": "发生条件",
+    "assumptions": "推理假设",
+    "facts": "事实引用",
+    "gaps": "待核实问题",
+    "coexistence": "事件共存关系",
+    "can_cooccur": "可同时发生",
+    "mutually_exclusive": "互斥",
+    "unknown": "尚不确定",
+    "window": "事件窗口",
+    "savedInputNotice": "背景由初始化生成。新推理读取保存的 brief、KG 和情境；本页可改名称，修改初始化请新建项目。"
+  },
+  "researchGoal": {
+    "title": "研究目标",
+    "include": "关注范围",
+    "exclude": "排除范围",
+    "noneExcluded": "没有指定排除项",
+    "dates": "预测起点 → 截止日期",
+    "interval": "现实检查间隔",
+    "searchMethod": "搜索方式说明",
+    "initialSearch": "初始化搜索使用：研究问题 + 关注范围 + 起点日期。这是搜索规则，不是保存的实际执行记录。",
+    "watcherSearch": "Watcher 当前按选中的候选标题分别搜索，不是每轮围绕研究目标重新搜索。实际搜索词和日期见每次检查的“搜索详情”。",
+    "context": "项目背景全文",
+    "notRecorded": "未记录"
+  }
+}

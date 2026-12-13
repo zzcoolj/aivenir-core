@@ -1,0 +1,883 @@
+{
+  "common": {
+    "appName": "Aivenir",
+    "appDescription": "Un système de simulation décisionnelle fondé sur l’IA.",
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "success": "Succès",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "save": "Enregistrer",
+    "delete": "Supprimer",
+    "retry": "Réessayer",
+    "backToHome": "Retour à l'accueil",
+    "backToList": "Retour à la liste des projets",
+    "required": "Requis",
+    "optional": "Optionnel",
+    "expand": "Voir plus",
+    "collapse": "Voir moins"
+  },
+  "home": {
+    "title": "Mes Projets",
+    "createNew": "Créer un Nouveau Projet",
+    "noProjects": "Aucun projet pour le moment",
+    "noProjectsDesc": "Créez votre premier projet pour commencer à prédire les résultats",
+    "createProject": "Créer un Projet",
+    "createdAt": "Créé le",
+    "timeMachine": "Relecture historique",
+    "footer": "Aivenir - Simulez les futurs possibles. Adaptez-vous au fil des événements."
+  },
+  "newProject": {
+    "title": "Créer un Nouveau Projet",
+    "subtitle": "Remplissez les informations du projet et les parties prenantes pour commencer la prédiction des résultats",
+    "nameLabel": "Nom du Projet",
+    "namePlaceholder": "par ex., Stratégie de Croissance du Produit SaaS",
+    "contextLabel": "Contexte du Projet",
+    "contextPlaceholder": "Décrivez en détail le contexte, les objectifs, l'état actuel du projet...",
+    "contextHelp": "Des informations détaillées aident l'IA à générer des prédictions de résultats plus précises",
+    "stakeholdersLabel": "Parties Prenantes",
+    "stakeholdersHelp": "Ajoutez les personnes ou organisations clés qui influencent le projet",
+    "addStakeholder": "Ajouter",
+    "stakeholderNumber": "Partie Prenante #{number}",
+    "nameOrOrg": "Nom/Organisation",
+    "nameOrOrgPlaceholder": "par ex., PDG / CTO / Investisseur",
+    "leverage": "Influence (0-10)",
+    "resistance": "Résistance (0-10)",
+    "relationship": "Relation (0-10)",
+    "hiddenAgenda": "Agenda Caché (Optionnel)",
+    "hiddenAgendaPlaceholder": "par ex., Veut une sortie rapide avec profit",
+    "creating": "Création en cours...",
+    "createProject": "Créer le Projet",
+    "errorNameRequired": "Veuillez entrer le nom du projet",
+    "errorContextRequired": "Veuillez entrer le contexte du projet",
+    "errorStakeholderRequired": "Veuillez ajouter au moins une partie prenante",
+    "errorCreateFailed": "Échec de la création du projet",
+    "modeSelection": {
+      "title": "Choisir le Mode de Raisonnement",
+      "subtitle": "Différents modes conviennent à différents scénarios",
+      "selected": "Sélectionné",
+      "warning": "Avis Important",
+      "continue": "Continuer"
+    }
+  },
+  "project": {
+    "loadingProject": "Chargement du projet...",
+    "loadFailed": "Échec du chargement",
+    "endStates": "États Finaux",
+    "nodes": "Nœuds",
+    "cost": "Coût",
+    "runSimulation": "Exécuter la Simulation",
+    "rerunSimulation": "Réexécuter la Simulation",
+    "running": "En cours...",
+    "regenerating": "Régénération...",
+    "regenerateFromReality": "Régénérer à partir de la Réalité",
+    "noSimulationData": "Aucune donnée de simulation pour le moment",
+    "noSimulationDesc": "Cliquez sur 'Exécuter la Simulation' pour générer des prédictions de résultats et des chemins de décision",
+    "hasRealityTitle": "Points de Contrôle Réalité Existants",
+    "hasRealityDesc": "Vous pouvez régénérer les chemins ultérieurs basés sur les nœuds de réalité marqués pour mettre à jour les probabilités de résultats",
+    "clickToRegenerate": "Cliquez pour régénérer →",
+    "regenerateSuccess": "Régénération terminée !\n- Mis à jour {endStatesCount} probabilités de résultats\n- Généré {pathsCount} nouveaux chemins\n- Coût total : ${cost}",
+    "regenerateFailed": "Échec de la régénération",
+    "saveLayoutFailed": "Les positions de la mise en page n'ont pas été enregistrées. Réessayez.",
+    "resetLayoutFailed": "Échec de la réinitialisation de la mise en page. Réessayez."
+  },
+  "decisionTree": {
+    "title": "Arbre de Décision",
+    "nodeCount": "{count} nœuds",
+    "edgeCount": "{count} arêtes",
+    "clickToMark": "Cliquez sur le nœud pour marquer comme réalité",
+    "loadingTree": "Chargement de l'arbre de décision...",
+    "resetLayout": "Réinitialiser la mise en page",
+    "topologyView": "Topologie",
+    "timelineView": "Chronologie"
+  },
+  "timeMachine": {
+    "title": "Machine temporelle",
+    "createTitle": "Rejouer l'histoire jusqu'au présent",
+    "createDescription": "Un projet linéaire distinct sera créé. Il recherche des preuves, rapproche la réalité et avance fenêtre temporelle par fenêtre temporelle.",
+    "topic": "Sujet à rejouer",
+    "topicPlaceholder": "Par exemple : la montée en production de NVIDIA Blackwell",
+    "topicHelp": "Restez concis : ce texte est envoyé tel quel à la recherche web.",
+    "context": "Contexte initial (facultatif)",
+    "contextPlaceholder": "Faits connus à la date de départ, périmètre de décision et éléments à suivre…",
+    "contextHelp": "Utilisé par le modèle de raisonnement, sans être ajouté à la requête web.",
+    "topicRequired": "Saisissez un sujet à rejouer",
+    "startDate": "Date de début",
+    "endDate": "Date de fin",
+    "dateRangeInvalid": "La date de début doit précéder la date de fin",
+    "intervalDays": "Jours par étape",
+    "maxBranches": "Candidats par étape",
+    "confidenceThreshold": "Seuil de correspondance",
+    "language": "Langue de recherche",
+    "costNotice": "Une relecture lance des recherches web et des appels de modèle, ce qui peut générer des coûts.",
+    "start": "Démarrer la relecture historique",
+    "starting": "Création de la relecture...",
+    "startFailed": "Impossible de démarrer la relecture historique",
+    "runTitle": "Relecture historique",
+    "runInProgress": "Les fenêtres temporelles sont traitées une par une. Vous pourrez ouvrir le projet à la fin.",
+    "progress": "Progression",
+    "progressLoadFailed": "Impossible de mettre à jour la progression",
+    "cancelRun": "Annuler la relecture",
+    "cancelling": "Annulation...",
+    "cancelFailed": "Impossible d'annuler la relecture",
+    "openProject": "Ouvrir le projet généré",
+    "startAnother": "Démarrer une autre relecture",
+    "status": {
+      "completed": "Relecture terminée",
+      "failed": "Échec de la relecture",
+      "cancelled": "Relecture annulée",
+      "pending": "En attente de démarrage",
+      "running": "Relecture en cours"
+    },
+    "steps": "{count} étapes",
+    "step": "Étape {number}",
+    "matched": "Correspondance",
+    "realityInjected": "Réalité Injectée",
+    "noMatch": "Sans Correspondance",
+    "skipped": "Ignoré",
+    "confidence": "Confiance {value}%",
+    "newNodes": "+{count} nœuds",
+    "searchSummary": "Résumé",
+    "stats": "{matched} correspond. / {noMatch} sans",
+    "error": "Échec",
+    "runFailed": "La dernière relecture a échoué",
+    "loadFailed": "Impossible de charger les exécutions de la machine temporelle. Réessayez."
+  },
+  "endStateDashboard": {
+    "title": "Prédictions de Résultats",
+    "totalProbability": "Probabilité Totale",
+    "noEndStates": "Aucun résultat généré pour le moment",
+    "runToGenerate": "Exécutez la simulation pour générer des prédictions de résultats",
+    "desirability": "Désirabilité",
+    "keyIndicators": "Indicateurs Clés",
+    "indicatorsCount": "{count} indicateurs clés",
+    "moreIndicators": "+{count} indicateurs supplémentaires..."
+  },
+  "markReality": {
+    "title": "Marquer le Nœud comme Réalité",
+    "subtitle": "Enregistrez ce qui s'est réellement passé à ce nœud",
+    "nodeLabel": "Nœud",
+    "outcomeTypeLabel": "Type de Résultat",
+    "outcomeTypeBetter": "Meilleur que prévu",
+    "outcomeTypeExpected": "Conforme aux attentes",
+    "outcomeTypeWorse": "Pire que prévu",
+    "outcomeTypeDifferent": "Complètement différent",
+    "actualOutcomeLabel": "Résultat Réel",
+    "actualOutcomePlaceholder": "Décrivez ce qui s'est réellement passé...",
+    "actualDateLabel": "Date Réelle",
+    "newFactsLabel": "Faits Nouvellement Découverts",
+    "newFactsPlaceholder": "Un fait par ligne...",
+    "newFactsHelp": "Un fait par ligne, ces informations seront utilisées pour régénérer les chemins ultérieurs",
+    "userNotesLabel": "Notes",
+    "userNotesPlaceholder": "Notes ou commentaires supplémentaires...",
+    "warningTitle": "Après le marquage, le système va automatiquement :",
+    "warningAction1": "Marquer ce nœud comme 's'est produit'",
+    "warningAction2": "Élaguer les branches mutuellement exclusives (marquer comme 'exclu')",
+    "warningAction3": "Permettre la régénération des chemins ultérieurs basés sur ce point de contrôle pour mettre à jour les probabilités de résultats",
+    "submitting": "Soumission...",
+    "confirmMark": "Confirmer le Marquage",
+    "errorRequired": "Veuillez entrer le résultat réel",
+    "errorFailed": "Échec du marquage, veuillez réessayer",
+    "successMessage": "Nœud marqué comme réalité, les branches mutuellement exclusives ont été automatiquement élaguées"
+  },
+  "simulationMode": {
+    "title": "Sélectionner le Mode de Simulation",
+    "subtitle": "Choisissez le mode de simulation qui correspond à vos besoins",
+    "subtitleRerun": "Sélectionnez un mode de simulation pour réexécuter la simulation",
+    "default": "Par défaut",
+    "comingSoon": "Bientôt disponible",
+    "bestFor": "Meilleur pour",
+    "confirmRun": "Démarrer la Simulation",
+    "confirmRerun": "Réexécuter la Simulation",
+    "modes": {
+      "end_state_first": {
+        "name": "État Final d'Abord",
+        "description": "Générez d'abord les états finaux possibles, puis créez des chemins menant à chaque résultat. Pensée classique 'orientée résultats'.",
+        "features": [
+          "Générer d'abord 3-5 états finaux possibles",
+          "Créer plusieurs chemins pour chaque résultat",
+          "Explorer plusieurs futurs possibles",
+          "Fournit une perspective globale et une distribution de probabilité"
+        ],
+        "bestFor": "Décisions complexes, planification stratégique, scénarios nécessitant une perspective globale"
+      },
+      "end_state_first_with_restructure": {
+        "name": "État Final d'Abord + Restructuration de Nœuds",
+        "description": "Basé sur État Final d'Abord, restructure et optimise intelligemment les nœuds de chemin générés pour améliorer la cohérence et la faisabilité des chemins.",
+        "features": [
+          "Inclut toutes les fonctionnalités d'État Final d'Abord",
+          "Analyser automatiquement les relations entre les nœuds dans les chemins",
+          "Fusionner intelligemment les nœuds similaires pour réduire la redondance",
+          "Restructurer l'ordre des nœuds pour optimiser la logique des chemins"
+        ],
+        "bestFor": "Scénarios nécessitant des chemins de haute qualité et une attention aux détails d'exécution"
+      },
+      "linear": {
+        "name": "Raisonnement Linéaire",
+        "description": "En partant de l'état actuel, simulez progressivement les prochains événements possibles jusqu'à atteindre un état final. Similaire à la pensée traditionnelle 'étape par étape'.",
+        "features": [
+          "Démarrer la simulation à partir de l'état actuel",
+          "Générer plusieurs branches possibles à chaque étape",
+          "Construire l'arbre de décision progressivement",
+          "Convient à la planification à court terme et aux décisions séquentielles"
+        ],
+        "bestFor": "Planification à court terme, décisions séquentielles, scénarios nécessitant des étapes détaillées"
+      }
+    }
+  },
+  "versions": {
+    "title": "Historique des Versions",
+    "simulation": "Simulation",
+    "current": "Actuelle",
+    "restructured": "Restructuré",
+    "empty": "Aucun historique de version pour le moment",
+    "loadError": "Échec du chargement de l'historique des versions",
+    "expand": "Développer le panneau des versions",
+    "collapse": "Réduire le panneau des versions",
+    "restructure": "Restructuration des Nœuds",
+    "restructuring": "Restructuration en cours...",
+    "restructureSuccess": "Restructuration des nœuds terminée !\n- Nœuds originaux : {nodesBefore}\n- Après restructuration : {nodesAfter}\n- Groupes fusionnés : {mergeGroups}",
+    "restructureFailed": "Échec de la restructuration des nœuds"
+  },
+  "confirmDialog": {
+    "restructure": {
+      "title": "Confirmer la Restructuration des Nœuds",
+      "description": "La restructuration des nœuds analyse votre arbre de décision et fusionne intelligemment les nœuds similaires pour optimiser la structure des chemins.",
+      "whatItDoes": "Cela va :",
+      "action1": "Analyser tous les nœuds de chemin pour identifier les nœuds similaires ou en double",
+      "action2": "Fusionner les nœuds similaires pour réduire la redondance et clarifier les chemins",
+      "action3": "Créer une nouvelle version - vous pouvez revenir à tout moment",
+      "note": "Remarque : La restructuration ne supprimera aucun état final ni ne modifiera les résultats de prédiction, elle optimise uniquement l'affichage des chemins.",
+      "confirm": "Démarrer la Restructuration"
+    },
+    "rerunSimulation": {
+      "title": "Confirmer la Réexécution de la Simulation",
+      "description": "Réexécuter la simulation générera des prédictions entièrement nouvelles basées sur le contexte actuel de votre projet.",
+      "whatItDoes": "Cela va :",
+      "action1": "Générer des prédictions d'état final et des chemins d'évolution entièrement nouveaux",
+      "action2": "Sauvegarder les données de simulation actuelles en tant que version historique",
+      "action3": "Les marqueurs de réalité repartiront de zéro - tous les nœuds devront être re-marqués",
+      "note": "Conseil : Si vous souhaitez uniquement mettre à jour les prédictions en fonction de la réalité marquée, utilisez plutôt 'Régénérer à partir de la Réalité'.",
+      "confirm": "Réexécuter"
+    }
+  },
+  "llmUsage": {
+    "title": "LLM Total du Projet",
+    "totalCalls": "Appels",
+    "inputTokens": "Entrée",
+    "outputTokens": "Sortie",
+    "byModel": "Par Modèle",
+    "byStage": "Par Étape",
+    "calls": "appels",
+    "noData": "Aucune donnée d'utilisation LLM pour le moment"
+  },
+  "metaSidebar": {
+    "title": "Info",
+    "expand": "Développer le panneau d'info",
+    "collapse": "Réduire le panneau d'info"
+  },
+  "projectSnapshot": {
+    "title": "Instantané du Projet",
+    "context": "Contexte",
+    "stakeholders": "Parties Prenantes",
+    "showMore": "Voir plus",
+    "showLess": "Voir moins",
+    "editHint": "Modifier ? Cliquez",
+    "rerunLink": "Relancer la Simulation"
+  },
+  "editProject": {
+    "title": "Modifier le Projet",
+    "subtitle": "Modifier le contexte du projet et les parties prenantes",
+    "subtitleRerun": "Vous pouvez mettre à jour les informations du projet avant de relancer la simulation",
+    "backToProject": "Retour au Projet",
+    "loadError": "Échec du chargement du projet",
+    "saveError": "Échec de l'enregistrement",
+    "saving": "Enregistrement...",
+    "save": "Enregistrer",
+    "saveAndRun": "Enregistrer et Lancer la Simulation",
+    "rerunBannerTitle": "Relancer la Simulation",
+    "rerunBannerDesc": "Vous pouvez mettre à jour le contexte du projet et les parties prenantes avant de lancer une nouvelle simulation. Ces modifications seront reflétées dans les nouvelles prédictions.",
+    "selectSourceTitle": "Choisir le Point de Départ",
+    "selectSourceDesc": "Vous consultez une ancienne version (Simulation #{treeNumber} v{versionNumber}). Choisissez les paramètres de version à utiliser pour la re-simulation",
+    "currentVersionSource": "Paramètres de Simulation #{treeNumber} v{versionNumber} (Vue Actuelle)",
+    "latestVersionSource": "Paramètres de Simulation #{treeNumber} v{versionNumber} (Dernière Version)"
+  },
+  "fullScreenLoader": {
+    "pleaseWait": "Veuillez patienter, cela peut prendre un moment...",
+    "savingProject": "Enregistrement des informations du projet...",
+    "runningSimulation": "Génération des prédictions en cours, veuillez patienter...",
+    "restructuring": "Restructuration des nœuds, optimisation de la structure des chemins...",
+    "regenerating": "Régénération des prédictions basée sur la réalité...",
+    "markingReality": "Marquage du nœud et mise à jour des chemins..."
+  },
+  "deleteProject": {
+    "title": "Supprimer le Projet",
+    "description": "Cette action supprimera définitivement le projet et toutes ses données. Cette action est irréversible.",
+    "warningTitle": "Cette action va :",
+    "warning1": "Supprimer définitivement le projet et tout l'historique des versions",
+    "warning2": "Supprimer toutes les données de simulation et prédictions de résultats",
+    "warning3": "Supprimer tous les points de contrôle réalité marqués",
+    "confirmLabel": "Veuillez saisir {projectName} pour confirmer :",
+    "confirmButton": "Supprimer le Projet",
+    "deleting": "Suppression..."
+  },
+  "dangerZone": {
+    "title": "Zone Dangereuse",
+    "deleteProject": "Supprimer le Projet",
+    "deleteWarning": "Supprimer définitivement ce projet et toutes ses données."
+  },
+  "batchDelete": {
+    "manage": "Gestion par lot",
+    "cancel": "Annuler",
+    "selected": "{count} projets sélectionnés",
+    "selectAll": "Tout sélectionner",
+    "deselectAll": "Tout désélectionner",
+    "deleteSelected": "Supprimer la sélection",
+    "confirmTitle": "Confirmer la suppression par lot",
+    "confirmDesc": "Êtes-vous sûr de vouloir supprimer les {count} projets suivants ? Cette action est irréversible.",
+    "projectList": "Projets à supprimer :",
+    "andMore": "et {count} autres...",
+    "deleting": "Suppression...",
+    "delete": "Supprimer ({count})"
+  },
+  "linear": {
+    "title": "Raisonnement Linéaire",
+    "loading": "Chargement...",
+    "notStarted": "Le raisonnement linéaire n'a pas démarré. Cliquez pour commencer l'évolution étape par étape.",
+    "start": "Démarrer",
+    "starting": "Démarrage...",
+    "step": "Étape",
+    "nodes": "Nœuds",
+    "frontier": "Frontière",
+    "endStates": "États Finaux",
+    "advance": "Avancer",
+    "advancing": "Avancement...",
+    "config": "Configuration",
+    "maxSteps": "Étapes Max",
+    "branches": "Branches/Étape",
+    "mergeFreq": "Fréquence Fusion",
+    "endDetection": "Détection Fin",
+    "disabled": "Désactivé",
+    "everyNSteps": "Toutes les {n} étapes",
+    "detectedEndStates": "États Finaux Détectés",
+    "waitingForMark": "En attente du marquage réalité",
+    "advanceRateLimited": "Le service de modèle est temporairement occupé ; la couche suivante n'a pas été générée",
+    "advancePending": "La prochaine couche de candidats n'a pas été générée",
+    "advanceSaved": "Le marquage de réalité est enregistré ; réessayez la génération plus tard.",
+    "markingSaved": "Le marquage de réalité est enregistré.",
+    "retryAdvance": "Réessayer la génération suivante",
+    "maxStepsReached": "La limite d'étapes de raisonnement est atteinte",
+    "pendingSuggestions": "{count} suggestions en attente",
+    "runtimeSettings": {
+      "title": "Run settings",
+      "help": "Applies to the next generation or Watcher check. Check interval comes from the brief.",
+      "interval": "Check interval",
+      "max_total_steps": "Maximum rounds",
+      "max_branches_per_step": "Candidates per round",
+      "search_budget": "Candidate searches per Watcher check",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved for the next task",
+      "error": "Save failed"
+    }
+  },
+  "watcher": {
+    "candidateCounts": "Sélectionnés : période actuelle {current} · précédentes {previous}",
+    "pendingVerificationHint": "Preuves insuffisantes. Vérifications par date et budget ; ce n’est pas un fait du KG.",
+    "pendingVerification": "À vérifier à nouveau",
+    "actionValidated": "Période vérifiée",
+    "actionNoUpdate": "Aucune mise à jour importante",
+    "dueDescription": "À chaque intervalle, sélectionner les candidats par date de vérification dans le budget de recherche, puis rechercher chacun séparément. Les dates des candidats différés restent inchangées ; continuer même sans mise à jour importante.",
+    "enableDue": "Activer la vérification à échéance",
+    "disableDue": "Désactiver la vérification automatique",
+    "dueTime": "Prochaine vérification :",
+    "title": "Vérification de la réalité",
+    "loading": "Chargement...",
+    "settings": "Paramètres",
+    "activeStatus": "Agent actif - opérations utilisateur désactivées",
+    "manualStatus": "La réalité est vérifiée uniquement lorsque vous cliquez sur Exécuter ; aucune planification automatique n'est active.",
+    "totalRuns": "Exécutions",
+    "totalMarks": "Marqués",
+    "totalBranches": "Branches",
+    "triggerNow": "Exécuter",
+    "running": "En cours...",
+    "configTitle": "Configuration",
+    "interval": "Intervalle",
+    "threshold": "Seuil",
+    "language": "Langue",
+    "budget": "Budget",
+    "costThisMonth": "Coût ce mois",
+    "recentRuns": "Exécutions Récentes",
+    "showMore": "Voir plus",
+    "showLess": "Voir moins",
+    "lastRun": "Dernière exécution",
+    "justNow": "À l'instant",
+    "minutesAgo": "Il y a {n} min",
+    "hoursAgo": "Il y a {n} h",
+    "daysAgo": "Il y a {n} jours",
+    "actionMarked": "Marqué et Avancé",
+    "actionBranch": "Branche Ajoutée",
+    "actionNone": "Aucune Action",
+    "actionPending": "En attente",
+    "actionMarkedOnly": "Marqué ; la couche suivante n'a pas été générée",
+    "actionMarkedNeedsRetry": "Marqué ; le service a limité la génération de la couche suivante",
+    "retryAdvanceHint": "La réalité est enregistrée. Vous pouvez réessayer de générer la couche suivante.",
+    "disableToRetry": "La réalité est enregistrée. Désactivez le moniteur avant de réessayer manuellement.",
+    "retryAdvance": "Réessayer la génération",
+    "intervalTooltip": "Fréquence de vérification des mises à jour. Des intervalles plus courts détectent les changements plus rapidement mais consomment plus de budget.",
+    "thresholdTooltip": "Niveau de confiance minimum requis pour que l'agent agisse. Des seuils plus élevés sont plus prudents.",
+    "languageTooltip": "Langue utilisée lors de la recherche d'actualités et d'informations. Choisissez la langue pertinente pour votre projet.",
+    "budgetTooltip": "Limite mensuelle des coûts API. Une fois atteinte, l'agent s'arrête jusqu'au mois suivant.",
+    "saving": "Enregistrement...",
+    "saveSuccess": "Enregistré",
+    "saveFailed": "Échec de l'enregistrement",
+    "nextRunHint": "Les modifications prendront effet à la prochaine exécution",
+    "searchDetails": {
+      "title": "Voir les détails de recherche",
+      "readOnly": "Données du journal d’exécution. Ouvrir cette section ne lance aucune recherche ni appel de modèle.",
+      "notReady": "L’exécution est en cours. Les détails seront disponibles à sa fin.",
+      "notRecordedHint": "Ce journal ne contient pas de détails de recherche ; cela ne prouve pas qu’aucune recherche n’a eu lieu.",
+      "query": "Requête réellement utilisée",
+      "candidate": "Événement à vérifier · ID",
+      "window": "Dates des publications · UTC, bornes incluses",
+      "limit": "Nombre maximal de résultats demandé",
+      "published": "Date de publication",
+      "results": "Résultats de recherche reçus",
+      "selected": "Sources sélectionnées",
+      "selectedHint": "Sélection après filtrage des dates et dédoublonnage. Une source sélectionnée n’est pas intégralement validée et son contenu ne devient pas automatiquement un fait du KG.",
+      "noResults": "La recherche a renvoyé 0 résultat.",
+      "noSelected": "Aucune source exploitable sélectionnée.",
+      "notRecorded": "Non enregistré",
+      "close": "Fermer",
+      "snippet": "Lire l’extrait retourné"
+    }
+  },
+  "aiGuide": {
+    "welcome": {
+      "title": "Consultant IA de Projet",
+      "subtitle": "Décrivez votre situation et l'IA vous aidera à organiser les informations clés",
+      "placeholder": "ex., Je considère une nouvelle opportunité d'emploi..."
+    },
+    "chat": {
+      "thinking": "Analyse en cours...",
+      "sendButton": "Envoyer",
+      "inputPlaceholder": "Décrivez votre situation..."
+    },
+    "progress": {
+      "title": "Complétude des Informations",
+      "complete": "Prêt à générer",
+      "incomplete": "Continuez à ajouter des détails"
+    },
+    "extraction": {
+      "generating": "Extraction des données...",
+      "generateNow": "Générer Maintenant",
+      "readyToGenerate": "Les informations sont complètes",
+      "canGenerateAnytime": "Vous pouvez générer à tout moment",
+      "missingInfo": "Informations possiblement manquantes"
+    },
+    "preview": {
+      "title": "Résultats de l'Analyse IA",
+      "subtitle": "Vérifiez les informations extraites",
+      "confidence": "Confiance",
+      "warnings": "Notes",
+      "accept": "Utiliser Cette Analyse",
+      "reextract": "Redémarrer la Conversation",
+      "editHint": "Redirection vers le formulaire pour modifications"
+    },
+    "explanations": {
+      "viewAIAnalysis": "Voir l'Analyse IA",
+      "hideAnalysis": "Masquer l'Analyse",
+      "aiExplanation": "Raisonnement IA",
+      "scoreReason": "Raisonnement du Score"
+    },
+    "errors": {
+      "chatError": "Erreur de chat, veuillez réessayer",
+      "extractionFailed": "Extraction échouée, ajoutez plus de détails",
+      "networkError": "Erreur réseau, vérifiez la connexion"
+    },
+    "publicInfo": {
+      "searchResults": "Résultats de Recherche",
+      "welcomeTitle": "Suivi d'Informations Publiques",
+      "welcomeSubtitle": "Dites-moi quel événement public vous voulez suivre. Je rechercherai les dernières infos",
+      "welcomePlaceholder": "ex., Je veux suivre l'action NVIDIA, les relations US-Chine..."
+    },
+    "modelSetup": {
+      "title": "Connectez d'abord un modèle",
+      "description": "La création nécessite un modèle de génération. Ajoutez votre clé OpenRouter et l'identifiant du modèle dans les réglages locaux.",
+      "action": "Ouvrir les réglages du modèle",
+      "checking": "Vérification des réglages du modèle…"
+    }
+  },
+  "navigation": {
+    "label": "Navigation principale",
+    "tagline": "Espace de raisonnement stratégique",
+    "projects": "Projets",
+    "settings": "Réglages"
+  },
+  "settings": {
+    "eyebrow": "Exécution",
+    "title": "Modèles et exécution",
+    "intro": "Le choix du modèle reste derrière une frontière remplaçable. Cette page ne stocke que des identifiants de modèles ; les clés restent dans les variables d'environnement locales du backend.",
+    "localScope": "Écriture locale",
+    "loading": "Lecture des réglages locaux…",
+    "retry": "Réessayer",
+    "save": "Enregistrer les réglages locaux",
+    "saving": "Enregistrement…",
+    "saved": "Enregistré. Les futures requêtes utiliseront ces modèles.",
+    "remoteReadOnly": "Les environnements distants et de production sont en lecture seule depuis cette page.",
+    "errors": {
+      "load": "Impossible de lire les réglages d'exécution",
+      "save": "Impossible d'enregistrer les réglages d'exécution"
+    },
+    "connection": {
+      "kicker": "Connexion",
+      "title": "OpenRouter",
+      "ready": "Clé configurée",
+      "missingKey": "Clé non configurée",
+      "description": "Les appels de modèles utilisent OpenRouter. Aucun appel réel n'est fait avant le choix d'un modèle.",
+      "keyNote": "Définissez OPENROUTER_API_KEY dans backend/.env. Cette page n'affiche, n'envoie ni n'enregistre jamais la clé."
+    },
+    "models": {
+      "kicker": "Génération",
+      "title": "LLM ordinaire",
+      "description": "Utilisé pour la conversation, l'extraction et la simulation. Un modèle de jugement vide réutilise le modèle de génération.",
+      "generation": {
+        "label": "Identifiant du modèle de génération",
+        "placeholder": "ex. provider/model",
+        "help": "Doit être un modèle de génération de texte OpenRouter."
+      },
+      "judgment": {
+        "label": "Identifiant LLM de jugement (facultatif)",
+        "placeholder": "Laisser vide pour réutiliser la génération",
+        "help": "Used for source review, Watcher validation and ordinary reasoning judgments."
+      }
+    },
+    "judgment": {
+      "kicker": "Stratégie de jugement",
+      "title": "Jev et comparaison",
+      "jev": {
+        "label": "Identifiant de modèle Jev (facultatif)",
+        "placeholder": "ex. typesafe/...",
+        "help": "Jev sert uniquement aux choix discrets, jamais à la génération de texte."
+      },
+      "notActive": "This policy applies to KG candidate and coexistence judgments. Source reviews and Watcher evidence validation use ordinary LLMs.",
+      "modes": {
+        "llm": {
+          "title": "LLM ordinaire",
+          "description": "Utiliser uniquement le jugement structuré du LLM ordinaire."
+        },
+        "jev": {
+          "title": "Jev",
+          "description": "Utiliser uniquement Jev pour un jugement à choix discret."
+        },
+        "compare": {
+          "title": "Comparaison parallèle",
+          "description": "Conserver le LLM ordinaire comme résultat principal et enregistrer Jev en parallèle."
+        }
+      }
+    },
+    "safeguards": {
+      "kicker": "Limites d'appel",
+      "title": "Protections locales",
+      "requests": "Requêtes par processus",
+      "cost": "Plafond de coût rapporté",
+      "concurrency": "Concurrence",
+      "retries": "Transient network retries",
+      "no": "Désactivées",
+      "note": "Process safeguards come from config.yaml and require a restart. Only transient network failures are retried; model content errors are not."
+    },
+    "linearParameters": {
+      "title": "Paramètres avancés du raisonnement linéaire",
+      "help": "Pour les projets KG. Les modifications prennent effet à la prochaine tâche.",
+      "range": "Plage {min}–{max} ; défaut {default}",
+      "search_results": "Search results per query",
+      "selected_sources": "Articles read per query",
+      "extraction_temperature": "Température d’extraction, de fusion et de validation",
+      "source_judge_temperature": "Source review temperature",
+      "pipeline_max_tokens": "Knowledge processing output token limit",
+      "pipeline_timeout": "Knowledge processing timeout (seconds)",
+      "generation_temperature": "Reasoning temperature",
+      "generation_max_tokens": "Reasoning output token limit",
+      "generation_timeout": "Reasoning timeout (seconds)",
+      "searchProvider": "Search provider",
+      "searchProviderHelp": "Global: affects end-state and other search workflows. Keys stay in backend/.env.",
+      "maxInput": "Input character limit",
+      "maxOutput": "Output token safeguard",
+      "retryDelay": "Network retry delay",
+      "uncertainCharge": "Uncertain charge event limit",
+      "source_chunk_chars": "Caractères maximum par segment",
+      "source_chunk_overlap": "Caractères communs entre segments"
+    }
+  },
+  "modes": {
+    "endStateFirst": {
+      "title": "État Final d'Abord",
+      "description": "Générer les résultats possibles d'abord, puis explorer les chemins",
+      "feature1": "Orienté objectif, idéal pour la planification",
+      "feature2": "Générer plusieurs résultats possibles",
+      "feature3": "Probabilités claires pour la prise de décision"
+    },
+    "linear": {
+      "title": "Raisonnement Linéaire",
+      "description": "Évoluer depuis l'état actuel, détecter automatiquement les fins",
+      "feature1": "Branchement naturel, évolution continue",
+      "feature2": "Information progressive, scénarios incertains",
+      "feature3": "Détection automatique des états finaux"
+    }
+  },
+  "forecast": {
+    "title": "Prévisions",
+    "description": "Prédire les scénarios à long terme basés sur les informations complètes de l'arbre",
+    "generate": "Générer les prévisions",
+    "generating": "Analyse en cours...",
+    "error": "Échec de la génération des prévisions",
+    "analysisSummary": "Résumé de l'analyse",
+    "generatedAt": "Généré le",
+    "keyDrivers": "Facteurs clés",
+    "earlySignals": "Signaux précoces",
+    "impactAssessment": "Évaluation de l'impact"
+  },
+  "suggestion": {
+    "title": "Suggestions IA",
+    "description": "Description",
+    "evidence": "Preuves de recherche",
+    "accept": "Accepter et ajouter un nœud",
+    "ignore": "Ignorer",
+    "acceptFailed": "Échec de l'acceptation de la suggestion",
+    "ignoreFailed": "Échec de l'ignorance de la suggestion",
+    "helpText": "Accepter pour ajouter un nouveau nœud (en attente), ou ignorer pour rejeter"
+  },
+  "endStateInput": {
+    "newProject": {
+      "title": "Créer un Nouveau Projet",
+      "subtitle": "Remplissez les informations du projet et les parties prenantes pour commencer la prédiction des résultats",
+      "nameLabel": "Nom du Projet",
+      "namePlaceholder": "par ex., Stratégie de Croissance du Produit SaaS",
+      "contextLabel": "Contexte du Projet",
+      "contextPlaceholder": "Décrivez en détail le contexte, les objectifs, l'état actuel du projet...",
+      "contextHelp": "Des informations détaillées aident l'IA à générer des prédictions de résultats plus précises",
+      "stakeholdersLabel": "Parties Prenantes",
+      "stakeholdersHelp": "Ajoutez les personnes ou organisations clés qui influencent le projet",
+      "addStakeholder": "Ajouter",
+      "stakeholderNumber": "Partie Prenante #{number}",
+      "nameOrOrg": "Nom/Organisation",
+      "nameOrOrgPlaceholder": "par ex., PDG / CTO / Investisseur",
+      "leverage": "Influence (0-10)",
+      "resistance": "Résistance (0-10)",
+      "relationship": "Relation (0-10)",
+      "hiddenAgenda": "Agenda Caché (Optionnel)",
+      "hiddenAgendaPlaceholder": "par ex., Veut une sortie rapide avec profit",
+      "creating": "Création en cours...",
+      "createProject": "Créer le Projet",
+      "errorNameRequired": "Veuillez entrer le nom du projet",
+      "errorContextRequired": "Veuillez entrer le contexte du projet",
+      "errorStakeholderRequired": "Veuillez ajouter au moins une partie prenante",
+      "errorCreateFailed": "Échec de la création du projet"
+    },
+    "aiGuide": {
+      "welcome": {
+        "title": "Consultant IA de Projet",
+        "subtitle": "Décrivez votre situation et l'IA vous aidera à organiser les informations clés",
+        "placeholder": "ex., Je considère une nouvelle opportunité d'emploi..."
+      },
+      "chat": {
+        "thinking": "Analyse en cours...",
+        "sendButton": "Envoyer",
+        "inputPlaceholder": "Décrivez votre situation..."
+      },
+      "progress": {
+        "title": "Complétude des Informations",
+        "complete": "Prêt à générer",
+        "incomplete": "Continuez à ajouter des détails"
+      },
+      "extraction": {
+        "generating": "Extraction des données...",
+        "generateNow": "Générer Maintenant",
+        "readyToGenerate": "Les informations sont complètes",
+        "canGenerateAnytime": "Vous pouvez générer à tout moment",
+        "missingInfo": "Informations possiblement manquantes"
+      },
+      "preview": {
+        "title": "Résultats de l'Analyse IA",
+        "subtitle": "Vérifiez les informations extraites",
+        "confidence": "Confiance",
+        "warnings": "Notes",
+        "accept": "Utiliser Cette Analyse",
+        "reextract": "Redémarrer la Conversation",
+        "editHint": "Redirection vers le formulaire pour modifications"
+      },
+      "explanations": {
+        "viewAIAnalysis": "Voir l'Analyse IA",
+        "hideAnalysis": "Masquer l'Analyse",
+        "aiExplanation": "Raisonnement IA",
+        "scoreReason": "Raisonnement du Score"
+      },
+      "errors": {
+        "chatError": "Erreur de chat, veuillez réessayer",
+        "extractionFailed": "Extraction échouée, ajoutez plus de détails",
+        "networkError": "Erreur réseau, vérifiez la connexion"
+      },
+      "modelSetup": {
+        "title": "Connectez d'abord un modèle",
+        "description": "La création nécessite un modèle de génération. Ajoutez votre clé OpenRouter et l'identifiant du modèle dans les réglages locaux.",
+        "action": "Ouvrir les réglages du modèle",
+        "checking": "Vérification des réglages du modèle…"
+      }
+    }
+  },
+  "linearInput": {
+    "back": "Retour aux projets",
+    "title": "Initialisation linéaire",
+    "description": "Définissez la question, le périmètre et les dates, puis recherchez des sources pour construire le graphe.",
+    "search": "Confirmer et rechercher",
+    "preview": "Vérifier l’initialisation",
+    "reviewHelp": "Vérifiez les connaissances et leurs sources. Une source ne constitue pas une vérification indépendante. Modifier le périmètre ou les dates nécessite une nouvelle recherche.",
+    "name": "Nom du projet",
+    "kg": "Connaissances pour l’analyse",
+    "emptyKG": "Sources insuffisantes pour établir des relations.",
+    "entityLabel": "Nom",
+    "entityDescription": "Sens et rôle",
+    "uncertainties": "Questions non résolues (une par ligne)",
+    "evidence": "Sources",
+    "sourceReview": "Vérification de la source",
+    "acceptedItems": "Éléments acceptés",
+    "notAdopted": "Non retenus",
+    "readFailed": "Article indisponible ; extrait de recherche non substitué",
+    "source": "Voir la source",
+    "noDate": "Date de publication indisponible",
+    "save": "Confirmer et créer le projet",
+    "revise": "Modifier la question et le temps",
+    "brief": {
+      "question": "Que souhaitez-vous prévoir ?",
+      "scope": "Périmètre",
+      "scopeInclude": "Quels aspects vous intéressent ?",
+      "scopeExclude": "Quels aspects exclure ? (facultatif)",
+      "as_of": "Date de départ",
+      "horizon": "Prévoir jusqu’au",
+      "step_scale": "À quelle fréquence vérifier la réalité ?"
+    },
+    "loading": {
+      "initialize": "Recherche et préparation de l’initialisation…",
+      "save": "Enregistrement…"
+    },
+    "entity": {
+      "Actor": "Acteur",
+      "Capability": "Capacité",
+      "Constraint": "Contrainte",
+      "Fact": "Fait",
+      "Evidence": "Preuve"
+    },
+    "relation": {
+      "has_capability": "a la capacité",
+      "constrained_by": "est limité par",
+      "about": "concerne"
+    },
+    "taskForm": "Définir la tâche",
+    "weekly": "Une fois par semaine",
+    "intervalHelp": "Vérifier la réalité à cet intervalle. Les événements prévus peuvent être plus lointains ou sans date connue.",
+    "background": "Que savez-vous déjà ? (facultatif)",
+    "backgroundPlaceholder": "Ajoutez du contexte ou collez un texte source ; sinon laissez vide.",
+    "backgroundHelp": "Ce texte est une source fournie par l’utilisateur, pas un fait automatiquement vérifié.",
+    "questionPlaceholder": "Par exemple : Quel effet les élections auront-elles sur la politique de Trump ?",
+    "includePlaceholder": "Par exemple : législation, budgets et politique exécutive",
+    "excludePlaceholder": "Laissez vide si rien ne doit être exclu.",
+    "dateError": "La date de fin doit être postérieure à la date de départ.",
+    "daily": "Une fois par jour",
+    "sourceChunks": "Texte intégral traité en {count} segments ; tous les éléments extraits ont été vérifiés.",
+    "emptySourceSegments": "Aucun élément pertinent dans {count} segments ; aucun appel de vérification pour ceux-ci."
+  },
+  "kgViewer": {
+    "title": "Graphe de connaissances · KG",
+    "counts": "{nodes} nœuds de connaissance · {edges} relations · {sources} sources",
+    "graph": "Graphe",
+    "statements": "Faits",
+    "details": "Détails du nœud et de la relation",
+    "select": "Sélectionnez un nœud ou une relation pour consulter son contenu, ses assertions et ses sources.",
+    "interaction": "Déplacer les nœuds ou le fond · Défiler pour zoomer · Sélectionner les relations proches",
+    "inspect": "Consulter",
+    "isolated": "Ce nœud n’a aucune liaison.",
+    "validDate": "Date de validité",
+    "publishedDate": "Date de publication",
+    "unknown": "Inconnue",
+    "sources": "Sources justificatives",
+    "openSource": "Ouvrir la source",
+    "material": "Lire le contenu importé",
+    "noEvidence": "Aucune référence fournie.",
+    "separate": "Les faits sont conservés dans le graphe avec leurs références aux preuves.",
+    "noStatements": "Aucun nœud de fait.",
+    "empty": "Le KG est vide.",
+    "invalid": "Lecture impossible : vérifiez le JSON, les types, les références et les extrémités des relations. Le graphe actuel est conservé.",
+    "nodeUnit": "nœuds",
+    "back": "Retour à l’espace de travail",
+    "example": "Exemple de graphe · Publication d’Atlas",
+    "exampleHelp": "Connaissances et sources à vérifier, notamment leur période de validité.",
+    "import": "Importer un KG JSON",
+    "reset": "Restaurer l’exemple",
+    "tooLarge": "Fichier trop volumineux. Limite : 2 Mo.",
+    "localOnly": "Les fichiers restent dans cette page du navigateur, sans envoi ni sauvegarde du projet.",
+    "entity": {
+      "Actor": "Acteur",
+      "Capability": "Capacité",
+      "Constraint": "Contrainte",
+      "Fact": "Fait",
+      "Evidence": "Preuve"
+    },
+    "relation": {
+      "has_capability": "a la capacité",
+      "constrained_by": "soumis à",
+      "about": "concerne",
+      "supported_by": "étayé par"
+    },
+    "kind": {
+      "state": "Fait"
+    },
+    "importHelp": "Données du fichier importé. Le lecteur vérifie la structure et les références, sans juger la véracité des affirmations.",
+    "expandView": "Agrandir la vue",
+    "collapseView": "Réduire la vue",
+    "showEvidence": "Afficher les nœuds sources",
+    "searchNodes": "Rechercher des nœuds",
+    "searchPlaceholder": "Rechercher ; les acteurs principaux sont affichés par défaut",
+    "networkLabel": "Réseau de connaissances déplaçable et zoomable",
+    "zoomIn": "Agrandir le graphe",
+    "zoomOut": "Réduire le graphe",
+    "fitGraph": "Afficher tout le graphe",
+    "relayout": "Réorganiser le graphe",
+    "focusRelations": "Centrer les relations"
+  },
+  "kgReasoning": {
+    "lastValidation": "Dernier résultat du Watcher",
+    "outcomes": {
+      "confirmed": "Confirmé",
+      "modified": "Avec différence",
+      "rejected": "Réfuté",
+      "unknown": "À vérifier"
+    },
+    "unknownTime": "Date de prédiction inconnue",
+    "nextCheck": "Prochaine vérification",
+    "lastChecked": "Dernière vérification réussie",
+    "waiting": "Réalité enregistrée. Confirmez ou rejetez les autres événements de cette étape ; ils peuvent coexister. La suite commence une fois tous traités.",
+    "conditions": "Conditions",
+    "assumptions": "Hypothèses",
+    "facts": "Références factuelles",
+    "gaps": "Questions ouvertes",
+    "coexistence": "Coexistence des événements",
+    "can_cooccur": "Peuvent coexister",
+    "mutually_exclusive": "Mutuellement exclusifs",
+    "unknown": "Indéterminé",
+    "window": "Fenêtre temporelle",
+    "savedInputNotice": "Ce contexte provient de l’initialisation. Le raisonnement lit le brief, le KG et la situation enregistrés. Modifiez ici le nom ; créez un nouveau projet pour changer l’initialisation."
+  },
+  "researchGoal": {
+    "title": "Objectif de recherche",
+    "include": "Périmètre inclus",
+    "exclude": "Périmètre exclu",
+    "noneExcluded": "Aucune exclusion précisée",
+    "dates": "Début → fin de prévision",
+    "interval": "Intervalle de vérification",
+    "searchMethod": "Fonctionnement des recherches",
+    "initialSearch": "L’initialisation recherche : question + périmètre inclus + date de départ. Il s’agit de la règle, pas d’un journal d’exécution.",
+    "watcherSearch": "Watcher recherche actuellement le titre de chaque événement sélectionné ; il ne relance pas une recherche globale sur l’objectif à chaque tour. Les requêtes et dates figurent dans les détails de chaque vérification.",
+    "context": "Contexte complet du projet",
+    "notRecorded": "Non enregistré"
+  }
+}

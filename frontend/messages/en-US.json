@@ -1,0 +1,1004 @@
+{
+  "common": {
+    "appName": "Aivenir",
+    "appDescription": "An AI decision simulation system.",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirm": "Confirm",
+    "save": "Save",
+    "delete": "Delete",
+    "retry": "Retry",
+    "backToHome": "Back to Home",
+    "backToList": "Back to Project List",
+    "required": "Required",
+    "optional": "Optional",
+    "expand": "Show more",
+    "collapse": "Show less",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "home": {
+    "title": "My Projects",
+    "createNew": "Create New Project",
+    "noProjects": "No projects yet",
+    "noProjectsDesc": "Create your first project to start predicting outcomes",
+    "createProject": "Create Project",
+    "createdAt": "Created on",
+    "timeMachine": "Historical replay",
+    "footer": "Aivenir - Simulate possible futures. Adapt as reality unfolds."
+  },
+  "newProject": {
+    "title": "Create New Project",
+    "subtitle": "Fill in project information and stakeholders to start outcome prediction",
+    "nameLabel": "Project Name",
+    "namePlaceholder": "e.g., SaaS Product Growth Strategy",
+    "contextLabel": "Project Background",
+    "contextPlaceholder": "Describe project background, goals, current status in detail...",
+    "contextHelp": "Detailed background information helps AI generate more accurate outcome predictions",
+    "reasoningModeLabel": "Reasoning Mode",
+    "reasoningModeHelp": "Choose how the system will simulate future outcomes. This cannot be changed later.",
+    "modeSelection": {
+      "title": "Choose Reasoning Mode",
+      "subtitle": "Different modes suit different scenarios. Choose based on your needs",
+      "selected": "Selected",
+      "warning": "Important Notice",
+      "continue": "Continue"
+    },
+    "stakeholdersLabel": "Stakeholders",
+    "stakeholdersHelp": "Add key individuals or organizations that influence the project",
+    "addStakeholder": "Add",
+    "stakeholderNumber": "Stakeholder #{number}",
+    "nameOrOrg": "Name/Organization",
+    "nameOrOrgPlaceholder": "e.g., CEO / CTO / Investor",
+    "leverage": "Influence (0-10)",
+    "resistance": "Resistance (0-10)",
+    "relationship": "Relationship (0-10)",
+    "hiddenAgenda": "Hidden Agenda (Optional)",
+    "hiddenAgendaPlaceholder": "e.g., Wants quick profit exit",
+    "creating": "Creating...",
+    "createProject": "Create Project",
+    "errorNameRequired": "Please enter project name",
+    "errorContextRequired": "Please enter project background",
+    "errorStakeholderRequired": "Please add at least one stakeholder",
+    "errorCreateFailed": "Failed to create project"
+  },
+  "project": {
+    "loadingProject": "Loading project...",
+    "loadFailed": "Load failed",
+    "endStates": "End States",
+    "nodes": "Nodes",
+    "cost": "Cost",
+    "runSimulation": "Run Simulation",
+    "rerunSimulation": "Re-run Simulation",
+    "running": "Running...",
+    "regenerating": "Regenerating...",
+    "regenerateFromReality": "Regenerate from Reality",
+    "noSimulationData": "No simulation data yet",
+    "noSimulationDesc": "Click 'Run Simulation' to generate outcome predictions and decision paths",
+    "hasRealityTitle": "Reality Checkpoints Exist",
+    "hasRealityDesc": "You can regenerate subsequent paths based on marked reality nodes to update outcome probabilities",
+    "clickToRegenerate": "Click to regenerate →",
+    "regenerateSuccess": "Regeneration complete!\n- Updated {endStatesCount} outcome probabilities\n- Generated {pathsCount} new paths",
+    "regenerateFailed": "Regeneration failed",
+    "saveLayoutFailed": "Layout positions were not saved. Please retry.",
+    "resetLayoutFailed": "Failed to reset layout. Please retry."
+  },
+  "decisionTree": {
+    "title": "Decision Tree",
+    "nodeCount": "{count} nodes",
+    "edgeCount": "{count} edges",
+    "endStatesUnit": "end states",
+    "stepNodes": "key nodes",
+    "paths": "evolution paths",
+    "clickToMark": "Click node to mark as reality",
+    "loadingTree": "Loading decision tree...",
+    "resetLayout": "Reset Layout",
+    "topologyView": "Topology",
+    "timelineView": "Timeline",
+    "collapseBoth": "Collapse both panels",
+    "expandBoth": "Expand both panels",
+    "step": "Step",
+    "frontier": "frontier"
+  },
+  "timeMachine": {
+    "title": "Time Machine",
+    "createTitle": "Replay history to the present",
+    "createDescription": "A separate linear project will be created for this replay. It searches evidence, matches reality, and advances one time window at a time.",
+    "topic": "Topic to replay",
+    "topicPlaceholder": "For example: NVIDIA Blackwell production ramp",
+    "topicHelp": "Keep this short: it is sent to web search as the query.",
+    "context": "Starting context (optional)",
+    "contextPlaceholder": "Facts known at the start date, the decision boundary, and what should be tracked...",
+    "contextHelp": "Used by the reasoning model, not appended to the web-search query.",
+    "topicRequired": "Enter a topic to replay",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "dateRangeInvalid": "The start date must be before the end date",
+    "intervalDays": "Days per step",
+    "maxBranches": "Candidates per step",
+    "confidenceThreshold": "Match threshold",
+    "language": "Search language",
+    "costNotice": "A replay performs web searches and model calls and may incur costs.",
+    "start": "Start historical replay",
+    "starting": "Creating replay...",
+    "startFailed": "Unable to start historical replay",
+    "runTitle": "Historical replay",
+    "runInProgress": "Processing time windows one at a time. You can open the generated project when it finishes.",
+    "progress": "Progress",
+    "progressLoadFailed": "Unable to update replay progress",
+    "cancelRun": "Cancel replay",
+    "cancelling": "Cancelling...",
+    "cancelFailed": "Unable to cancel replay",
+    "openProject": "Open generated project",
+    "startAnother": "Start another replay",
+    "status": {
+      "completed": "Replay completed",
+      "failed": "Replay failed",
+      "cancelled": "Replay cancelled",
+      "pending": "Waiting to start",
+      "running": "Replay running"
+    },
+    "steps": "{count} steps",
+    "step": "Step {number}",
+    "matched": "Matched",
+    "realityInjected": "Reality Injected",
+    "noMatch": "No Match",
+    "skipped": "Skipped",
+    "confidence": "{value}% confidence",
+    "newNodes": "+{count} nodes",
+    "searchSummary": "Search Summary",
+    "stats": "{matched} matched / {noMatch} no match",
+    "error": "Failed",
+    "runFailed": "Latest replay failed",
+    "loadFailed": "Unable to load Time Machine runs. Please retry."
+  },
+  "endStateDashboard": {
+    "title": "Outcome Predictions",
+    "totalProbability": "Total Probability",
+    "noEndStates": "No outcomes generated yet",
+    "runToGenerate": "Run simulation to generate outcome predictions",
+    "desirability": "Desirability",
+    "keyIndicators": "Key Indicators",
+    "indicatorsCount": "{count} key indicators",
+    "moreIndicators": "+{count} more indicators...",
+    "expand": "Expand outcome predictions",
+    "collapse": "Collapse outcome predictions"
+  },
+  "markReality": {
+    "title": "Mark Node as Reality",
+    "subtitle": "Record what actually happened at this node",
+    "nodeLabel": "Node",
+    "outcomeTypeLabel": "Outcome Type",
+    "outcomeTypeBetter": "Better than expected",
+    "outcomeTypeExpected": "As expected",
+    "outcomeTypeWorse": "Worse than expected",
+    "outcomeTypeDifferent": "Completely different",
+    "linearOutcomeTypeLabel": "Was AI prediction accurate?",
+    "linearOutcomeConfirmed": "Confirmed",
+    "linearOutcomeConfirmedDesc": "This step happened as predicted",
+    "linearOutcomeModified": "Modified",
+    "linearOutcomeModifiedDesc": "Mostly correct, but details differ",
+    "linearOutcomeRejected": "Rejected",
+    "linearOutcomeRejectedDesc": "Didn't happen or completely different",
+    "actualOutcomeLabel": "Actual Outcome",
+    "actualOutcomePlaceholder": "Describe what actually happened...",
+    "actualDateLabel": "Actual Date",
+    "newFactsLabel": "Newly Discovered Facts",
+    "newFactsPlaceholder": "One fact per line...",
+    "newFactsHelp": "One fact per line, this information will be used to regenerate subsequent paths",
+    "userNotesLabel": "Notes",
+    "userNotesPlaceholder": "Additional notes or comments...",
+    "warningTitle": "After marking, the system will automatically:",
+    "warningAction1": "Mark this node as 'happened'",
+    "warningAction2": "Prune mutually exclusive branches (mark as 'excluded')",
+    "warningAction3": "Allow regeneration of subsequent paths based on this checkpoint to update outcome probabilities",
+    "submitting": "Submitting...",
+    "confirmMark": "Confirm Mark",
+    "errorRequired": "Please enter actual outcome",
+    "errorFailed": "Failed to mark, please retry",
+    "successMessage": "Node marked as reality, mutually exclusive branches have been automatically pruned",
+    "mustBeLatestVersion": "You can only mark reality on the latest version. Please switch to the latest version first.",
+    "mustBeNextStep": "You can only mark nodes directly reachable from current position. No skipping allowed."
+  },
+  "endStateMarkedToast": "End state reached. Project completed.",
+  "projectCompletedBadge": "Project Completed",
+  "endStateWarning": "You are marking an end state node. Once marked, the project will reach its conclusion and no further predictions can be generated.",
+  "simulationMode": {
+    "title": "Select Simulation Mode",
+    "subtitle": "Choose the simulation mode that fits your needs",
+    "subtitleRerun": "Select a simulation mode to re-run the simulation",
+    "default": "Default",
+    "comingSoon": "Coming Soon",
+    "bestFor": "Best for",
+    "confirmRun": "Start Simulation",
+    "confirmRerun": "Re-run Simulation",
+    "modes": {
+      "end_state_first": {
+        "name": "End State First",
+        "description": "Generate possible end states first, then create paths leading to each outcome. Classic 'outcome-oriented' thinking.",
+        "features": [
+          "Generate 3-5 possible end states first",
+          "Create multiple paths for each outcome",
+          "Explore multiple possible futures",
+          "Provides global perspective and probability distribution"
+        ],
+        "bestFor": "Complex decisions, strategic planning, scenarios requiring global perspective"
+      },
+      "end_state_first_with_restructure": {
+        "name": "End State First + Node Restructure",
+        "description": "Based on End State First, intelligently restructure and optimize generated path nodes to improve path coherence and feasibility.",
+        "features": [
+          "Includes all End State First features",
+          "Automatically analyze node relationships in paths",
+          "Intelligently merge similar nodes to reduce redundancy",
+          "Restructure node order to optimize path logic"
+        ],
+        "bestFor": "Scenarios requiring high-quality paths and attention to execution details"
+      },
+      "linear": {
+        "name": "Linear Reasoning",
+        "description": "Starting from current state, progressively simulate next possible events until reaching an end state. Similar to traditional 'step-by-step' thinking.",
+        "features": [
+          "Start simulation from current state",
+          "Generate multiple possible branches at each step",
+          "Build decision tree progressively",
+          "Suitable for short-term planning and sequential decisions"
+        ],
+        "bestFor": "Short-term planning, sequential decisions, scenarios requiring detailed steps"
+      }
+    }
+  },
+  "regenerate": {
+    "title": "Update Prediction",
+    "subtitle": "Reality recorded. Would you like AI to re-evaluate the prediction?",
+    "subtitleWithPruned": "Reality recorded and pruned {count} mutually exclusive branches. Would you like AI to re-evaluate the prediction?",
+    "default": "Default",
+    "modes": {
+      "none": {
+        "name": "Not Needed",
+        "description": "Just record reality, keep current prediction unchanged",
+        "features": [
+          "Record reality checkpoint only",
+          "All nodes and edges preserved",
+          "End state probabilities unchanged",
+          "No API call, zero cost"
+        ],
+        "bestFor": "Reality aligns with prediction, no adjustment needed"
+      },
+      "probability": {
+        "name": "Update Probabilities Only",
+        "description": "AI analyzes new reality and updates end state probabilities, graph structure unchanged",
+        "features": [
+          "Recalculate end state probabilities",
+          "All nodes and paths preserved",
+          "Lightweight and fast",
+          "Low API cost"
+        ],
+        "bestFor": "Prediction direction is correct, just need probability recalibration"
+      },
+      "paths": {
+        "name": "Regenerate Paths",
+        "description": "Keep existing end states, regenerate new paths from latest reality point. Old pending nodes become reference context",
+        "features": [
+          "Keep all end states, update probabilities",
+          "Delete pending nodes, regenerate paths",
+          "Preserve excluded branches (grayed out)",
+          "New paths start from latest happened node"
+        ],
+        "bestFor": "End states still valid but paths need rethinking"
+      },
+      "full": {
+        "name": "Full Regeneration",
+        "description": "Fresh prediction based on new reality. Regenerate end states and paths, old predictions become reference",
+        "features": [
+          "Regenerate all end states",
+          "Regenerate all paths",
+          "Old predictions fed to AI as reference",
+          "Most thorough but highest cost"
+        ],
+        "bestFor": "Reality deviates significantly, need completely new prediction"
+      }
+    },
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "cost": {
+      "free": "Free",
+      "low": "Low cost",
+      "medium": "Medium cost",
+      "high": "High cost"
+    }
+  },
+  "versions": {
+    "title": "Version History",
+    "simulation": "Simulation",
+    "current": "Current",
+    "restructured": "Restructured",
+    "markedReality": "Reality Marked",
+    "regenerated": "Regenerated",
+    "regenerateProbability": "Probability Update",
+    "regeneratePaths": "Path Replanning",
+    "regenerateFull": "Full Regeneration",
+    "linearMode": "Linear Reasoning",
+    "endStateFirstMode": "End State First",
+    "empty": "No version history yet",
+    "loadError": "Failed to load version history",
+    "expand": "Expand version sidebar",
+    "collapse": "Collapse version sidebar",
+    "expandFull": "Expand sidebar",
+    "collapseFull": "Collapse sidebar",
+    "restructure": "Node Restructure",
+    "restructuring": "Restructuring...",
+    "restructureSuccess": "Node restructure complete!\n- Original nodes: {nodesBefore}\n- After restructure: {nodesAfter}\n- Merge groups: {mergeGroups}",
+    "restructureFailed": "Node restructure failed",
+    "delete": "Delete version",
+    "deleteTree": "Delete simulation tree",
+    "confirmDelete": "Confirm Delete",
+    "confirmDeleteTree": "Are you sure you want to delete Simulation #{treeNumber}? This will permanently delete {count} versions.",
+    "confirmDeleteBranch": "Are you sure you want to delete \"{label}\" and all its child versions? This will permanently delete {count} versions.",
+    "confirmDeleteVersion": "Are you sure you want to delete \"{label}\"?",
+    "deleteWarning": "This action cannot be undone.",
+    "deleteButton": "Delete"
+  },
+  "confirmDialog": {
+    "restructure": {
+      "title": "Confirm Node Restructure",
+      "description": "Node restructure analyzes your decision tree and intelligently merges similar nodes to optimize path structure.",
+      "whatItDoes": "This will:",
+      "action1": "Analyze all path nodes to identify similar or duplicate nodes",
+      "action2": "Merge similar nodes to reduce redundancy and clarify paths",
+      "action3": "Create a new version - you can switch back anytime",
+      "note": "Note: Restructuring won't delete any end states or change prediction results, it only optimizes how paths are displayed.",
+      "confirm": "Start Restructure"
+    },
+    "rerunSimulation": {
+      "title": "Confirm Re-run Simulation",
+      "description": "Re-running the simulation will generate completely new predictions based on your current project context.",
+      "whatItDoes": "This will:",
+      "action1": "Generate brand new end state predictions and evolution paths",
+      "action2": "Save current simulation data as a historical version",
+      "action3": "Reality markers will start fresh - all nodes need to be re-marked",
+      "note": "Tip: If you only want to update predictions based on marked reality, use 'Regenerate from Reality' instead.",
+      "confirm": "Re-run"
+    }
+  },
+  "llmUsage": {
+    "title": "LLM Project Total",
+    "totalCalls": "Calls",
+    "inputTokens": "In",
+    "outputTokens": "Out",
+    "byModel": "By Model",
+    "byStage": "By Stage",
+    "calls": "calls",
+    "noData": "No LLM usage data yet"
+  },
+  "metaSidebar": {
+    "title": "Info",
+    "expand": "Expand info panel",
+    "collapse": "Collapse info panel"
+  },
+  "projectSnapshot": {
+    "title": "Project Snapshot",
+    "context": "Background",
+    "stakeholders": "Stakeholders",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "editHint": "Want to edit? Click",
+    "rerunLink": "Re-run Simulation"
+  },
+  "editProject": {
+    "title": "Edit Project",
+    "subtitle": "Modify project background and stakeholders",
+    "subtitleRerun": "You can update project info before re-running the simulation",
+    "backToProject": "Back to Project",
+    "loadError": "Failed to load project",
+    "saveError": "Failed to save",
+    "saving": "Saving...",
+    "save": "Save",
+    "saveAndRun": "Save & Run Simulation",
+    "rerunBannerTitle": "Re-run Simulation",
+    "rerunBannerDesc": "You can update the project background and stakeholders before running a new simulation. These changes will be reflected in the new predictions.",
+    "selectSourceTitle": "Choose Starting Point",
+    "selectSourceDesc": "You are viewing an older version (Simulation #{treeNumber} v{versionNumber}). Choose which version's settings to use for re-simulation",
+    "currentVersionSource": "Simulation #{treeNumber} v{versionNumber} Settings (Current View)",
+    "latestVersionSource": "Simulation #{treeNumber} v{versionNumber} Settings (Latest Version)"
+  },
+  "fullScreenLoader": {
+    "pleaseWait": "Please wait, this may take a while...",
+    "savingProject": "Saving project information...",
+    "runningSimulation": "Generating predictions, please wait...",
+    "restructuring": "Restructuring nodes, optimizing path structure...",
+    "regenerating": "Regenerating predictions based on reality...",
+    "markingReality": "Marking node and updating paths...",
+    "extracting": "Analyzing and extracting structured data..."
+  },
+  "linear": {
+    "title": "Linear Reasoning",
+    "loading": "Loading...",
+    "notStarted": "Linear reasoning not started. Click to begin step-by-step evolution.",
+    "start": "Start Reasoning",
+    "starting": "Starting...",
+    "step": "Step",
+    "nodes": "Nodes",
+    "frontier": "Frontier",
+    "endStates": "End States",
+    "advance": "Advance",
+    "advancing": "Advancing...",
+    "config": "Configuration",
+    "maxSteps": "Max Steps",
+    "branches": "Branches/Step",
+    "mergeFreq": "Merge Frequency",
+    "endDetection": "End Detection",
+    "disabled": "Disabled",
+    "everyNSteps": "Every {n} steps",
+    "detectedEndStates": "Detected End States",
+    "waitingForMark": "Waiting for reality marking",
+    "advanceRateLimited": "The model service is temporarily busy; the next layer was not generated",
+    "advancePending": "The next candidate layer has not been generated",
+    "advanceSaved": "The reality marking was saved; retry generation later.",
+    "markingSaved": "The reality marking was saved.",
+    "retryAdvance": "Retry next-layer generation",
+    "maxStepsReached": "The reasoning step limit has been reached",
+    "pendingSuggestions": "{count} pending suggestions",
+    "runtimeSettings": {
+      "title": "Run settings",
+      "help": "Applies to the next generation or Watcher check. Check interval comes from the brief.",
+      "interval": "Check interval",
+      "max_total_steps": "Maximum rounds",
+      "max_branches_per_step": "Candidates per round",
+      "search_budget": "Candidate searches per Watcher check",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved for the next task",
+      "error": "Save failed"
+    }
+  },
+  "multiverse": {
+    "title": "MULTIVERSE",
+    "subtitle": "Prediction Evolution Map",
+    "backToReality": "Back",
+    "timelines": "Versions",
+    "connecting": "Loading version data...",
+    "quote": "Every decision opens a new branch of possibilities",
+    "pressEsc": "Press ESC to exit",
+    "current": "Current",
+    "restructured": "Restructured",
+    "excludedEndStates": "Excluded: {count} end states",
+    "controls": {
+      "drag": "Drag to rotate",
+      "drag2d": "Drag to pan",
+      "scroll": "Scroll to zoom"
+    }
+  },
+  "aiGuide": {
+    "welcome": {
+      "title": "AI Project Consultant",
+      "subtitle": "Describe your situation and AI will help organize key information into structured data",
+      "placeholder": "e.g., I'm considering a new job opportunity. My current company might promote me but it's uncertain. The new company offers higher pay but carries more risk..."
+    },
+    "chat": {
+      "thinking": "Analyzing...",
+      "sendButton": "Send",
+      "inputPlaceholder": "Describe your situation..."
+    },
+    "progress": {
+      "title": "Information Completeness",
+      "complete": "Ready to generate",
+      "incomplete": "Continue adding details for better analysis"
+    },
+    "extraction": {
+      "generating": "Extracting structured data...",
+      "generateNow": "Generate Now",
+      "readyToGenerate": "Information is complete",
+      "canGenerateAnytime": "You can generate at any time",
+      "missingInfo": "Possibly missing info"
+    },
+    "preview": {
+      "title": "AI Analysis Results",
+      "subtitle": "Review the extracted information, you can edit after confirming",
+      "confidence": "Confidence",
+      "warnings": "Notes",
+      "accept": "Use This Analysis",
+      "reextract": "Restart Conversation",
+      "editHint": "Will redirect to form where you can edit any field"
+    },
+    "explanations": {
+      "viewAIAnalysis": "View AI Analysis",
+      "hideAnalysis": "Hide Analysis",
+      "aiExplanation": "AI Reasoning",
+      "scoreReason": "Score Reasoning"
+    },
+    "errors": {
+      "chatError": "Chat error, please retry",
+      "extractionFailed": "Extraction failed, please add more details and retry",
+      "networkError": "Network error, please check connection"
+    },
+    "publicInfo": {
+      "searchResults": "Search Results",
+      "welcomeTitle": "Public Information Tracking",
+      "welcomeSubtitle": "Tell me what public event you want to track. I'll search for the latest info and help you define tracking goals",
+      "welcomePlaceholder": "e.g., I want to track NVIDIA stock, US-China relations, Tesla Cybertruck sales..."
+    },
+    "modelSetup": {
+      "title": "Connect a model first",
+      "description": "The creation flow needs a generation model. Add your OpenRouter key and model ID in local settings.",
+      "action": "Open model settings",
+      "checking": "Checking model settings…"
+    }
+  },
+  "navigation": {
+    "label": "Primary navigation",
+    "tagline": "Strategic reasoning workspace",
+    "projects": "Projects",
+    "settings": "Settings"
+  },
+  "settings": {
+    "eyebrow": "Runtime",
+    "title": "Models & runtime",
+    "intro": "Keep model choice behind a replaceable boundary. This page stores model IDs only; keys stay in local backend environment variables.",
+    "localScope": "Local write access",
+    "loading": "Reading local settings…",
+    "retry": "Retry",
+    "save": "Save local settings",
+    "saving": "Saving…",
+    "saved": "Saved. Future requests will use these models.",
+    "remoteReadOnly": "Remote and production environments are read-only from this page.",
+    "errors": {
+      "load": "Could not load runtime settings",
+      "save": "Could not save runtime settings"
+    },
+    "connection": {
+      "kicker": "Connection",
+      "title": "OpenRouter",
+      "ready": "Key configured",
+      "missingKey": "Key not configured",
+      "description": "Product model calls use OpenRouter. No live call is made until a model is selected.",
+      "keyNote": "Set OPENROUTER_API_KEY in backend/.env. The key is never displayed, sent to, or saved by this page."
+    },
+    "models": {
+      "kicker": "Generation",
+      "title": "Ordinary LLM",
+      "description": "Used for project conversation, extraction, and simulation. An empty judgment model reuses the generation model.",
+      "generation": {
+        "label": "Generation model ID",
+        "placeholder": "e.g. provider/model",
+        "help": "Must be an OpenRouter text-generation model."
+      },
+      "judgment": {
+        "label": "Ordinary LLM judgment model ID (optional)",
+        "placeholder": "Leave blank to reuse generation",
+        "help": "Used for source review, Watcher validation and ordinary reasoning judgments."
+      }
+    },
+    "judgment": {
+      "kicker": "Judgment strategy",
+      "title": "Jev & comparison",
+      "jev": {
+        "label": "Jev model ID (optional)",
+        "placeholder": "e.g. typesafe/...",
+        "help": "Jev is for discrete-choice judgments only, never text generation."
+      },
+      "notActive": "This policy applies to KG candidate and coexistence judgments. Source reviews and Watcher evidence validation use ordinary LLMs.",
+      "modes": {
+        "llm": {
+          "title": "Ordinary LLM",
+          "description": "Use only the ordinary LLM structured judgment."
+        },
+        "jev": {
+          "title": "Jev",
+          "description": "Use only Jev for a discrete-choice judgment."
+        },
+        "compare": {
+          "title": "Parallel comparison",
+          "description": "Keep the ordinary LLM as the primary result and record Jev alongside it."
+        }
+      }
+    },
+    "safeguards": {
+      "kicker": "Call boundary",
+      "title": "Local safeguards",
+      "requests": "Requests per process",
+      "cost": "Reported cost cap",
+      "concurrency": "Concurrency",
+      "retries": "Transient network retries",
+      "no": "Off",
+      "note": "Process safeguards come from config.yaml and require a restart. Only transient network failures are retried; model content errors are not."
+    },
+    "linearParameters": {
+      "title": "Advanced linear settings",
+      "help": "Applies to KG linear workflows. Changes apply to the next task; running tasks keep their starting parameters.",
+      "range": "Range {min}–{max}; default {default}",
+      "search_results": "Search results per query",
+      "selected_sources": "Articles read per query",
+      "extraction_temperature": "Extraction, merge and validation temperature",
+      "source_judge_temperature": "Source review temperature",
+      "pipeline_max_tokens": "Knowledge processing output token limit",
+      "pipeline_timeout": "Knowledge processing timeout (seconds)",
+      "generation_temperature": "Reasoning temperature",
+      "generation_max_tokens": "Reasoning output token limit",
+      "generation_timeout": "Reasoning timeout (seconds)",
+      "searchProvider": "Search provider",
+      "searchProviderHelp": "Global: affects end-state and other search workflows. Keys stay in backend/.env.",
+      "maxInput": "Input character limit",
+      "maxOutput": "Output token safeguard",
+      "retryDelay": "Network retry delay",
+      "uncertainCharge": "Uncertain charge event limit",
+      "source_chunk_chars": "Maximum characters per source segment",
+      "source_chunk_overlap": "Overlapping characters between segments"
+    }
+  },
+  "modes": {
+    "endStateFirst": {
+      "title": "End-State First",
+      "description": "Generate possible outcomes first, then explore paths to reach them",
+      "feature1": "Goal-oriented, ideal for strategic planning",
+      "feature2": "Generate multiple possible outcomes at once",
+      "feature3": "Clear probabilities for better decision-making"
+    },
+    "linear": {
+      "title": "Linear Reasoning",
+      "description": "Step-by-step evolution from current state, auto-detecting end states",
+      "feature1": "Natural branching with continuous evolution",
+      "feature2": "Progressive information, suits uncertain scenarios",
+      "feature3": "Automatically detects and marks end states"
+    }
+  },
+  "deleteProject": {
+    "title": "Delete Project",
+    "description": "This will permanently delete the project and all its data. This action cannot be undone.",
+    "warningTitle": "This action will:",
+    "warning1": "Permanently delete the project and all version history",
+    "warning2": "Delete all simulation data and outcome predictions",
+    "warning3": "Delete all marked reality checkpoints",
+    "confirmLabel": "Please type {projectName} to confirm:",
+    "confirmButton": "Delete Project",
+    "deleting": "Deleting..."
+  },
+  "dangerZone": {
+    "title": "Danger Zone",
+    "deleteProject": "Delete Project",
+    "deleteWarning": "Permanently delete this project and all its data."
+  },
+  "batchDelete": {
+    "manage": "Batch Manage",
+    "cancel": "Cancel",
+    "selected": "{count} projects selected",
+    "selectAll": "Select All",
+    "deselectAll": "Deselect All",
+    "deleteSelected": "Delete Selected",
+    "confirmTitle": "Confirm Batch Delete",
+    "confirmDesc": "Are you sure you want to delete the following {count} projects? This action cannot be undone.",
+    "projectList": "Projects to be deleted:",
+    "andMore": "and {count} more...",
+    "deleting": "Deleting...",
+    "delete": "Delete ({count})"
+  },
+  "watcher": {
+    "candidateCounts": "Selected: current {current} · earlier {previous}",
+    "pendingVerificationHint": "Insufficient evidence. Rotate checks by date and budget; not a KG fact.",
+    "pendingVerification": "Still unverified",
+    "actionValidated": "Window validated",
+    "actionNoUpdate": "No important update",
+    "dueDescription": "Run at each check interval. Rotate pending candidates by their check dates within the search budget, searching each selected candidate separately. Deferred dates remain unchanged; continue even without important updates.",
+    "enableDue": "Enable checks when due",
+    "disableDue": "Disable automatic checks",
+    "dueTime": "Next check:",
+    "title": "Reality Check",
+    "loading": "Loading watcher...",
+    "settings": "Settings",
+    "activeStatus": "Agent is monitoring - user operations disabled",
+    "manualStatus": "Reality is checked only when you choose Run Now; no automatic schedule is running.",
+    "totalRuns": "Total Runs",
+    "totalMarks": "Marked",
+    "totalBranches": "Branches",
+    "triggerNow": "Run Now",
+    "running": "Running...",
+    "configTitle": "Configuration",
+    "interval": "Interval",
+    "threshold": "Threshold",
+    "language": "Language",
+    "budget": "Budget",
+    "costThisMonth": "Cost this month",
+    "recentRuns": "Recent Runs",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "lastRun": "Last run",
+    "justNow": "Just now",
+    "minutesAgo": "{n} min ago",
+    "hoursAgo": "{n} hr ago",
+    "daysAgo": "{n} days ago",
+    "actionMarked": "Marked & Advanced",
+    "actionBranch": "Added Branch",
+    "actionNone": "No Action",
+    "actionPending": "Pending",
+    "actionMarkedOnly": "Marked; next layer was not generated",
+    "actionMarkedNeedsRetry": "Marked; service rate-limited next-layer generation",
+    "retryAdvanceHint": "Reality was saved. You can retry generating the next layer.",
+    "disableToRetry": "Reality was saved. Disable the watcher before retrying next-layer generation manually.",
+    "retryAdvance": "Retry next-layer generation",
+    "intervalTooltip": "How often the agent checks for real-world updates. Shorter intervals detect changes faster but consume more budget.",
+    "thresholdTooltip": "Minimum confidence level required for the agent to take action. Higher thresholds are more cautious, reducing false positives but may miss real changes.",
+    "languageTooltip": "Language used when the agent searches for news and information. Choose the language relevant to your project topic.",
+    "budgetTooltip": "Monthly API cost limit. When reached, the agent will pause until next month.",
+    "saving": "Saving...",
+    "saveSuccess": "Saved",
+    "saveFailed": "Save failed",
+    "nextRunHint": "Changes take effect on next run",
+    "searchDetails": {
+      "title": "View search details",
+      "readOnly": "From this execution record. Opening this section does not run searches or models.",
+      "notReady": "Execution has not ended. Detailed search records appear when it finishes.",
+      "notRecordedHint": "This record contains no search details; this does not establish whether a search ran.",
+      "query": "Actual search query",
+      "candidate": "Verification target · candidate ID",
+      "window": "Reporting dates · UTC, both dates included",
+      "limit": "Requested result limit",
+      "published": "Source publication date",
+      "results": "Returned search results",
+      "selected": "Selected source material",
+      "selectedHint": "Source selection after date filtering and deduplication. Selection does not mean all content passed review or became KG facts.",
+      "noResults": "The search returned 0 results.",
+      "noSelected": "No usable source material was selected.",
+      "notRecorded": "Not recorded",
+      "close": "Close",
+      "snippet": "Read returned snippet"
+    }
+  },
+  "forecast": {
+    "title": "Forecast",
+    "description": "Predict possible long-term scenarios based on the complete tree information",
+    "generate": "Generate Forecast",
+    "generating": "Analyzing...",
+    "error": "Failed to generate forecast",
+    "analysisSummary": "Analysis Summary",
+    "generatedAt": "Generated at",
+    "keyDrivers": "Key Drivers",
+    "earlySignals": "Early Signals",
+    "impactAssessment": "Impact Assessment"
+  },
+  "suggestion": {
+    "title": "AI Suggestions",
+    "description": "Description",
+    "evidence": "Search Evidence",
+    "accept": "Accept & Add Node",
+    "ignore": "Ignore",
+    "acceptFailed": "Failed to accept suggestion",
+    "ignoreFailed": "Failed to ignore suggestion",
+    "helpText": "Accept to add a new node (pending status), or ignore to dismiss"
+  },
+  "endStateInput": {
+    "newProject": {
+      "title": "Create New Project",
+      "subtitle": "Fill in project information and stakeholders to start outcome prediction",
+      "nameLabel": "Project Name",
+      "namePlaceholder": "e.g., SaaS Product Growth Strategy",
+      "contextLabel": "Project Background",
+      "contextPlaceholder": "Describe project background, goals, current status in detail...",
+      "contextHelp": "Detailed background information helps AI generate more accurate outcome predictions",
+      "stakeholdersLabel": "Stakeholders",
+      "stakeholdersHelp": "Add key individuals or organizations that influence the project",
+      "addStakeholder": "Add",
+      "stakeholderNumber": "Stakeholder #{number}",
+      "nameOrOrg": "Name/Organization",
+      "nameOrOrgPlaceholder": "e.g., CEO / CTO / Investor",
+      "leverage": "Influence (0-10)",
+      "resistance": "Resistance (0-10)",
+      "relationship": "Relationship (0-10)",
+      "hiddenAgenda": "Hidden Agenda (Optional)",
+      "hiddenAgendaPlaceholder": "e.g., Wants quick profit exit",
+      "creating": "Creating...",
+      "createProject": "Create Project",
+      "errorNameRequired": "Please enter project name",
+      "errorContextRequired": "Please enter project background",
+      "errorStakeholderRequired": "Please add at least one stakeholder",
+      "errorCreateFailed": "Failed to create project"
+    },
+    "aiGuide": {
+      "welcome": {
+        "title": "AI Project Consultant",
+        "subtitle": "Describe your situation and AI will help organize key information into structured data",
+        "placeholder": "e.g., I'm considering a new job opportunity. My current company might promote me but it's uncertain. The new company offers higher pay but carries more risk..."
+      },
+      "chat": {
+        "thinking": "Analyzing...",
+        "sendButton": "Send",
+        "inputPlaceholder": "Describe your situation..."
+      },
+      "progress": {
+        "title": "Information Completeness",
+        "complete": "Ready to generate",
+        "incomplete": "Continue adding details for better analysis"
+      },
+      "extraction": {
+        "generating": "Extracting structured data...",
+        "generateNow": "Generate Now",
+        "readyToGenerate": "Information is complete",
+        "canGenerateAnytime": "You can generate at any time",
+        "missingInfo": "Possibly missing info"
+      },
+      "preview": {
+        "title": "AI Analysis Results",
+        "subtitle": "Review the extracted information, you can edit after confirming",
+        "confidence": "Confidence",
+        "warnings": "Notes",
+        "accept": "Use This Analysis",
+        "reextract": "Restart Conversation",
+        "editHint": "Will redirect to form where you can edit any field"
+      },
+      "explanations": {
+        "viewAIAnalysis": "View AI Analysis",
+        "hideAnalysis": "Hide Analysis",
+        "aiExplanation": "AI Reasoning",
+        "scoreReason": "Score Reasoning"
+      },
+      "errors": {
+        "chatError": "Chat error, please retry",
+        "extractionFailed": "Extraction failed, please add more details and retry",
+        "networkError": "Network error, please check connection"
+      },
+      "modelSetup": {
+        "title": "Connect a model first",
+        "description": "The creation flow needs a generation model. Add your OpenRouter key and model ID in local settings.",
+        "action": "Open model settings",
+        "checking": "Checking model settings…"
+      }
+    }
+  },
+  "linearInput": {
+    "back": "Back to projects",
+    "title": "Linear initialization",
+    "description": "Set your question, scope and dates, then search sources and build the knowledge graph.",
+    "search": "Confirm and search",
+    "preview": "Review initialization",
+    "reviewHelp": "Review knowledge and its sources. Source support is not independent verification. Changing scope or time requires another search.",
+    "name": "Project name",
+    "kg": "Knowledge supporting analysis",
+    "emptyKG": "Insufficient evidence to establish knowledge relations.",
+    "entityLabel": "Name",
+    "entityDescription": "Meaning and role",
+    "uncertainties": "Unresolved questions (one per line)",
+    "evidence": "Evidence",
+    "sourceReview": "Source review",
+    "acceptedItems": "Accepted items",
+    "notAdopted": "Not adopted",
+    "readFailed": "Article unavailable; search excerpt was not substituted",
+    "source": "View source",
+    "noDate": "Publication date unavailable",
+    "save": "Confirm and create project",
+    "revise": "Revise question and time",
+    "brief": {
+      "question": "What do you want to predict?",
+      "scope": "Scope",
+      "scopeInclude": "What aspects do you care about?",
+      "scopeExclude": "What should be excluded? (optional)",
+      "as_of": "Start date",
+      "horizon": "Predict through",
+      "step_scale": "How often should reality be checked?"
+    },
+    "loading": {
+      "initialize": "Searching and organizing initialization…",
+      "save": "Saving…"
+    },
+    "entity": {
+      "Actor": "Actor",
+      "Capability": "Capability",
+      "Constraint": "Constraint",
+      "Fact": "Fact",
+      "Evidence": "Evidence"
+    },
+    "relation": {
+      "has_capability": "has capability",
+      "constrained_by": "constrained by",
+      "about": "about"
+    },
+    "taskForm": "Set up your task",
+    "weekly": "Once a week",
+    "intervalHelp": "Check reality at this interval. Predicted events may be later or have unknown dates.",
+    "background": "What do you already know? (optional)",
+    "backgroundPlaceholder": "Add background or paste source text; leave blank if you have none.",
+    "backgroundHelp": "This text is treated as user-provided material, not automatically verified facts.",
+    "questionPlaceholder": "For example: How might the House election affect Trump’s policies?",
+    "includePlaceholder": "For example: legislation, budgets and executive policy",
+    "excludePlaceholder": "Leave blank if nothing needs excluding.",
+    "dateError": "The prediction end date must be later than the start date.",
+    "daily": "Once a day",
+    "sourceChunks": "Full text processed in {count} segments; all extracted candidates reviewed.",
+    "emptySourceSegments": "{count, plural, one {One segment contained no relevant candidates; no review model was called.} other {# segments contained no relevant candidates; no review model was called.}}"
+  },
+  "kgViewer": {
+    "title": "Knowledge graph · KG",
+    "counts": "{nodes} knowledge nodes · {edges} knowledge relations · {sources} sources",
+    "graph": "Graph",
+    "statements": "Facts",
+    "details": "Node and relation details",
+    "select": "Select a node or relation to inspect its content, assertions and sources.",
+    "interaction": "Drag nodes or canvas · Scroll to zoom · Select to inspect nearby relations",
+    "inspect": "Inspect",
+    "isolated": "This node has no graph links.",
+    "validDate": "Effective date",
+    "publishedDate": "Source publication date",
+    "unknown": "Unknown",
+    "sources": "Evidence sources",
+    "openSource": "Open source",
+    "material": "Read imported material",
+    "noEvidence": "No evidence references provided.",
+    "separate": "Facts belong to the knowledge graph and retain their evidence references.",
+    "noStatements": "No fact nodes.",
+    "empty": "The KG is empty.",
+    "invalid": "Cannot read KG: check JSON, node types, references and relation endpoints. The current graph is unchanged.",
+    "nodeUnit": "nodes",
+    "back": "Back to workspace",
+    "example": "Knowledge graph example · Atlas release",
+    "exampleHelp": "Illustrative knowledge and source nodes; review their basis and timing before using them.",
+    "import": "Import KG JSON",
+    "reset": "Restore example",
+    "tooLarge": "File too large. Import a JSON file of at most 2 MB.",
+    "localOnly": "Files remain in this browser page; they are not uploaded or saved as projects.",
+    "entity": {
+      "Actor": "Actor",
+      "Capability": "Capability",
+      "Constraint": "Constraint",
+      "Fact": "Fact",
+      "Evidence": "Evidence"
+    },
+    "relation": {
+      "has_capability": "has capability",
+      "constrained_by": "constrained by",
+      "about": "about",
+      "supported_by": "supported by"
+    },
+    "kind": {
+      "state": "Fact"
+    },
+    "importHelp": "Records from the imported file. The viewer checks structure and references; it does not judge whether claims are true.",
+    "expandView": "Expand view",
+    "collapseView": "Collapse view",
+    "showEvidence": "Show source nodes",
+    "searchNodes": "Search knowledge nodes",
+    "searchPlaceholder": "Search nodes; shows main actors when empty",
+    "networkLabel": "Zoomable, draggable knowledge network",
+    "zoomIn": "Zoom in knowledge graph",
+    "zoomOut": "Zoom out knowledge graph",
+    "fitGraph": "Fit graph",
+    "relayout": "Rearrange graph",
+    "focusRelations": "Focus relations"
+  },
+  "kgReasoning": {
+    "lastValidation": "Latest Watcher validation",
+    "outcomes": {
+      "confirmed": "Confirmed",
+      "modified": "Modified",
+      "rejected": "Rejected",
+      "unknown": "Unverified"
+    },
+    "unknownTime": "Prediction time unknown",
+    "nextCheck": "Next check date",
+    "lastChecked": "Last successful check date",
+    "waiting": "Reality saved. Confirm or reject the remaining events in this step; they may cooccur. The next step starts after all are resolved.",
+    "conditions": "Conditions",
+    "assumptions": "Assumptions",
+    "facts": "Fact references",
+    "gaps": "Open questions",
+    "coexistence": "Event coexistence",
+    "can_cooccur": "Can cooccur",
+    "mutually_exclusive": "Mutually exclusive",
+    "unknown": "Unknown",
+    "window": "Event window",
+    "savedInputNotice": "This background comes from initialization. New reasoning reads the saved brief, KG and situation. Rename here; create a new project to change initialization."
+  },
+  "researchGoal": {
+    "title": "Research goal",
+    "include": "Included scope",
+    "exclude": "Excluded scope",
+    "noneExcluded": "No exclusions specified",
+    "dates": "Prediction start → end",
+    "interval": "Reality check interval",
+    "searchMethod": "How searches work",
+    "initialSearch": "Initialization searches use the research question + included scope + start date. This describes the rule, not a saved execution record.",
+    "watcherSearch": "Watcher currently searches each selected candidate title; it does not re-search the research goal each round. Actual queries and dates appear in each check’s Search details.",
+    "context": "Full project background",
+    "notRecorded": "Not recorded"
+  }
+}

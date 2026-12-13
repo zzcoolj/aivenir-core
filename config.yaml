@@ -1,0 +1,361 @@
+# ============================================================================
+# Aivenir Unified Profile - Performance Parameters
+# ============================================================================
+#
+# Note:
+# - This file contains only performance parameters (Token, overtime, temperature, etc.)
+# - Private information (API Key) is configured in backend/.env.
+# - After modification, `python scripts/apply_config.py` will automatically be applied to both the front and back ends when running.
+#
+# Quick malfunction removal:
+# - JSON is cut off → Increase tokens.paths_max
+# - Frontend timeout → Increase timeouts.full_simulation and frontend.run_simulation_timeout.
+# - Cost too high → Reduce generation.max_end_states and max_paths_per_end_state.
+#
+# ============================================================================
+
+# ============================================================================
+# Token Limit Configuration
+# ============================================================================
+# Note:
+# - Maximum output length controlled by Token LLM.
+# - Bigger = longer output, higher cost.
+# - If you see "JSON parsing failed" or truncated output, increase the corresponding value.
+#
+tokens:
+  # Final generation (generation of 3-5 possible final results)
+  end_states_max: 4096
+  # Description: The final list is compact JSON; 4K prevents routers from rejecting requests due to over-allocated budgets.
+
+  # Path generation (generation of arrival paths for each final, with multiple steps)
+  paths_max: 4096
+  # Note: Only one final path will be addressed for each call; additional paths will be required when more coverage is needed, instead of a single budget oversetting
+
+  # Regenerated (regeneration projections based on realistic markers)
+  regenerate_max: 4096
+  # Description: Update probability and generate new paths, with length between final and path
+
+  # Default value (for other scenes)
+  default: 4096
+
+# ============================================================================
+# Timeout Configuration (sec)
+# ============================================================================
+# Note:
+# - LLM calls may be slow (15-90 seconds per call).
+# - We might have to try again when the network's bad.
+# - Front end timeout must > = backend timeout + 30 seconds
+#
+timeouts:
+  # Single call LLM timeout
+  single_llm_call: 240
+  # Description: Maximum waiting time for single final or path generation
+
+  # Full simulation timeout
+  full_simulation: 900  # 15 min
+  # Description: Includes multiple LLM calls (1 final result + N paths)
+  # Calculation formula: (1 + max_end_states) × single_llm_call × 1.5 (retry remainder)
+
+  # Regeneration Timeout
+  regenerate: 600  # 10 min
+  # Description: Comprehensive re-prediction requires multiple LLM calls (final result + path), and a longer timeout is required.
+
+# ============================================================================
+# Front API Timeout configuration (milliseconds)
+# ============================================================================
+# Note: These values must >= backend timeout x 1000
+#
+frontend:
+  # Networking input contains demand-packaging, Jev judgement, search and response, independent of regular conversations
+  ai_guide_search_timeout: 300000
+  # Run simulation timeout (ms)
+  run_simulation_timeout: 900000  # 15 min
+  # Description: Must be >= timeouts.full_simulation × 1000.
+
+  # Regeneration timeout (ms)
+  regenerate_timeout: 600000  # 10 min
+  # Note: Must >= timeouts.regenerate x 1000
+
+  # General CRUD operation timeout (milliseconds)
+  crud_timeout: 30000  # 30 sec
+
+  # Marks the timeout of the actual node (ms)
+  mark_reality_timeout: 30000  # 30 sec
+
+# ============================================================================
+# LLM Temperature parameters (creativity vs consistency)
+# ============================================================================
+# Note:
+# - Temperature range 0.0 - 1.0
+# -0.0 = full certainty, same results per event
+# -0.5 = Balance
+# - 1.0 = highly random, creative
+#
+temperatures:
+  end_states: 0.8
+  # Note: The end result requires creative thinking about multiple possibilities.
+
+  paths: 0.7
+  # Note: Paths require logic and feasibility
+
+  regenerate: 0.6
+  # Note: Regeneration based on reality requires greater conservativeness and consistency
+
+# ============================================================================
+# Simulate generate quantity configuration
+# ============================================================================
+# Note:
+# - These values directly affect costs, speed and output quality
+# - LLM Call count = 1 (final result) + max_end_states (generate a path for each final result)
+# - The higher the value = the higher the cost, the longer the time required, and the easier it is for JSON to be cut off.
+#
+generation:
+  # Maximum number of endings
+  max_end_states: 3
+  # Note: How many possible final results are generated
+  # Scope: 2-10, recommended 3-5
+  # Impact: 3 finals vs 5 finals = 40% cost and time savings
+
+  # Number of paths per final
+  max_paths_per_end_state: 2
+  # Description: How many paths to reach each final set
+  # Scope: 1-5, recommendations 2-3
+  # Impact: Mainly affects the length of JSON and the single-time LLM call time.
+
+  # Maximum depth of path (number of steps)
+  max_path_depth: 3
+  # Description: How many steps each path contains
+  # Scope: 2-10, recommendations 3-6
+  # Impact: The more steps there are, the more detailed the path, but the longer JSON becomes.
+
+  # Rate limit (number of calls per minute LLM)
+  rate_limit_per_minute: 30
+  # Description: Prevent exceeding the API quota.
+  # Gemini is usually allowed at 60 times/minute.
+
+# ============================================================================
+# Retry Policy
+# ============================================================================
+openrouter:
+  # Shared by generation and judgment. Reset only when the backend process restarts.
+  # These are local safeguards, not an account-wide hard dollar cap.
+  max_requests_per_process: 100
+  max_reported_cost_usd_per_process: 1.0
+  max_concurrency: 2
+  max_input_chars: 120000
+  max_output_tokens: 8192
+  # Timeout / connection failures get exactly one retry after this delay.
+  # HTTP errors, invalid output, and model errors never retry automatically.
+  transient_retry_attempts: 1
+  transient_retry_delay_seconds: 1.0
+  # One ambiguous charge is tolerated for that controlled retry. A second one
+  # freezes later calls in this process until it is restarted and usage checked.
+  max_uncertain_charge_events_per_process: 1
+
+retry:
+  # Maximum number of retries
+  max_retries: 3
+  # Description: Number of retry attempts when the LLM call fails.
+
+  # Initial retest delay (sec)
+  initial_delay: 1.0
+  # Note: Waiting time before first retry
+
+  # Number of retreats
+  backoff_multiplier: 2.0
+  # Description: Double the delay per retest (1s, 2s, 4, 8s...)
+
+# ============================================================================
+# Node merging configuration
+# ============================================================================
+# Note:
+# - Final priority will always be given to a merger analysis once the independent path is generated
+# - Merge only those pending nodes that are compatible with the same layer, causal position and have sufficient confidence
+# - Do not change the final probability; keep the original map when no appropriate nodes are available
+#
+node_restructure:
+  # Threshold of node consolidation confidence (0.0 - 1.0)
+  confidence_threshold: 0.7
+  # Description: LLM determines the minimum confidence level of similarity between two nodes.
+  # 0.7 = quite certain (recommended)
+  # 0.8 = very certain (conservative, less consolidation)
+  # 0.6 = more convinced (radical, greater consolidation)
+
+  # LLM Temperature parameters
+  temperature: 0.3
+  # Note: Reconstruction of nodes requires low temperature to ensure consistency judgement
+
+  # Max. Token
+  max_tokens: 1200
+  # Note: Output length of node reconstruction
+  # Only includes a maximum of 3 merged suggestions; a larger budget can easily cause the reasoning model to exhaust its output before JSON.
+
+# ============================================================================
+# Linear reasoning configuration
+# ============================================================================
+# Note:
+# - Linear reasoning is a gradual pattern, suitable for an evolving and incomplete picture.
+# - Co-exist with the "final priority" model, where users can choose when projects are created
+# - Support automatic final testing and nodal consolidation
+#
+linear_reasoning:
+  # Default Parameter
+  defaults:
+    # How many steps can it be extrapolated to at most?
+    max_total_steps: 10
+    # Note: Prevent infinity, usually 5-15 steps are enough
+
+    # Maximum number of branches per step
+    max_branches_per_step: 3
+    # Note: Control the number of possible directions generated per step
+
+    # Combine similar nodes once per N step (0=disable, 1=per step)
+    merge_frequency: 1
+    # Note: 1 indicates that every step of the evolution is checked and similar nodes are merged
+    # Setting it to 2 or greater can reduce the number of LLM calls, but there may be redundancy in the intermediate state.
+
+    # Automatically test finals
+    end_state_detection: true
+
+    # Final test confidence threshold (0.0-1.0)
+    end_state_probability_threshold: 0.8
+    # Description: LLM determines the minimum confidence that a node is at the terminal node.
+
+  # LLM parameters
+  llm:
+    # Step Generate Temperature
+    step_generation_temperature: 0.7
+    # Description: Controls the generation of next-time creativity
+
+    # Step to generate maximum number of Tokens
+    step_generation_max_tokens: 4096
+
+    # Final test temperature
+    end_state_detection_temperature: 0.3
+    # Note: Final testing requires low temperatures to ensure consistency
+
+    # Maximum number of Tokens for final testing
+    end_state_detection_max_tokens: 2048
+
+# Historical playback is still constrained by MAX_TOTAL_STEPS=50; the date range of relaxation will not increase the limit for a single task.
+time_machine:
+  max_lookback_days: 1095  # 3 years, support for cross-year case replay
+
+# ============================================================================
+# Performance Preset (optional)
+# ============================================================================
+# Undo some of the settings below comments, quickly switch configuration
+# Usage: Remove the # comment symbol, then run python scripts/apply_config.py.
+#
+# presets:
+#   # Performance priority (suitable to complex projects, higher cost)
+#   performance:
+#     generation:
+#       max_end_states: 5
+#       max_paths_per_end_state: 3
+#       max_path_depth: 6
+#     tokens:
+#       paths_max: 20480
+#     timeouts:
+#       full_simulation: 1200 # 20 minutes.
+#
+#   # Cost priority (suitable for testing or simple scenes)
+#   cost:
+#     generation:
+#       max_end_states: 2
+#       max_paths_per_end_state: 1
+#       max_path_depth: 3
+#     tokens:
+#       paths_max: 8192
+#     timeouts:
+#       full_simulation: 600 # 10 minutes.
+#
+#   # Zipper, speed priority (quick test)
+#   speed:
+#     generation:
+#       max_end_states: 2
+#       max_paths_per_end_state: 1
+#       max_path_depth: 2
+#     tokens:
+#       paths_max: 8192
+
+# ============================================================================
+# Fragmentation control.
+# ============================================================================
+#
+# Problem: "JSON parsing failed"
+# Solution: Increase tokens.paths_max (for example from 16384 to 20480)
+#
+# Issue: "timeout of XXXms exceeded" (frontend)
+# Solution: Add frontend.run_simulation_timeout.
+#
+# Issue: "LLM call timed out" (backend)
+# Solution: Increase timeouts.single_llm_call or timeouts.full_simulation.
+#
+# Problem: Too high a cost.
+# Resolve:
+#   1. Reduce generation.max_end_states (5 → 3)
+#   2. Reduce generation.max_paths_per_end_state (3 → 2)
+#   3. Select a more economical OpenRouter model in the .env or local settings page.
+#
+# Question: Not good enough output quality
+# Resolve:
+#   1. Increase temperatures.end_states (0.8 → 0.9)
+#   2. Increase generation.max_end_states (3 → 5)
+#   3. Select a stronger OpenRouter model in the .env or local settings page.
+#
+# Question: Too slow.
+# Resolve:
+#   1. Reduce generation.max_end_states
+#   2. Select a faster OpenRouter model in the .env or local settings page.
+#   3. Reduce generation.max_path_depth
+#
+# ============================================================================
+
+# ============================================================================
+# Description of use
+# ============================================================================
+#
+# 1. First set-up
+#    a. Configure API Key (private information):
+#       Edit backend/.env
+#       Set OPENROUTER_API_KEY=your_key_here.
+#       (For web search, set up TAVILY_API_KEY separately; default is not to call Google/Gemini for search)
+#
+#    b. Configure performance parameters (public information):
+#       Edit this file config.yaml
+#
+# 2. Modification of configuration
+#    - Edit config.yaml (performance parameters)
+#    - or edit backend/.env (API Key, database, etc.)
+#    - Run after saving: python scripts/apply_config.py
+#
+# 3. Application configuration
+#    - Scripts are automatically updated:
+#      * backend/app/config_llm.py
+#      * frontend/lib/config.ts
+#    .env files are not modified
+#
+# Restarting services
+#    - Backend: Ctrl+C then python ./main.py.
+#    - Frontend: Ctrl+C and npm run dev
+#
+# ============================================================================
+
+# Maximum number of candidate-by-survey searches per round
+linear_watcher:
+  max_searches: 5
+
+# KG Advanced parameters for linear process; the setting page of the main unit can be covered and read when the task starts.
+linear_runtime:
+  search_results: 10
+  selected_sources: 5
+  source_chunk_chars: 8000
+  source_chunk_overlap: 300
+  extraction_temperature: 0.2
+  source_judge_temperature: 0.7
+  pipeline_max_tokens: 8192
+  pipeline_timeout: 90
+  generation_temperature: 0.7
+  generation_max_tokens: 4096
+  generation_timeout: 240

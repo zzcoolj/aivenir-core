@@ -1,0 +1,259 @@
+{
+  "brief": {
+    "question": "Will the Atlas project publish version 0.4 this month?",
+    "scope": {
+      "include": "The Atlas release process",
+      "exclude": "Other versions"
+    },
+    "as_of": "2026-10-09",
+    "horizon": "2026-11-03",
+    "step_scale": "weekly"
+  },
+  "knowledge_graph": {
+    "nodes": [
+      {
+        "id": "n1",
+        "type": "Actor",
+        "label": "Atlas maintainers",
+        "description": "",
+        "evidence_ids": [
+          "E1"
+        ],
+        "valid_date": null,
+        "quotes": [
+          {
+            "source_id": "E1",
+            "text": "The Atlas maintainers control release publication."
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "type": "Capability",
+        "label": "Publish the release",
+        "description": "",
+        "evidence_ids": [
+          "E1"
+        ],
+        "valid_date": null,
+        "quotes": [
+          {
+            "source_id": "E1",
+            "text": "The Atlas maintainers control release publication."
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "type": "Constraint",
+        "label": "Pass release review first",
+        "description": "",
+        "evidence_ids": [
+          "E1"
+        ],
+        "valid_date": null,
+        "quotes": [
+          {
+            "source_id": "E1",
+            "text": "Atlas version 0.4 needs a passing review before publication."
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "type": "Fact",
+        "label": "The maintainers submitted Atlas version 0.4 for review.",
+        "description": "",
+        "evidence_ids": [
+          "E1"
+        ],
+        "valid_date": null,
+        "quotes": [
+          {
+            "source_id": "E1",
+            "text": "The maintainers submitted Atlas version 0.4 for review."
+          }
+        ]
+      },
+      {
+        "id": "E1",
+        "type": "Evidence",
+        "label": "Atlas release plan",
+        "kind": "search",
+        "content": "The Atlas maintainers control release publication. Atlas version 0.4 needs a passing review before publication. The maintainers submitted Atlas version 0.4 for review.",
+        "url": "https://example.test/atlas/release-plan",
+        "published_date": "2026-10-08",
+        "retrieved_at": "2026-12-13T11:53:18.493025Z",
+        "review": {
+          "status": "reviewed",
+          "chunk_ranges": [
+            {
+              "index": 1,
+              "start": 0,
+              "end": 167,
+              "source_chars": 167
+            }
+          ],
+          "extraction": {
+            "nodes": [
+              {
+                "id": "actor",
+                "type": "Actor",
+                "label": "Atlas maintainers",
+                "quote": "The Atlas maintainers control release publication.",
+                "evidence_ids": [
+                  "E1"
+                ]
+              },
+              {
+                "id": "publish",
+                "type": "Capability",
+                "label": "Publish the release",
+                "quote": "The Atlas maintainers control release publication.",
+                "evidence_ids": [
+                  "E1"
+                ]
+              },
+              {
+                "id": "review",
+                "type": "Constraint",
+                "label": "Pass release review first",
+                "quote": "Atlas version 0.4 needs a passing review before publication.",
+                "evidence_ids": [
+                  "E1"
+                ]
+              },
+              {
+                "id": "submitted",
+                "type": "Fact",
+                "label": "The maintainers submitted Atlas version 0.4 for review.",
+                "quote": "The maintainers submitted Atlas version 0.4 for review.",
+                "evidence_ids": [
+                  "E1"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "source": "actor",
+                "type": "has_capability",
+                "target": "publish",
+                "quote": "The Atlas maintainers control release publication.",
+                "evidence_ids": [
+                  "E1"
+                ]
+              },
+              {
+                "source": "actor",
+                "type": "constrained_by",
+                "target": "review",
+                "quote": "Atlas version 0.4 needs a passing review before publication.",
+                "evidence_ids": [
+                  "E1"
+                ]
+              },
+              {
+                "source": "submitted",
+                "type": "about",
+                "target": "actor",
+                "quote": "The maintainers submitted Atlas version 0.4 for review.",
+                "evidence_ids": [
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "judgment": {
+            "decisions": [
+              {
+                "id": "actor",
+                "decision": "accept",
+                "reason": "Supported by the fictional source"
+              },
+              {
+                "id": "publish",
+                "decision": "accept",
+                "reason": "Supported by the fictional source"
+              },
+              {
+                "id": "review",
+                "decision": "accept",
+                "reason": "Supported by the fictional source"
+              },
+              {
+                "id": "submitted",
+                "decision": "accept",
+                "reason": "Supported by the fictional source"
+              },
+              {
+                "id": "edge:0",
+                "decision": "accept",
+                "reason": "Supported by the fictional source"
+              },
+              {
+                "id": "edge:1",
+                "decision": "accept",
+                "reason": "Supported by the fictional source"
+              },
+              {
+                "id": "edge:2",
+                "decision": "accept",
+                "reason": "Supported by the fictional source"
+              }
+            ]
+          },
+          "accepted_ids": [
+            "actor",
+            "publish",
+            "review",
+            "submitted",
+            "edge:0",
+            "edge:1",
+            "edge:2"
+          ],
+          "rejected": [],
+          "accepted_quotes": [
+            "The Atlas maintainers control release publication.",
+            "Atlas version 0.4 needs a passing review before publication.",
+            "The maintainers submitted Atlas version 0.4 for review."
+          ],
+          "skipped_judge_segments": []
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "n1",
+        "type": "has_capability",
+        "target": "n2",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "source": "n1",
+        "type": "constrained_by",
+        "target": "n3",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "source": "n4",
+        "type": "about",
+        "target": "n1",
+        "evidence_ids": [
+          "E1"
+        ]
+      }
+    ]
+  },
+  "uncertainties": [
+    {
+      "id": "g1",
+      "question": "Has the release review passed?",
+      "status": "open",
+      "resolution": null
+    }
+  ]
+}
