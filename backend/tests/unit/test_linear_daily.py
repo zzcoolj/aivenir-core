@@ -10,7 +10,6 @@ from app.services.linear_time import interval_days
 from app.services.linear_kg_service import step_window
 from app.services.linear_kg_contract import prepare_brief
 from app.services.linear_watcher_service import LinearWatcherService, check_due_at
-from app.services.public_linear import watcher_state
 from tests.unit.test_kg_linear_flow import INIT, providers, generation
 from tests.unit.test_linear_watcher import make_run, search_response, incoming_model
 
@@ -57,8 +56,10 @@ async def test_daily_reality_updates_both_graphs_then_rotates_unknowns(client,te
     empty=LinearWatcherService(search=SimpleNamespace(search_and_analyze_time_bounded=AsyncMock(return_value=search_response())))
     stopped=await empty.run(project,test_db,'last-check',now=datetime(2026,10,10))
     assert stopped['advance']['status']=='max_steps_reached'
-    state=watcher_state(test_db,project,now=datetime(2026,10,11))
-    assert state.state=='stopped' and state.stop_reason=='max_steps_reached'
+    final_version = test_db.get(models.GraphVersion, project.current_version_id)
+    final_snapshot = json.loads(final_version.snapshot_data)
+    assert final_snapshot['watcher_check']['run_id'] == 'last-check'
+    assert final_snapshot['watcher_check']['step'] == 2
 
 
 def test_restart_marks_interrupted_checks_failed_without_retries(client,test_db,providers,monkeypatch):
@@ -70,29 +71,10 @@ def test_restart_marks_interrupted_checks_failed_without_retries(client,test_db,
     scheduler.recover_interrupted_runs()
     run=test_db.get(models.RealityWatcherRun,run_id)
     assert run.status=='failed' and json.loads(run.run_data)['interrupted']
-    state=watcher_state(test_db,test_db.get(models.Project,pid))
-    assert state.state=='failed'
-
-
-@pytest.mark.asyncio
-async def test_creation_command_uses_actual_save_start_and_enable_routes(client,test_db,providers,monkeypatch,tmp_path):
-    from scripts.create_tracked_linear_case import create
-    from app.db import base
-    from app.routers import linear_inputs
-    init=copy.deepcopy(INIT);init['brief'].update(step_scale='每天',horizon='2026-11-07')
-    async def initialize(_):
-        return linear_inputs.Draft(name='model title',initialization=init)
-    monkeypatch.setattr(linear_inputs,'initialize',initialize)
-    monkeypatch.setattr(base,'SessionLocal',lambda:test_db)
-    form=tmp_path/'form.json';output=tmp_path/'result.json'
-    form.write_text(json.dumps({'brief':init['brief'],'background':''}))
-    await create(SimpleNamespace(form=form,output=output,name='command-created',max_steps=30,enable_watcher=True))
-    result=json.loads(output.read_text())
-    project=test_db.get(models.Project,result['project_id'])
-    assert project.current_version_id==result['version_id']
-    assert project.name=='command-created'
-    assert test_db.query(models.RealityWatcherConfig).filter_by(project_id=project.id).one().is_enabled
-    assert test_db.query(models.LinearSimulationConfig).filter_by(project_id=project.id).one().max_total_steps==30
+    response = client.get(f'/api/projects/{pid}/watcher/runs/{run_id}')
+    assert response.status_code == 200
+    assert response.json()['status'] == 'failed'
+    assert response.json()['run_data']['interrupted']
 
 
 @pytest.mark.asyncio

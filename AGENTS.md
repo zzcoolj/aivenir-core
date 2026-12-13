@@ -4,6 +4,10 @@ Use the [Wiki](wiki/content/index.md) to review architecture and the workbench t
 accept product changes. Keep the workbench, Wiki, and verification evidence
 aligned with the same revision.
 
+The website uses this repository to build the Wiki. Run linear reasoning and
+Watcher from the local workbench. Keep the website Demo and case publishing
+with their separate services.
+
 ## Review the design in the Wiki
 
 - For a change to a user workflow or a rule that affects results, agree on the

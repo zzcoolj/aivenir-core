@@ -4,8 +4,6 @@ Centralize management of all configuration items
 """
 
 from pydantic_settings import BaseSettings
-from pydantic import field_validator
-import re
 from typing import List
 
 
@@ -21,10 +19,6 @@ class Settings(BaseSettings):
     HOST: str = "127.0.0.1"
     PORT: int = 8000
     RELOAD: bool = True
-
-    # ============================================================================
-    # Explicit publication: public slug -> saved KG linear project ID. Empty disables publication.
-    PUBLIC_LINEAR_CASES: dict[str, str] = {}
 
     # CORS Settings
     # ============================================================================
@@ -72,14 +66,6 @@ class Settings(BaseSettings):
     # ============================================================================
     MONTHLY_BUDGET_USD: float = 50.0  # Monthly budget (dollars)
     WARN_THRESHOLD_USD: float = 40.0  # Warning threshold
-
-    @field_validator('PUBLIC_LINEAR_CASES')
-    @classmethod
-    def validate_public_cases(cls, value):
-        if any(not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug) or not identifier.strip()
-               for slug, identifier in value.items()):
-            raise ValueError('Public cases require lowercase URL slugs and nonempty project IDs')
-        return value
 
     # ============================================================================
     # Debug Settings

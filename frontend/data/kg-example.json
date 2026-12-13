@@ -83,7 +83,7 @@
         "content": "The Atlas maintainers control release publication. Atlas version 0.4 needs a passing review before publication. The maintainers submitted Atlas version 0.4 for review.",
         "url": "https://example.test/atlas/release-plan",
         "published_date": "2026-10-08",
-        "retrieved_at": "2026-12-13T12:54:13.340402Z",
+        "retrieved_at": "2026-12-13T13:05:18.027267Z",
         "review": {
           "status": "reviewed",
           "chunk_ranges": [

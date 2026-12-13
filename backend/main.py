@@ -265,10 +265,6 @@ app.include_router(linear_inputs.router, prefix="/api")
 app.include_router(ai_guide.router, prefix="/api", tags=["AI Guide"])
 app.include_router(linear.router, prefix="/api", tags=["Linear Reasoning"])
 app.include_router(reality_watcher.router, prefix="/api", tags=["Reality Watcher"])
-# Website publication is a separate, strictly read-only API surface.
-from app.routers.public_linear import router as public_linear_router
-app.include_router(public_linear_router, prefix="/api")
-
 app.include_router(forecast.router, prefix="/api", tags=["Forecast"])
 app.include_router(time_machine.router, prefix="/api", tags=["Time Machine"])
 app.include_router(runtime_settings.router, prefix="/api", tags=["Runtime Settings"])
