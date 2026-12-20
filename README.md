@@ -4,6 +4,13 @@ Aivenir is a decision simulation and forecasting workbench. Its two project mode
 explore paths from possible outcomes and reason forward from evidence. Forecast
 Lab is a separate, question-led research experiment.
 
+## Download Aivenir Desktop
+
+Check [GitHub Releases](https://github.com/zzcoolj/aivenir-core/releases) for
+desktop downloads. The macOS build requires a Mac with Apple silicon and
+macOS 14 or later. When a release is available, choose
+`Aivenir-macOS-arm64.zip` under **Assets**.
+
 ## Start with the Wiki
 
 The [Wiki](wiki/README.md) includes the initialization, linear reasoning, and
